@@ -517,7 +517,7 @@ for (const viewport of [
         const resting = await row.evaluate(
           (element) => getComputedStyle(element).backgroundColor,
         );
-        await row.hover({ position: { x: box.width! / 2, y: padding / 2 } });
+        await row.hover({ position: { x: box.width / 2, y: padding / 2 } });
         await expect
           .poll(() =>
             row.evaluate(
@@ -851,8 +851,6 @@ test("timeline previews collect, select and reorder attachments by keyboard and 
   await moving.hover();
   const box = defined(await moving.boundingBox(), "box bounding box");
   const bounds = defined(await hand.boundingBox(), "bounds bounding box");
-  expect(box).not.toBeNull();
-  expect(bounds).not.toBeNull();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
   await page.mouse.move(bounds.x - 80, box.y + box.height / 2, { steps: 8 });

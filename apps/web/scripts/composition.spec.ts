@@ -47,7 +47,6 @@ async function controlledHostEvidence(page: Page, host: string) {
   if (host === "page") return;
   const bounded = page.getByTestId("bounded-host");
   const box = defined(await bounded.boundingBox(), "box bounding box");
-  expect(box).not.toBeNull();
   expect(box.height).toBeLessThanOrEqual(341);
   expect(box.width).toBeLessThanOrEqual(561);
   expect(box.x).toBeGreaterThanOrEqual(0);

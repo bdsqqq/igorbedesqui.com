@@ -43,7 +43,6 @@ test("tooltip responds to hover, keyboard focus and Escape without moving focus"
   await button.hover();
   // Ariakit waits for pointer intent after scrolling an anchor into view.
   const bounds = defined(await button.boundingBox(), "bounds bounding box");
-  expect(bounds).not.toBeNull();
   await page.mouse.move(
     bounds.x + bounds.width / 2 + 2,
     bounds.y + bounds.height / 2,
