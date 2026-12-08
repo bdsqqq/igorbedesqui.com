@@ -11,7 +11,6 @@
       "*": ["./*"]
     },
     "allowJs": false,
-    "allowImportingTsExtensions": true,
     "incremental": false,
     "skipLibCheck": true,
     "strict": true,

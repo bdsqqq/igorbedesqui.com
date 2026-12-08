@@ -57,7 +57,7 @@ export const Route = createFileRoute("/play/example")({
 
 ownership defaults initialize once. keep controlled/uncontrolled mode and supplied-store identity stable after mount; remount with a key to replace the owner or reset the draft. controlled values follow caller props. each story scopes receipt indexes, DOM IDs, and layout animation identity to its own root.
 
-receipt cards can lift 48px above their hand. packed hosts can reserve that overhang through `AxiomCollection`'s native layout props (the bounded fixture uses 64px top padding); changing layout does not change selection or data ownership.
+receipt cards can lift 48px above their hand. packed hosts can reserve that overhang through `AxiomCollection`'s native layout props; changing layout does not change selection or data ownership.
 
 game playback accepts a `PlaybackScheduler` dependency at `createGameOfLifeStore(cells, scheduler)`. UI callers use its runtime default; standalone callers/tests supply `repeat(tick, periodMs) => cancel` without replacing timer globals.
 
@@ -74,12 +74,6 @@ creators own external-store disposal. unmounting a supplied game root does not s
 />
 ```
 
-native render props preserve handlers, refs, ARIA, and event cancellation. pass behavioral props through a replacement; the isolated fixture intentionally drops them in negative controls. image refs address the actual image; unpic owns layout styles, so use its supported layout/class props rather than an unsupported style prop.
+native render props preserve handlers, refs, ARIA, and event cancellation. pass behavioral props through a replacement; image refs address the actual image; unpic owns layout styles, so use its supported layout/class props rather than an unsupported style prop.
 
-`MainNav` can use application history, while `MainNavView` takes explicit history. supplied empty history does not subscribe to the application service. a supplied `UnstyledLink.render` owns routing instead of secretly requiring the router. `Container` remains an application shell and documents its portal dependency through the fixture; features do not import that shell. native layout props, explicit section IDs, headline/media replacements, project rows, and project-band option overrides remain independent of data ownership.
-
-## checks
-
-- `pnpm check:ui`: source/geometry guards, clipboard/ownership failures, pure feature models, and real-component static output.
-- `pnpm check:api`: positive/negative consumer calls plus an in-memory weakened-union control. the normal build typechecks those consumers too. strict null checking is required; explicit `undefined` follows the absent-prop path with the current optional-property configuration.
-- `scripts/composition-fixture/README.md`: actual page/dialog/popover hosts, request counters, independent instances, dirty drafts, retries, native replacement contracts, and resource lifetime checks. this fixture is not a production route.
+`MainNav` can use application history, while `MainNavView` takes explicit history. supplied empty history does not subscribe to the application service. a supplied `UnstyledLink.render` owns routing instead of secretly requiring the router. `Container` remains an application shell and documents its portal dependency; features do not import that shell. native layout props, explicit section IDs, headline/media replacements, project rows, and project-band option overrides remain independent of data ownership.

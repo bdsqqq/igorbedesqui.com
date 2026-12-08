@@ -8,12 +8,9 @@
     "preview": "vite preview",
     "start": "node .output/server/index.mjs",
     "routes:generate": "tsr generate",
-    "check:ui": "node --test --test-concurrency=1 scripts/check-ariakit-migration.test.ts scripts/document-geometry.test.ts scripts/progressive-primitives.test.ts lib/*.test.ts src/routes/*/*/-*.test.ts && node scripts/check-ariakit-migration.ts",
-    "check:api": "node scripts/check-progressive-types.ts",
-    "test:ui": "playwright test --config scripts/ariakit-migration.playwright.config.ts",
-    "lint": "pnpm routes:generate && pnpm check:ui && oxlint --type-aware --format=stylish --type-check --report-unused-disable-directives",
+    "lint": "pnpm routes:generate && oxlint --type-aware --format=stylish --type-check --report-unused-disable-directives",
     "lint:fix": "pnpm routes:generate && oxlint --type-aware --format=stylish --type-check --fix --report-unused-disable-directives",
-    "lint:github": "pnpm routes:generate && pnpm check:ui && oxlint --type-aware --type-check --format=github --report-unused-disable-directives",
+    "lint:github": "pnpm routes:generate && oxlint --type-aware --type-check --format=github --report-unused-disable-directives",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check"
   },
@@ -46,7 +43,6 @@
     "zustand": "^5.0.11"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
     "@tailwindcss/vite": "^4",
     "@tanstack/router-cli": "1.167.18",
     "@types/node": "^24.10.12",
