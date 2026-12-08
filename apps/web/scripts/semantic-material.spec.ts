@@ -42,6 +42,20 @@ function lightness(rgb: number[]) {
       Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
   );
 }
+/** Paint after the row's color transition finishes, not mid-flight. */
+async function settledPaint(locator: Locator) {
+  let last = "";
+  await expect
+    .poll(async () => {
+      const current = JSON.stringify(await paint(locator));
+      const stable = current === last;
+      last = current;
+      return stable;
+    })
+    .toBe(true);
+  return JSON.parse(last) as Awaited<ReturnType<typeof paint>>;
+}
+
 function contrast({
   background,
   foreground,
@@ -279,7 +293,7 @@ for (const colorScheme of ["dark", "light"]) {
           ),
         )
         .toBeGreaterThan(0.065);
-      const hovered = await paint(title);
+      const hovered = await settledPaint(title);
       expect(contrast(hovered)).toBeGreaterThanOrEqual(4.5);
       const sibling = page.locator('main a[href="/work/bebop"] h3').first();
       expect(contrast(await paint(sibling))).toBeLessThan(contrast(resting));

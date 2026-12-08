@@ -270,7 +270,7 @@ function LayerPalette() {
                   </span>
                 ))}
               </span>
-              <code className="mt-2 block text-xs group-aria-pressed:underline underline-offset-4 [overflow-wrap:anywhere]">
+              <code className="mt-2 block text-xs tracking-[-0.05em] group-aria-pressed:underline underline-offset-4 [overflow-wrap:anywhere]">
                 {offset.utility}
               </code>
             </Role.button>
