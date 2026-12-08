@@ -57,6 +57,9 @@ test("real DialogClose preserves icon-only and text children; the old undefined 
   );
   try {
     const stylingURL = pathToFileURL(path.join(directory, "styling.mjs")).href;
+    const ownershipURL = pathToFileURL(
+      path.join(directory, "ownership.mjs"),
+    ).href;
     const compile = (source) =>
       ts
         .transpileModule(source, {
@@ -73,13 +76,24 @@ test("real DialogClose preserves icon-only and text children; the old undefined 
             JSON.stringify(
               specifier === "@/lib/styling"
                 ? stylingURL
-                : import.meta.resolve(specifier),
+                : specifier === "./ownership"
+                  ? ownershipURL
+                  : import.meta.resolve(specifier),
             ),
         );
     await writeFile(
       new URL(stylingURL),
       compile(
         await readFile(new URL("../lib/styling.ts", import.meta.url), "utf8"),
+      ),
+    );
+    await writeFile(
+      new URL(ownershipURL),
+      compile(
+        await readFile(
+          new URL("../components/ui/ownership.ts", import.meta.url),
+          "utf8",
+        ),
       ),
     );
     const source = await readFile(

@@ -313,7 +313,8 @@ test("border forwards native props and keeps zero/false wrapper values", async (
 
 test("the owner guard check detects a deliberately broken isolated fixture", async () => {
   const filename = "components/ui/Dialog.tsx";
-  const source = await readFile(path.join(root, filename), "utf8");
+  const guard = "components/ui/ownership.ts";
+  const source = await readFile(path.join(root, guard), "utf8");
   const broken = source.replace(
     "open !== undefined && (defaultOpen !== undefined || !onOpenChange)",
     "false",
@@ -328,7 +329,7 @@ test("the owner guard check detects a deliberately broken isolated fixture", asy
           /requires onOpenChange/,
         );
       },
-      { [filename]: broken },
+      { [guard]: broken },
     ),
     /Missing expected exception/,
   );

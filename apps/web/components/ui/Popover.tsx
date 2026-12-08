@@ -3,7 +3,12 @@
 import * as React from "react";
 import * as Ariakit from "@ariakit/react";
 import { cn } from "@/lib/styling";
-import type { OpenStateProps, AsChildProps } from "./ownership";
+import {
+  assertOpenOwnership,
+  assertSingleSlot,
+  type OpenStateProps,
+  type AsChildProps,
+} from "./ownership";
 import { type VariantProps, cva } from "class-variance-authority";
 
 const PopoverModalContext = React.createContext(false);
@@ -15,11 +20,7 @@ function Popover({
   onOpenChange,
   modal = false,
 }: React.PropsWithChildren<OpenStateProps & { modal?: boolean }>) {
-  if (open !== undefined && (defaultOpen !== undefined || !onOpenChange)) {
-    throw new Error(
-      "Popover requires onOpenChange with open and forbids defaultOpen with open",
-    );
-  }
+  assertOpenOwnership("Popover", { open, defaultOpen, onOpenChange });
   return (
     <Ariakit.PopoverProvider
       open={open}
@@ -38,9 +39,7 @@ function PopoverTrigger({
 }: AsChildProps<
   React.ComponentPropsWithRef<typeof Ariakit.PopoverDisclosure>
 >) {
-  if (asChild && props.render !== undefined) {
-    throw new Error("PopoverTrigger accepts either asChild or render");
-  }
+  assertSingleSlot("PopoverTrigger", { asChild, render: props.render });
   const context = Ariakit.usePopoverContext();
   const store = props.store ?? context;
   const open = Ariakit.useStoreState(store, "open");

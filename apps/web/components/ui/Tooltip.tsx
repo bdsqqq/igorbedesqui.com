@@ -4,7 +4,12 @@ import * as React from "react";
 import * as Ariakit from "@ariakit/react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/styling";
-import type { AsChildProps, OpenStateProps } from "./ownership";
+import {
+  assertOpenOwnership,
+  assertSingleSlot,
+  type AsChildProps,
+  type OpenStateProps,
+} from "./ownership";
 
 type TooltipOptions = VariantProps<typeof tooltipVariants> & {
   side?: "bottom" | "left" | "right" | "top";
@@ -22,11 +27,7 @@ export function TooltipRoot({
   onOpenChange,
   ...props
 }: TooltipRootProps) {
-  if (open !== undefined && (defaultOpen !== undefined || !onOpenChange)) {
-    throw new Error(
-      "TooltipRoot requires onOpenChange with open and forbids defaultOpen with open",
-    );
-  }
+  assertOpenOwnership("TooltipRoot", { open, defaultOpen, onOpenChange });
   return (
     <Ariakit.TooltipProvider
       showTimeout={200}
@@ -43,8 +44,7 @@ export function TooltipTrigger({
   children,
   ...props
 }: AsChildProps<React.ComponentPropsWithRef<typeof Ariakit.TooltipAnchor>>) {
-  if (asChild && props.render !== undefined)
-    throw new Error("TooltipTrigger accepts either asChild or render");
+  assertSingleSlot("TooltipTrigger", { asChild, render: props.render });
   return (
     <Ariakit.TooltipAnchor
       {...props}

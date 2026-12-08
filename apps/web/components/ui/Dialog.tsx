@@ -3,7 +3,12 @@
 import * as React from "react";
 import * as Ariakit from "@ariakit/react";
 import { cn } from "@/lib/styling";
-import type { OpenStateProps, AsChildProps } from "./ownership";
+import {
+  assertOpenOwnership,
+  assertSingleSlot,
+  type OpenStateProps,
+  type AsChildProps,
+} from "./ownership";
 
 const DialogModalContext = React.createContext(true);
 
@@ -14,11 +19,7 @@ function Dialog({
   onOpenChange,
   modal = true,
 }: React.PropsWithChildren<OpenStateProps & { modal?: boolean }>) {
-  if (open !== undefined && (defaultOpen !== undefined || !onOpenChange)) {
-    throw new Error(
-      "Dialog requires onOpenChange with open and forbids defaultOpen with open",
-    );
-  }
+  assertOpenOwnership("Dialog", { open, defaultOpen, onOpenChange });
   return (
     <Ariakit.DialogProvider
       open={open}
@@ -35,9 +36,7 @@ function DialogTrigger({
   children,
   ...props
 }: AsChildProps<React.ComponentPropsWithRef<typeof Ariakit.DialogDisclosure>>) {
-  if (asChild && props.render !== undefined) {
-    throw new Error("DialogTrigger accepts either asChild or render");
-  }
+  assertSingleSlot("DialogTrigger", { asChild, render: props.render });
   const context = Ariakit.useDialogContext();
   const store = props.store ?? context;
   const open = Ariakit.useStoreState(store, "open");
@@ -57,9 +56,7 @@ function DialogClose({
   children,
   ...props
 }: AsChildProps<React.ComponentPropsWithRef<typeof Ariakit.DialogDismiss>>) {
-  if (asChild && props.render !== undefined) {
-    throw new Error("DialogClose accepts either asChild or render");
-  }
+  assertSingleSlot("DialogClose", { asChild, render: props.render });
   return (
     <Ariakit.DialogDismiss
       {...props}

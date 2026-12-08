@@ -13,7 +13,7 @@ import { Cross2Icon, EnterFullScreenIcon } from "@radix-ui/react-icons";
 import { motion, useReducedMotion } from "motion/react";
 import { Image } from "@/components/ui/Image";
 import { ComponentProps, useId, useState } from "react";
-import type { OpenStateProps } from "./ownership";
+import { assertOpenOwnership, type OpenStateProps } from "./ownership";
 
 const MotionImage = motion(Image);
 const MotionBorder = motion(Border);
@@ -27,14 +27,11 @@ export const LightBox = ({
   ...props
 }: ComponentProps<typeof MotionImage> &
   OpenStateProps & { className?: string }) => {
-  if (
-    controlledOpen !== undefined &&
-    (defaultOpen !== undefined || !onOpenChange)
-  ) {
-    throw new Error(
-      "LightBox requires onOpenChange with open and forbids defaultOpen with open",
-    );
-  }
+  assertOpenOwnership("LightBox", {
+    open: controlledOpen,
+    defaultOpen,
+    onOpenChange,
+  });
   const [localOpen, setLocalOpen] = useState(defaultOpen ?? false);
   const open = controlledOpen ?? localOpen;
   const setOpen = (next: boolean) => {
