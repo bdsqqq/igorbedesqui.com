@@ -4,19 +4,27 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import test from "node:test";
-import { createElement as h } from "react";
+import {
+  createElement as h,
+  type ComponentType,
+  type HTMLAttributes,
+} from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 // Transpile-only loader: no compiler program, typecheck, browser, or build.
-async function fixture(run, overrides = {}) {
+type Load = <T>(file: string) => Promise<T>;
+async function fixture(
+  run: (load: Load) => Promise<void>,
+  overrides: Record<string, string> = {},
+) {
   const directory = await mkdtemp(
     path.join(tmpdir(), "progressive-primitives-"),
   );
-  const modules = new Map();
-  async function compile(filename) {
-    if (modules.has(filename)) return modules.get(filename);
+  const modules = new Map<string, string>();
+  async function compile(filename: string): Promise<string> {
+    if (modules.has(filename)) return modules.get(filename)!;
     const output = path.join(directory, `${modules.size}.mjs`);
     modules.set(filename, output);
     const source =
@@ -63,7 +71,7 @@ async function fixture(run, overrides = {}) {
   }
   try {
     await run(
-      async (filename) =>
+      async (filename: string) =>
         import(pathToFileURL(await compile(path.join(root, filename))).href),
     );
   } finally {
@@ -72,20 +80,25 @@ async function fixture(run, overrides = {}) {
 }
 
 test("clipboard capability resolves its adapter per invocation and returns expected failures", async () =>
-  fixture(async (load) => {
-    const { copyText } = await load("lib/clipboard.ts");
+  fixture(async (load: Load) => {
+    const { copyText } =
+      await load<typeof import("../lib/clipboard.ts")>("lib/clipboard.ts");
     const descriptor = Object.getOwnPropertyDescriptor(globalThis, "navigator");
-    const writes = [];
+    const writes: unknown[] = [];
     try {
       Object.defineProperty(globalThis, "navigator", {
         configurable: true,
-        value: { clipboard: { writeText: async (text) => writes.push(text) } },
+        value: {
+          clipboard: { writeText: async (text: string) => writes.push(text) },
+        },
       });
       assert.deepEqual(await copyText(""), { status: "success" });
       Object.defineProperty(globalThis, "navigator", {
         configurable: true,
         value: {
-          clipboard: { writeText: async (text) => writes.push(`next:${text}`) },
+          clipboard: {
+            writeText: async (text: string) => writes.push(`next:${text}`),
+          },
         },
       });
       await copyText("value");
@@ -114,19 +127,20 @@ test("clipboard capability resolves its adapter per invocation and returns expec
       const unavailable = await copyText("no");
       assert.equal(unavailable.status, "error");
       assert.equal(unavailable.reason, "unavailable");
+      assert.ok(unavailable.error instanceof Error);
       assert.match(unavailable.error.message, /Clipboard is unavailable/);
     } finally {
       if (descriptor)
         Object.defineProperty(globalThis, "navigator", descriptor);
-      else delete globalThis.navigator;
+      else delete (globalThis as { navigator?: unknown }).navigator;
     }
   }));
 
 test("portal registries are independent and stale cleanup cannot delete a newer registration", async () =>
-  fixture(async (load) => {
-    const { createPortalStore, InPortal } = await load(
-      "src/routes/library/portals/-portal.tsx",
-    );
+  fixture(async (load: Load) => {
+    const { createPortalStore, InPortal } = await load<
+      typeof import("../src/routes/library/portals/-portal.tsx")
+    >("src/routes/library/portals/-portal.tsx");
     const first = createPortalStore();
     const second = createPortalStore();
     const old = { name: "same", intendedOut: "out" };
@@ -147,20 +161,26 @@ test("portal registries are independent and stale cleanup cannot delete a newer 
     assert.throws(
       () =>
         renderToStaticMarkup(
-          h(InPortal, { name: "missing", outPortalName: "out" }),
+          h(InPortal, {
+            name: "missing",
+            outPortalName: "out",
+            children: null,
+          }),
         ),
       /Missing PortalStoreProvider/,
     );
   }));
 
 test("runtime owner conflicts fail clearly, including false open", async () =>
-  fixture(async (load) => {
+  fixture(async (load: Load) => {
     for (const [file, name] of [
       ["Dialog", "Dialog"],
       ["Popover", "Popover"],
       ["Tooltip", "TooltipRoot"],
     ]) {
-      const components = await load(`components/ui/${file}.tsx`);
+      const components = await load<
+        Record<string, ComponentType<Record<string, unknown>>>
+      >(`components/ui/${file}.tsx`);
       assert.throws(
         () => renderToStaticMarkup(h(components[name], { open: false })),
         /requires onOpenChange/,
@@ -177,7 +197,9 @@ test("runtime owner conflicts fail clearly, including false open", async () =>
         /forbids defaultOpen/,
       );
     }
-    const { Dialog, DialogTrigger } = await load("components/ui/Dialog.tsx");
+    const { Dialog, DialogTrigger } = await load<
+      typeof import("../components/ui/Dialog.tsx")
+    >("components/ui/Dialog.tsx");
     assert.throws(
       () =>
         renderToStaticMarkup(
@@ -186,6 +208,7 @@ test("runtime owner conflicts fail clearly, including false open", async () =>
             null,
             h(
               DialogTrigger,
+              // @ts-expect-error asChild and render cannot both own the trigger
               { asChild: true, render: h("button") },
               h("button"),
             ),
@@ -196,8 +219,10 @@ test("runtime owner conflicts fail clearly, including false open", async () =>
   }));
 
 test("copy feedback preserves caller icon slots, including zero and no icon", async () =>
-  fixture(async (load) => {
-    const { CopyButton } = await load("components/ui/CopyButton.tsx");
+  fixture(async (load: Load) => {
+    const { CopyButton } = await load<
+      typeof import("../components/ui/CopyButton.tsx")
+    >("components/ui/CopyButton.tsx");
     for (const icon of [
       0,
       null,
@@ -210,7 +235,7 @@ test("copy feedback preserves caller icon slots, including zero and no icon", as
       );
       assert.match(markup, /class="copy-feedback"/);
       assert.match(markup, /data-visible="false"/);
-      if (icon === 0 || icon?.left === 0)
+      if (icon === 0 || (icon as { left?: unknown } | null)?.left === 0)
         assert.match(markup, /data-visible="true">0<\/span>/);
       if (typeof icon === "object" && icon?.right)
         assert.match(markup, /data-caller-icon="right"/);
@@ -218,22 +243,26 @@ test("copy feedback preserves caller icon slots, including zero and no icon", as
   }));
 
 test("copy forwards native render props; its own handler respects cancellation and lazy reads", async () =>
-  fixture(async (load) => {
-    const { CopyButton } = await load("components/ui/CopyButton.tsx");
-    const writes = [];
+  fixture(async (load: Load) => {
+    const { CopyButton } = await load<
+      typeof import("../components/ui/CopyButton.tsx")
+    >("components/ui/CopyButton.tsx");
+    const writes: unknown[] = [];
     let reads = 0;
-    let endpoint;
-    const callbacks = [];
+    let endpoint: (HTMLAttributes<HTMLElement> & { ref?: unknown }) | undefined;
+    const callbacks: boolean[] = [];
     const descriptor = Object.getOwnPropertyDescriptor(globalThis, "navigator");
     try {
       Object.defineProperty(globalThis, "navigator", {
         configurable: true,
-        value: { clipboard: { writeText: async (text) => writes.push(text) } },
+        value: {
+          clipboard: { writeText: async (text: string) => writes.push(text) },
+        },
       });
-      let handler;
-      const copied = [];
-      const failed = [];
-      function Capture(props) {
+      let handler: ((event: unknown) => void) | undefined;
+      const copied: string[] = [];
+      const failed: unknown[] = [];
+      function Capture(props: Parameters<typeof CopyButton>[0]) {
         const tree = CopyButton(props);
         handler = tree.props.children.props.onClick;
         return tree;
@@ -245,23 +274,24 @@ test("copy forwards native render props; its own handler respects cancellation a
             return "lazy";
           },
           title: "custom",
-          onCopied: (text) => copied.push(text),
-          onCopyError: (error) => failed.push(error),
+          onCopied: (text: string) => copied.push(text),
+          onCopyError: (error: unknown) => failed.push(error),
           ref: () => {},
-          onClick: (event) => callbacks.push(event.defaultPrevented),
-          render: (props) => {
+          onClick: (event: { defaultPrevented: boolean }) =>
+            callbacks.push(event.defaultPrevented),
+          render: (props: HTMLAttributes<HTMLElement>) => {
             endpoint = props;
             return h("button", props);
           },
         }),
       );
       assert.match(markup, /title="custom"/);
-      assert.equal(typeof endpoint.ref, "function");
+      assert.equal(typeof endpoint!.ref, "function");
       assert.equal(reads, 0);
-      handler({ defaultPrevented: true });
+      handler!({ defaultPrevented: true });
       await Promise.resolve();
       assert.equal(reads, 0);
-      handler({ defaultPrevented: false });
+      handler!({ defaultPrevented: false });
       await new Promise(setImmediate);
       assert.deepEqual(writes, ["lazy"]);
       assert.deepEqual(callbacks, [true, false]);
@@ -277,34 +307,38 @@ test("copy forwards native render props; its own handler respects cancellation a
           },
         },
       });
-      handler({ defaultPrevented: false });
+      handler!({ defaultPrevented: false });
       await new Promise(setImmediate);
       assert.deepEqual(copied, ["lazy"]);
       assert.deepEqual(failed, [denied]);
     } finally {
       if (descriptor)
         Object.defineProperty(globalThis, "navigator", descriptor);
-      else delete globalThis.navigator;
+      else delete (globalThis as { navigator?: unknown }).navigator;
     }
   }));
 
 test("border forwards native props and keeps zero/false wrapper values", async () =>
-  fixture(async (load) => {
-    const { Border } = await load("components/ui/Border.tsx");
+  fixture(async (load: Load) => {
+    const { Border } = await load<typeof import("../components/ui/Border.tsx")>(
+      "components/ui/Border.tsx",
+    );
     assert.match(
-      renderToStaticMarkup(h(Border, { asWrapper: true, title: "wrapper" }, 0)),
+      renderToStaticMarkup(
+        h(Border, { asWrapper: true, title: "wrapper", children: 0 }),
+      ),
       /title="wrapper"[^>]*>0<\/span>/,
     );
     assert.match(
-      renderToStaticMarkup(h(Border, { asWrapper: true }, false)),
+      renderToStaticMarkup(h(Border, { asWrapper: true, children: false })),
       /<span[^>]*><\/span>/,
     );
     const markup = renderToStaticMarkup(
-      h(
-        Border,
-        { title: "outer", className: "custom" },
-        h("div", { "data-child": "kept" }),
-      ),
+      h(Border, {
+        title: "outer",
+        className: "custom",
+        children: h("div", { "data-child": "kept" }),
+      }),
     );
     assert.match(markup, /title="outer"/);
     assert.match(markup, /data-child="kept"/);
@@ -322,9 +356,11 @@ test("the owner guard check detects a deliberately broken isolated fixture", asy
   assert.notEqual(broken, source);
   await assert.rejects(
     fixture(
-      async (load) => {
-        const { Dialog } = await load(filename);
+      async (load: Load) => {
+        const { Dialog } =
+          await load<typeof import("../components/ui/Dialog.tsx")>(filename);
         assert.throws(
+          // @ts-expect-error controlled open requires onOpenChange
           () => renderToStaticMarkup(h(Dialog, { open: false })),
           /requires onOpenChange/,
         );

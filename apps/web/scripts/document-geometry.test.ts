@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { aligned, borderless, compensated } from "./document-geometry.mjs";
+import { aligned, borderless, compensated } from "./document-geometry.ts";
 
-const frame = (left, margin = 0, padding = 16) => ({
+const frame = (left: number, margin = 0, padding = 16) => ({
   tag: "DIV",
   left,
   border: [1, 1, 1, 1],
@@ -55,7 +55,7 @@ test("inline edges reject borders and rings while allowing focus outlines", () =
 });
 
 test("computed shadow sampling rejects a real ring and ignores transparent placeholders", async () => {
-  const { measure } = await import("./document-geometry.mjs");
+  const { measure } = await import("./document-geometry.ts");
   const original = new Map(
     ["getComputedStyle", "document", "NodeFilter"].map((key) => [
       key,
@@ -63,14 +63,14 @@ test("computed shadow sampling rejects a real ring and ignores transparent place
     ]),
   );
   try {
-    globalThis.NodeFilter = { SHOW_TEXT: 4 };
-    globalThis.document = {
-      createTreeWalker: () => ({ nextNode: () => null }),
-    };
+    Object.assign(globalThis, { NodeFilter: { SHOW_TEXT: 4 } });
+    Object.assign(globalThis, {
+      document: { createTreeWalker: () => ({ nextNode: () => null }) },
+    });
     const element = {
       tagName: "SPAN",
       getBoundingClientRect: () => ({ left: 100, right: 200, width: 100 }),
-    };
+    } as unknown as Element;
     for (const [shadow, visible] of [
       ["none", false],
       ["rgba(0, 0, 0, 0) 0px 0px 0px 1px, rgb(0, 0, 0) 0px 0px 0px 0px", false],
@@ -80,17 +80,19 @@ test("computed shadow sampling rejects a real ring and ignores transparent place
       ],
       ["rgba(0, 0, 0, 0.2) 0px 0px 0px 1px", true],
     ]) {
-      globalThis.getComputedStyle = () =>
-        new Proxy(
-          { boxShadow: shadow },
-          { get: (object, key) => object[key] ?? "0px" },
-        );
-      assert.equal(measure(element).visibleShadow, visible, shadow);
+      Object.assign(globalThis, {
+        getComputedStyle: () =>
+          new Proxy({ boxShadow: shadow } as Record<PropertyKey, unknown>, {
+            get: (object, key) =>
+              key === "getPropertyValue" ? () => "0px" : (object[key] ?? "0px"),
+          }),
+      });
+      assert.equal(measure(element).visibleShadow, visible, String(shadow));
     }
   } finally {
     for (const [key, descriptor] of original) {
       if (descriptor) Object.defineProperty(globalThis, key, descriptor);
-      else delete globalThis[key];
+      else delete (globalThis as Record<string, unknown>)[key];
     }
   }
 });

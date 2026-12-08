@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { pathToFileURL } from "node:url";
-import { createElement } from "react";
+import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 import {
@@ -12,13 +12,14 @@ import {
   formatDiagnostics,
   readMigrationSources,
   staticPageRoutes,
-} from "./check-ariakit-migration.mjs";
+} from "./check-ariakit-migration.ts";
 
-const audit = (source) =>
+const audit = (source: string) =>
   auditMigrationSources(new Map([["src/routes/fixture.tsx", source]]), {
     boundaries: false,
   });
-const rules = (source) => audit(source).map((diagnostic) => diagnostic.rule);
+const rules = (source: string) =>
+  audit(source).map((diagnostic) => diagnostic.rule);
 
 test("legacy palette references are rejected without banning inherited materials or authored artwork", () => {
   assert.ok(
@@ -60,7 +61,7 @@ test("real DialogClose preserves icon-only and text children; the old undefined 
     const ownershipURL = pathToFileURL(
       path.join(directory, "ownership.mjs"),
     ).href;
-    const compile = (source) =>
+    const compile = (source: string) =>
       ts
         .transpileModule(source, {
           compilerOptions: {
@@ -100,7 +101,7 @@ test("real DialogClose preserves icon-only and text children; the old undefined 
       new URL("../components/ui/Dialog.tsx", import.meta.url),
       "utf8",
     );
-    const render = async (name, code, child) => {
+    const render = async (name: string, code: string, child: ReactNode) => {
       const filename = path.join(directory, `${name}.mjs`);
       await writeFile(filename, compile(code));
       const { Dialog, DialogClose } = await import(
@@ -115,7 +116,15 @@ test("real DialogClose preserves icon-only and text children; the old undefined 
       );
     };
     // An icon slot and children are separate consumer inputs, as in the site's Button.
-    function IconSlotButton({ icon, children, ...props }) {
+    function IconSlotButton({
+      icon,
+      children,
+      ...props
+    }: {
+      icon?: ReactNode;
+      children?: ReactNode;
+      [key: string]: unknown;
+    }) {
       return createElement("button", props, icon, children);
     }
     const icon = createElement(IconSlotButton, {

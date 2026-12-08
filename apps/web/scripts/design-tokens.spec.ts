@@ -1,8 +1,8 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page, type Locator } from "@playwright/test";
 
-async function ready(page) {
+async function ready(page: Page) {
   const response = await page.goto("/library/tokens");
-  expect(response.ok()).toBe(true);
+  expect(response!.ok()).toBe(true);
   await expect(
     page.getByRole("heading", { name: "Tokens", exact: true }),
   ).toBeVisible();
@@ -11,19 +11,19 @@ async function ready(page) {
   ).not.toContainText("…");
 }
 
-const swatch = (page, theme, name) =>
+const swatch = (page: Page, theme: string, name: string) =>
   page.locator(`[data-token-theme="${theme}"][data-swatch="${name}"]`);
 
-async function rgba(locator, property) {
-  return locator.evaluate((element, property) => {
+async function rgba(locator: Locator, property = "") {
+  return locator.evaluate((element: Element, property: string) => {
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 1;
     const context = canvas.getContext("2d");
-    context.fillStyle = property
+    context!.fillStyle = property
       ? getComputedStyle(element).getPropertyValue(property)
       : getComputedStyle(element).backgroundColor;
-    context.fillRect(0, 0, 1, 1);
-    return [...context.getImageData(0, 0, 1, 1).data];
+    context!.fillRect(0, 0, 1, 1);
+    return [...context!.getImageData(0, 0, 1, 1).data];
   }, property);
 }
 
@@ -48,7 +48,7 @@ test("token page uses the site bands without cards, subtitles, or disclosures", 
       .locator("[data-swatch]"),
   ).toHaveCount(2);
   const sizes = await page.evaluate(() => [
-    getComputedStyle(document.querySelector("main h1")).fontSize,
+    getComputedStyle(document.querySelector("main h1")!).fontSize,
     getComputedStyle(document.body).fontSize,
   ]);
   expect(sizes[0]).toBe(sizes[1]);
@@ -68,7 +68,8 @@ test("type specimens keep their complete line boxes", async ({ page }) => {
         const text = range.getBoundingClientRect();
         const style = getComputedStyle(element);
         return {
-          name: element.closest("[data-definition]").dataset.definition,
+          name: (element.closest("[data-definition]") as HTMLElement).dataset
+            .definition,
           height: box.height,
           client: element.clientHeight,
           scroll: element.scrollHeight,
@@ -107,7 +108,7 @@ test("palette grids stay compact and expose sources by pointer, tap, and keyboar
     expect(size.columns).toBe(width < 640 ? 2 : 3);
     expect(size.height).toBeLessThan(width < 640 ? 1500 : 700);
     expect(
-      (await page.locator("[data-layer-palette]").boundingBox()).height,
+      (await page.locator("[data-layer-palette]").boundingBox())!.height,
     ).toBeLessThan(width < 640 ? 1200 : 600);
     const first = page.locator('[data-palette-token="--color-canvas"]');
     await first.focus();
@@ -176,15 +177,15 @@ for (const width of [320, 1440]) {
     test(`source palettes preserve local schemes and page bounds: ${width} ${colorScheme}`, async ({
       page,
     }) => {
-      const errors = [];
+      const errors: string[] = [];
       page.on("pageerror", (error) => errors.push(error.message));
       await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ colorScheme });
+      await page.emulateMedia({ colorScheme: colorScheme as "light" | "dark" });
       await ready(page);
       for (const [theme, color] of [
         ["dark", [10, 10, 10, 255]],
         ["light", [255, 255, 255, 255]],
-      ]) {
+      ] as [string, number[]][]) {
         await expect(
           page.locator(
             `[data-token-theme="${theme}"][data-swatch^="--color-"]`,
@@ -294,7 +295,7 @@ test("framework defaults are available without masquerading as authored configur
 }) => {
   await ready(page);
   const status = page.getByRole("status", { name: "Token results" });
-  const authored = Number((await status.textContent()).split("/")[1]);
+  const authored = Number((await status.textContent())!.split("/")[1]);
   expect(authored).toBeGreaterThan(0);
   const search = page.getByRole("searchbox");
   await search.fill("--text-9xl");
@@ -302,11 +303,11 @@ test("framework defaults are available without masquerading as authored configur
   await page.getByRole("checkbox", { name: "Defaults", exact: true }).check();
   await expect(page.locator('[data-definition="--text-9xl"]')).toBeVisible();
   await search.fill("");
-  expect(Number((await status.textContent()).split("/")[1])).toBeGreaterThan(
+  expect(Number((await status.textContent())!.split("/")[1])).toBeGreaterThan(
     authored,
   );
   await page.getByRole("checkbox", { name: "Defaults", exact: true }).uncheck();
-  expect(Number((await status.textContent()).split("/")[1])).toBe(authored);
+  expect(Number((await status.textContent())!.split("/")[1])).toBe(authored);
 });
 
 test("numeric layer samples match the literal site utilities", async ({
@@ -315,11 +316,11 @@ test("numeric layer samples match the literal site utilities", async ({
   await ready(page);
   const colors = await page.locator("[data-offset]").evaluateAll((elements) =>
     elements
-      .filter((element) => /^ak-layer-\d/.test(element.dataset.offset))
+      .filter((element) => /^ak-layer-\d/.test(element.dataset.offset ?? ""))
       .map((element) => {
         const native = document.createElement("span");
         native.className = `ak-layer ${element.dataset.offset}`;
-        element.parentElement.append(native);
+        element.parentElement!.append(native);
         const result = {
           utility: element.dataset.offset,
           theme: element.dataset.offsetTheme,
@@ -345,7 +346,7 @@ test("source-derived state samples match the real row and keyboard adjustment st
       exact: true,
     });
     const row = scope.getByRole("button", { name: /^List row/ });
-    const utility = (await row.locator("span").textContent()).replace(
+    const utility = (await row.locator("span").textContent())!.replace(
       "hover:",
       "",
     );

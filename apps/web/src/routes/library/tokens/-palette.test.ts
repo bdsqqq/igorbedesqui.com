@@ -1,8 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { groupColors } from "./-palette.ts";
+import type { Definition, Token } from "./-catalog.ts";
 
-const token = (name, value, options = {}) => ({
+const token = (
+  name: string,
+  value: string,
+  options: Partial<Definition> = {},
+): Token => ({
   name,
   definitions: [
     {

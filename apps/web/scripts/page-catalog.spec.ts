@@ -2,17 +2,17 @@ import { test, expect } from "@playwright/test";
 import {
   readMigrationSources,
   staticPageRoutes,
-} from "./check-ariakit-migration.mjs";
+} from "./check-ariakit-migration.ts";
 
 const pages = staticPageRoutes(await readMigrationSources());
-const normalize = (path) => path.replace(/\/$/, "") || "/";
+const normalize = (path: string) => path.replace(/\/$/, "") || "/";
 
 for (const section of ["play", "library", "work", "writing"]) {
   test(`${section} index lists every available child page`, async ({
     page,
   }) => {
     const response = await page.goto(`/${section}`);
-    expect(response.ok()).toBe(true);
+    expect(response!.ok()).toBe(true);
     await expect(
       page.getByRole("button", { name: "inspect portals", exact: true }),
     ).toBeAttached();
@@ -27,7 +27,7 @@ for (const section of ["play", "library", "work", "writing"]) {
           await links.evaluateAll((elements) =>
             elements.map((element) => element.getAttribute("href")),
           )
-        ).map(normalize),
+        ).map((href) => normalize(href ?? "")),
       ),
     ].sort();
     expect(listed).toEqual(expected);
@@ -63,14 +63,14 @@ test("work and writing listings agree with each page's document title", async ({
     for (const entry of entries) {
       expect(entry.title).toBeTruthy();
       expect(entry.description).toBeTruthy();
-      const response = await page.goto(entry.href);
-      expect(response.ok()).toBe(true);
+      const response = await page.goto(entry.href!);
+      expect(response!.ok()).toBe(true);
       expect((await page.title()).toLowerCase()).toContain(
-        entry.title.toLowerCase(),
+        entry.title!.toLowerCase(),
       );
       await expect(page.locator('meta[name="description"]')).toHaveAttribute(
         "content",
-        entry.description,
+        entry.description!,
       );
     }
   }

@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { createHash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -6,9 +6,9 @@ import path from "node:path";
 import {
   readMigrationSources,
   staticPageRoutes,
-} from "./check-ariakit-migration.mjs";
+} from "./check-ariakit-migration.ts";
 
-async function gotoReady(page, route) {
+async function gotoReady(page: Page, route: string) {
   const response = await page.goto(route, { waitUntil: "load" });
   expect(response?.ok()).toBe(true);
   // This root-shell portal also exists on full-bleed demos without a page grid.
@@ -24,7 +24,7 @@ test.beforeEach(async ({ page }) => {
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,
       value: {
-        writeText: async (text) => {
+        writeText: async (text: string) => {
           window.__migrationClipboard.push(text);
         },
       },
@@ -44,8 +44,8 @@ test("tooltip responds to hover, keyboard focus and Escape without moving focus"
   const bounds = await button.boundingBox();
   expect(bounds).not.toBeNull();
   await page.mouse.move(
-    bounds.x + bounds.width / 2 + 2,
-    bounds.y + bounds.height / 2,
+    bounds!.x + bounds!.width / 2 + 2,
+    bounds!.y + bounds!.height / 2,
   );
   const tooltip = page
     .getByRole("tooltip")
@@ -75,8 +75,8 @@ test("all source-derived public pages hydrate without uncaught exceptions", asyn
   const failures = [];
   const visited = [];
   for (const route of publicRoutes) {
-    const errors = [];
-    const onError = (error) => errors.push(error.message);
+    const errors: string[] = [];
+    const onError = (error: Error) => errors.push(error.message);
     page.on("pageerror", onError);
     try {
       await gotoReady(page, route);
@@ -85,12 +85,15 @@ test("all source-derived public pages hydrate without uncaught exceptions", asyn
       );
       // Browser work after hydration gets one animation frame to surface queued render errors.
       await page.evaluate(
-        () => new Promise((resolve) => requestAnimationFrame(() => resolve())),
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => resolve()),
+          ),
       );
       if (errors.length) failures.push({ route, errors });
       visited.push(route);
     } catch (error) {
-      failures.push({ route, errors: [...errors, error.message] });
+      failures.push({ route, errors: [...errors, (error as Error).message] });
     } finally {
       page.off("pageerror", onError);
     }
@@ -313,8 +316,8 @@ for (const width of [390, 1280]) {
       .filter({ hasText: "Recently I've been curious" })
       .first();
     const bounds = await paragraph.boundingBox();
-    expect(bounds.x).toBeGreaterThanOrEqual(0);
-    expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
+    expect(bounds!.x).toBeGreaterThanOrEqual(0);
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
     expect(
       await page
         .locator("html")
@@ -432,7 +435,9 @@ for (const state of [
 ]) {
   test(`frame geometry and visible ink: ${state.name}`, async ({ page }) => {
     await page.setViewportSize({ width: state.width, height: state.height });
-    await page.emulateMedia({ colorScheme: state.colorScheme });
+    await page.emulateMedia({
+      colorScheme: state.colorScheme as "light" | "dark",
+    });
     await gotoReady(page, "/");
     await page
       .getByRole("button", { name: "email", exact: true })
@@ -452,7 +457,7 @@ for (const state of [
       const rect = element.getBoundingClientRect();
       const style = getComputedStyle(element);
       const button = element.querySelector("button");
-      const buttonStyle = getComputedStyle(button);
+      const buttonStyle = getComputedStyle(button!);
       return {
         x: rect.x,
         right: rect.right,

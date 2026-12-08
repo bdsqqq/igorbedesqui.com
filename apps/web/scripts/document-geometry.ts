@@ -1,18 +1,40 @@
 import assert from "node:assert/strict";
 
+/** Geometry sampled in the page by `measure`; only the fields consumers read. */
+export type Box = {
+  tag: string;
+  left: number;
+  border: number[];
+  padding: number[];
+  margin: number[];
+  contentLeft: number;
+  visibleShadow?: boolean;
+  shadow?: string;
+  outlineWidth?: string;
+  textLeft?: number | null;
+  width?: number;
+  [key: string]: unknown;
+};
+
 // Smaller than one CSS pixel: the regression is a whole-pixel inward shift.
-export function aligned(actual, expected, label = "document coordinate") {
+export function aligned(
+  actual: number | null,
+  expected: number | null,
+  label = "document coordinate",
+) {
   assert.ok(
     Number.isFinite(actual) && Number.isFinite(expected),
     `${label}: missing geometry`,
   );
   assert.ok(
-    Math.abs(actual - expected) <= 0.25,
+    Math.abs(actual! - expected!) <= 0.25,
     `${label}: ${actual} != ${expected}`,
   );
 }
 
-export function borderless(box) {
+export function borderless(
+  box: Pick<Box, "tag" | "border" | "visibleShadow" | "shadow">,
+) {
   assert.deepEqual(box.border, [0, 0, 0, 0], `${box.tag}: persistent border`);
   assert.equal(
     box.visibleShadow,
@@ -27,8 +49,12 @@ export function borderless(box) {
  * Gutters may combine with frame margins in one calc() declaration.
  */
 export function compensated(
-  box,
-  { baseline, gutter = 0, padding = box.padding[3] },
+  box: Box,
+  {
+    baseline,
+    gutter = 0,
+    padding = box.padding[3],
+  }: { baseline: number; gutter?: number; padding?: number },
 ) {
   assert.deepEqual(
     box.border,
@@ -54,13 +80,20 @@ export function compensated(
 }
 
 // Self-contained so Playwright can serialize it into the page. Reads only.
-export function measure(element) {
+export function measure(element: Element) {
   const style = getComputedStyle(element);
   const rect = element.getBoundingClientRect();
   const sides = ["Top", "Right", "Bottom", "Left"];
-  const border = sides.map((side) => parseFloat(style[`border${side}Width`]));
-  const padding = sides.map((side) => parseFloat(style[`padding${side}`]));
-  const margin = sides.map((side) => parseFloat(style[`margin${side}`]) || 0);
+  const border = sides.map((side) =>
+    parseFloat(style.getPropertyValue(`border-${side.toLowerCase()}-width`)),
+  );
+  const padding = sides.map((side) =>
+    parseFloat(style.getPropertyValue(`padding-${side.toLowerCase()}`)),
+  );
+  const margin = sides.map(
+    (side) =>
+      parseFloat(style.getPropertyValue(`margin-${side.toLowerCase()}`)) || 0,
+  );
   // Computed Tailwind shadows include transparent zero-size placeholders.
   const shadows = style.boxShadow.split(/,(?![^()]*\))/);
   const visibleShadow = shadows.some((shadow) => {
@@ -78,10 +111,10 @@ export function measure(element) {
     return lengths.some((length) => Math.abs(parseFloat(length)) > 0);
   });
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-  let node;
+  let node: Node | null;
   let textLeft = null;
   while ((node = walker.nextNode())) {
-    const index = node.textContent.search(/\S/);
+    const index = (node.textContent ?? "").search(/\S/);
     if (index < 0) continue;
     const range = document.createRange();
     range.setStart(node, index);

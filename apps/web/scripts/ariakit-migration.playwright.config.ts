@@ -10,12 +10,12 @@ if (!process.env.MIGRATION_BASE_URL)
 export default defineConfig({
   testDir: ".",
   testMatch: [
-    "ariakit-migration.spec.mjs",
-    "ariakit-followup.spec.mjs",
-    "copy-feedback.spec.mjs",
-    "page-catalog.spec.mjs",
-    "design-tokens.spec.mjs",
-    "semantic-material.spec.mjs",
+    "ariakit-migration.spec.ts",
+    "ariakit-followup.spec.ts",
+    "copy-feedback.spec.ts",
+    "page-catalog.spec.ts",
+    "design-tokens.spec.ts",
+    "semantic-material.spec.ts",
   ],
   fullyParallel: false,
   workers: 1,

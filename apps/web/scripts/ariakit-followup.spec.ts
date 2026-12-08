@@ -1,12 +1,18 @@
-import { test, expect } from "@playwright/test";
+import {
+  test,
+  expect,
+  type Page,
+  type TestInfo,
+  type Locator,
+} from "@playwright/test";
 import { createHash } from "node:crypto";
-import { readMigrationSources } from "./check-ariakit-migration.mjs";
+import { readMigrationSources } from "./check-ariakit-migration.ts";
 import {
   aligned,
   borderless,
   compensated,
   measure,
-} from "./document-geometry.mjs";
+} from "./document-geometry.ts";
 
 test.beforeEach(async ({}, testInfo) => {
   const sourceFingerprint = createHash("sha256")
@@ -21,7 +27,7 @@ test.beforeEach(async ({}, testInfo) => {
   });
 });
 
-async function ready(page, route) {
+async function ready(page: Page, route: string) {
   const response = await page.goto(route, { waitUntil: "load" });
   expect(response?.ok()).toBe(true);
   // Full-bleed demos deliberately have no page grid/main landmark.
@@ -34,23 +40,23 @@ async function ready(page, route) {
  * Seeking and restoring happens in one browser turn: Ariakit's real unmount
  * timeout must keep running, so never hold a paused leave across tool calls.
  */
-async function observe(page) {
+async function observe(page: Page) {
   await page.evaluate(() => {
     window.__surfaceProbe?.stop();
     const selector =
       '[role="dialog"], [role="tooltip"], [data-backdrop], [role="listbox"], [role="menu"]';
     const seen = new WeakMap();
     const probe = (window.__surfaceProbe = {
-      records: [],
-      frames: [],
-      images: [],
+      records: [] as SurfaceRecord[],
+      frames: [] as SurfaceFrame[],
+      images: [] as SurfaceImageFrame[],
       reopen: false,
       stop: () => {
         cancelAnimationFrame(raf);
         observer.disconnect();
       },
     });
-    const sample = (element) => {
+    const sample = (element: Element) => {
       const style = getComputedStyle(element);
       const matrix = new DOMMatrixReadOnly(
         style.transform === "none" ? undefined : style.transform,
@@ -109,7 +115,9 @@ async function observe(page) {
           continue;
         if (
           !animations.some((animation) =>
-            animation.effect.getKeyframes().some((frame) => "opacity" in frame),
+            (animation.effect as KeyframeEffect)
+              .getKeyframes()
+              .some((frame) => "opacity" in frame),
           )
         )
           continue;
@@ -132,7 +140,7 @@ async function observe(page) {
         const samples = [0, 0.5, 0.999].map((fraction) => {
           for (const { animation } of states)
             animation.currentTime =
-              Number(animation.effect.getTiming().duration) * fraction;
+              Number(animation.effect!.getTiming().duration) * fraction;
           return sample(element);
         });
         probe.records.push({
@@ -141,8 +149,8 @@ async function observe(page) {
           samples,
           animations: animations.map((animation) => ({
             type: animation.constructor.name,
-            duration: animation.effect.getTiming().duration,
-            keyframes: animation.effect.getKeyframes(),
+            duration: animation.effect!.getTiming().duration,
+            keyframes: (animation.effect as KeyframeEffect).getKeyframes(),
           })),
         });
         for (const { animation, time, state } of states) {
@@ -174,13 +182,18 @@ async function observe(page) {
   });
 }
 
-async function motionRecord(page, kind, phase, testInfo) {
+async function motionRecord(
+  page: Page,
+  kind: string,
+  phase: string,
+  testInfo: TestInfo,
+) {
   await expect
     .poll(
       () =>
         page.evaluate(
           ({ kind, phase }) =>
-            window.__surfaceProbe.records.filter(
+            window.__surfaceProbe!.records.filter(
               (record) => record.kind === kind && record.phase === phase,
             ),
           { kind, phase },
@@ -193,7 +206,7 @@ async function motionRecord(page, kind, phase, testInfo) {
     .not.toEqual([]);
   const record = await page.evaluate(
     ({ kind, phase }) =>
-      window.__surfaceProbe.records.find(
+      window.__surfaceProbe!.records.find(
         (record) => record.kind === kind && record.phase === phase,
       ),
     { kind, phase },
@@ -202,8 +215,8 @@ async function motionRecord(page, kind, phase, testInfo) {
     body: JSON.stringify(record, null, 2),
     contentType: "application/json",
   });
-  const [start, middle, end] = record.samples;
-  expect(record.animations.length).toBeGreaterThan(0);
+  const [start, middle, end] = record!.samples;
+  expect(record!.animations.length).toBeGreaterThan(0);
   if (phase === "enter") {
     expect(start.opacity).toBeLessThan(middle.opacity);
     expect(middle.opacity).toBeLessThan(end.opacity);
@@ -245,13 +258,13 @@ test.describe("native overlay motion", () => {
       .getByRole("button", { name: "Hej", exact: true })
       .first();
     await trigger.evaluate((element) => {
-      window.__surfaceTrigger = element;
+      window.__surfaceTrigger = element as HTMLElement;
     });
     await observe(page);
     await trigger.click();
     const entry = await motionRecord(page, "dialog", "enter", testInfo);
-    expect(entry.samples[0].transformScale).toBeLessThan(
-      entry.samples[2].transformScale,
+    expect(entry!.samples[0].transformScale).toBeLessThan(
+      entry!.samples[2].transformScale,
     );
     const dialog = page.getByRole("dialog");
     await expect(dialog).toHaveCSS("opacity", "1");
@@ -263,7 +276,7 @@ test.describe("native overlay motion", () => {
       ),
     ).toBe(true);
     await page.evaluate(() => {
-      window.__surfaceProbe.reopen = true;
+      window.__surfaceProbe!.reopen = true;
     });
     await page.keyboard.press("Escape");
     await motionRecord(page, "dialog", "leave", testInfo);
@@ -294,12 +307,12 @@ test.describe("native overlay motion", () => {
     const bounds = await trigger.boundingBox();
     expect(bounds).not.toBeNull();
     await page.mouse.move(
-      bounds.x + bounds.width / 2 + 2,
-      bounds.y + bounds.height / 2,
+      bounds!.x + bounds!.width / 2 + 2,
+      bounds!.y + bounds!.height / 2,
     );
     const entry = await motionRecord(page, "tooltip", "enter", testInfo);
-    expect(entry.samples[0].transformScale).toBeLessThan(
-      entry.samples[2].transformScale,
+    expect(entry!.samples[0].transformScale).toBeLessThan(
+      entry!.samples[2].transformScale,
     );
     const tooltip = page.getByRole("tooltip");
     await expect(tooltip).toHaveCSS("opacity", "1");
@@ -344,7 +357,9 @@ test.describe("native overlay motion", () => {
     // The image's shared-layout animation owns its coordinate space; the
     // full-screen dialog intentionally has no independent scale effect.
     await expect(dialog).toHaveCSS("scale", "none");
-    const imageFrames = await page.evaluate(() => window.__surfaceProbe.images);
+    const imageFrames = await page.evaluate(
+      () => window.__surfaceProbe!.images,
+    );
     expect(imageFrames.length).toBeGreaterThan(2);
     expect(
       new Set(imageFrames.map((frame) => Math.round(frame.width))).size,
@@ -443,11 +458,15 @@ for (const route of ["/play/style-overhaul", "/writing/macos-rice"]) {
   });
 }
 
-async function measured(locator) {
+async function measured(locator: Locator) {
   return locator.evaluate(measure);
 }
 
-async function attachGeometry(testInfo, name, geometry) {
+async function attachGeometry(
+  testInfo: TestInfo,
+  name: string,
+  geometry: Record<string, unknown>,
+) {
   await testInfo.attach(name, {
     body: JSON.stringify(geometry, null, 2),
     contentType: "application/json",
@@ -466,7 +485,7 @@ for (const viewport of [
     for (const [href, padding] of [
       ["/work/axiom", 16],
       ["/writing/macos-rice", 8],
-    ]) {
+    ] as [string, number][]) {
       const list = page
         .locator("ul")
         .filter({ has: page.locator(`a[href="${href}"]`) })
@@ -495,7 +514,7 @@ for (const viewport of [
         const resting = await row.evaluate(
           (element) => getComputedStyle(element).backgroundColor,
         );
-        await row.hover({ position: { x: box.width / 2, y: padding / 2 } });
+        await row.hover({ position: { x: box.width! / 2, y: padding / 2 } });
         await expect
           .poll(() =>
             row.evaluate(
@@ -544,8 +563,8 @@ for (const viewport of [
       // Catalog growth can move a card to another column. Derive its baseline
       // from the grid tracks, not from the card's possibly shifted position.
       const columnOffset = await row.evaluate((anchor) => {
-        const item = anchor.parentElement;
-        const list = item.parentElement;
+        const item = anchor.parentElement!;
+        const list = item.parentElement!;
         const style = getComputedStyle(list);
         if (style.display !== "grid") return 0;
         const tracks = style.gridTemplateColumns.split(/\s+/).map(parseFloat);
@@ -629,7 +648,7 @@ for (const viewport of [
     for (const [name, frame] of [
       ["media", media],
       ["code", code],
-    ]) {
+    ] as [string, Locator][]) {
       const host = await measured(frame.locator(".."));
       const box = await measured(frame);
       await attachGeometry(testInfo, `${name}-edge`, { host, box });
@@ -811,7 +830,7 @@ test("timeline previews collect, select and reorder attachments by keyboard and 
       );
   const original = await order();
   const movingName = await cards.last().getAttribute("aria-label");
-  const moving = hand.getByRole("button", { name: movingName, exact: true });
+  const moving = hand.getByRole("button", { name: movingName!, exact: true });
   await moving.focus();
   await page.keyboard.press("ArrowLeft");
   await expect.poll(order).toEqual([...original].reverse());
@@ -827,9 +846,9 @@ test("timeline previews collect, select and reorder attachments by keyboard and 
   const bounds = await hand.boundingBox();
   expect(box).not.toBeNull();
   expect(bounds).not.toBeNull();
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
   await page.mouse.down();
-  await page.mouse.move(bounds.x - 80, box.y + box.height / 2, { steps: 8 });
+  await page.mouse.move(bounds!.x - 80, box!.y + box!.height / 2, { steps: 8 });
   await page.mouse.up();
   await expect.poll(order).toEqual([...original].reverse());
   await expect(moving).toHaveAttribute("aria-pressed", "false");
@@ -845,5 +864,5 @@ test("motion verifier rejects a snap in an isolated fixture", async ({
   await expect(motionRecord(page, "dialog", "enter", testInfo)).rejects.toThrow(
     /native enter effect/,
   );
-  await page.evaluate(() => window.__surfaceProbe.stop());
+  await page.evaluate(() => window.__surfaceProbe!.stop());
 });

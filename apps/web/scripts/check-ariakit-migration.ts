@@ -9,8 +9,8 @@ const sourcePattern = /\.(?:[cm]?[jt]sx?|mdx|css)$/;
 
 /** Audit production source only; fixtures and generated build output never enter the inventory. */
 export async function readMigrationSources(root = webRoot) {
-  const sources = new Map();
-  async function walk(directory) {
+  const sources = new Map<string, string>();
+  async function walk(directory: string): Promise<void> {
     for (const entry of (
       await readdir(path.join(root, directory), { withFileTypes: true })
     ).sort((a, b) => a.name.localeCompare(b.name))) {
@@ -24,14 +24,14 @@ export async function readMigrationSources(root = webRoot) {
   return sources;
 }
 
-function visit(node, callback) {
+function visit(node: ts.Node, callback: (node: ts.Node) => void): void {
   callback(node);
   ts.forEachChild(node, (child) => visit(child, callback));
 }
 
 /** Public leaf pages come from router declarations, so new static routes join the smoke test automatically. */
-export function staticPageRoutes(sources) {
-  const routes = new Set();
+export function staticPageRoutes(sources: Map<string, string>) {
+  const routes = new Set<string>();
   for (const [file, text] of sources) {
     if (!file.startsWith("src/routes/") || !file.endsWith(".tsx")) continue;
     const source = ts.createSourceFile(
@@ -41,11 +41,12 @@ export function staticPageRoutes(sources) {
       true,
       ts.ScriptKind.TSX,
     );
-    const factories = new Set();
+    const factories = new Set<string>();
     for (const statement of source.statements) {
       if (
         !ts.isImportDeclaration(statement) ||
-        statement.moduleSpecifier.text !== "@tanstack/react-router"
+        (statement.moduleSpecifier as ts.StringLiteral).text !==
+          "@tanstack/react-router"
       )
         continue;
       const bindings = statement.importClause?.namedBindings;
@@ -78,8 +79,8 @@ export function staticPageRoutes(sources) {
   return [...routes].sort();
 }
 
-function strings(node) {
-  const values = [];
+function strings(node: ts.Node) {
+  const values: string[] = [];
   visit(node, (child) => {
     if (
       ts.isStringLiteralLike(child) ||
@@ -87,13 +88,13 @@ function strings(node) {
       ts.isTemplateMiddle(child) ||
       ts.isTemplateTail(child)
     )
-      values.push(child.text);
+      values.push((child as ts.StringLiteralLike).text);
   });
   return values;
 }
 
 // Colons inside arbitrary selectors/values do not separate Tailwind variants.
-function utility(token) {
+function utility(token: string) {
   let depth = 0;
   let start = 0;
   for (let i = 0; i < token.length; i++) {
@@ -104,7 +105,7 @@ function utility(token) {
   return token.slice(start).replace(/^!|!$/g, "");
 }
 
-const isRadixBehavior = (specifier) =>
+const isRadixBehavior = (specifier: string) =>
   /^(?:@radix-ui\/(?!react-icons(?:\/|$))[^/]+|radix-ui)(?:\/|$)/.test(
     specifier,
   );
@@ -114,10 +115,33 @@ const classFactories = new Set(["cn", "clsx", "cva", "CVAWithPerms"]);
  * Check syntax and local composition, rather than grep counts. This deliberately
  * doesn't claim to prove rendered styles or follow arbitrary component wrappers.
  */
-export function auditMigrationSources(sources, { boundaries = true } = {}) {
-  const diagnostics = [];
-  const inventories = new Map();
-  function report(file, source, node, rule, message) {
+type Context = { node: ts.Node; inherited: boolean; tokens: string[] };
+type Inventory = {
+  source: ts.SourceFile;
+  contexts: Context[];
+  usesAriakitButton: boolean;
+};
+export type Diagnostic = {
+  file: string;
+  line: number;
+  column: number;
+  rule: string;
+  message: string;
+};
+
+export function auditMigrationSources(
+  sources: Map<string, string>,
+  { boundaries = true } = {},
+) {
+  const diagnostics: Diagnostic[] = [];
+  const inventories = new Map<string, Inventory>();
+  function report(
+    file: string,
+    source: ts.SourceFile,
+    node: ts.Node | number,
+    rule: string,
+    message: string,
+  ) {
     const position = typeof node === "number" ? node : node.getStart(source);
     const { line, character } = source.getLineAndCharacterOfPosition(position);
     diagnostics.push({
@@ -145,7 +169,8 @@ export function auditMigrationSources(sources, { boundaries = true } = {}) {
     if (file.endsWith(".css")) {
       const css = text.replace(
         /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\/\*[\s\S]*?\*\//g,
-        (match, quoted) => quoted ?? match.replace(/[^\n]/g, " "),
+        (match: string, quoted?: string) =>
+          quoted ?? match.replace(/[^\n]/g, " "),
       );
       const source = ts.createSourceFile(
         file,
@@ -172,17 +197,19 @@ export function auditMigrationSources(sources, { boundaries = true } = {}) {
       true,
       ts.ScriptKind.TSX,
     );
-    const contexts = [];
+    const contexts: Context[] = [];
     const ariakitButtons = new Set();
     const ariakitControls = new Set();
     const ariakitNamespaces = new Set();
     const reactCreateElements = new Set(["createElement"]);
-    const buttonJsx = [];
+    const buttonJsx: { tag: string; node: ts.Node }[] = [];
     // Imports may live after the component declarations in this codebase.
     for (const statement of source.statements) {
       if (
         !ts.isImportDeclaration(statement) ||
-        !statement.moduleSpecifier.text.startsWith("@ariakit/react")
+        !(statement.moduleSpecifier as ts.StringLiteral).text.startsWith(
+          "@ariakit/react",
+        )
       )
         continue;
       const bindings = statement.importClause?.namedBindings;
@@ -192,7 +219,7 @@ export function auditMigrationSources(sources, { boundaries = true } = {}) {
         for (const element of bindings.elements)
           ariakitControls.add(element.name.text);
     }
-    const isAriakitRender = (node) => {
+    const isAriakitRender = (node: ts.Node) => {
       const expression = node.parent;
       const attribute = expression?.parent;
       const owner = attribute?.parent?.parent;
@@ -212,7 +239,7 @@ export function auditMigrationSources(sources, { boundaries = true } = {}) {
         [...ariakitNamespaces].some((name) => tag.startsWith(`${name}.`))
       );
     };
-    const addContext = (node, inherited = false) => {
+    const addContext = (node: ts.Node, inherited = false) => {
       contexts.push({
         node,
         inherited,
@@ -223,7 +250,7 @@ export function auditMigrationSources(sources, { boundaries = true } = {}) {
       });
     };
 
-    visit(source, (node) => {
+    visit(source, (node: ts.Node) => {
       if (
         !/\.(?:test|types)\./.test(file) &&
         ts.isStringLiteralLike(node) &&
@@ -236,7 +263,7 @@ export function auditMigrationSources(sources, { boundaries = true } = {}) {
           "legacy-palette",
           "resolve ink, edges, or paint from the current Ariakit material",
         );
-      let module;
+      let module: ts.Expression | undefined;
       if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node))
         module = node.moduleSpecifier;
       else if (
@@ -265,7 +292,9 @@ export function auditMigrationSources(sources, { boundaries = true } = {}) {
 
       if (
         ts.isImportDeclaration(node) &&
-        node.moduleSpecifier.text.startsWith("@ariakit/react")
+        (node.moduleSpecifier as ts.StringLiteral).text.startsWith(
+          "@ariakit/react",
+        )
       ) {
         const bindings = node.importClause?.namedBindings;
         if (bindings && ts.isNamespaceImport(bindings))
@@ -278,7 +307,7 @@ export function auditMigrationSources(sources, { boundaries = true } = {}) {
       }
       if (
         ts.isImportDeclaration(node) &&
-        node.moduleSpecifier.text === "react"
+        (node.moduleSpecifier as ts.StringLiteral).text === "react"
       ) {
         const bindings = node.importClause?.namedBindings;
         if (bindings && ts.isNamedImports(bindings))
@@ -313,7 +342,7 @@ export function auditMigrationSources(sources, { boundaries = true } = {}) {
           (reactCreateElements.has(callee) ||
             /^(?:React\.)?(?:createElement|jsx|jsxs)$/.test(callee)) &&
           ts.isStringLiteralLike(node.arguments[0] ?? source) &&
-          node.arguments[0].text === "button"
+          (node.arguments[0] as ts.StringLiteral).text === "button"
         )
           report(
             file,
@@ -347,9 +376,9 @@ export function auditMigrationSources(sources, { boundaries = true } = {}) {
     );
     inventories.set(file, { source, contexts, usesAriakitButton });
     for (const { node, inherited, tokens } of contexts) {
-      const has = (token) => tokens.includes(token);
+      const has = (token: string) => tokens.includes(token);
       if (
-        tokens.some((token) =>
+        tokens.some((token: string) =>
           /^(?:bg|text|border|outline|ring|fill|stroke|divide|decoration|caret|accent|from|via|to|shadow|ak-layer|ak-edge|ak-text)-(?:gray-(?:A)?\d+|blue-A09)(?:\/.*)?$/.test(
             token,
           ),
@@ -362,7 +391,7 @@ export function auditMigrationSources(sources, { boundaries = true } = {}) {
           "legacy-palette",
           "replace fixed palette utilities with contextual Ariakit layers, ink, or edges",
         );
-      const frameModifiers = tokens.filter((token) =>
+      const frameModifiers = tokens.filter((token: string) =>
         /^-?ak-frame-/.test(token),
       );
       if (!inherited && frameModifiers.length && !has("ak-frame"))
@@ -374,10 +403,12 @@ export function auditMigrationSources(sources, { boundaries = true } = {}) {
           "ak-frame-* modifiers need ak-frame in the same class composition",
         );
       if (
-        tokens.some((token) =>
+        tokens.some((token: string) =>
           /^ak-frame-bordering(?:-(?!inherit)[\w[.-]+)?$/.test(token),
         ) &&
-        !tokens.some((token) => /^ak-layer-(?:lighten|darken)-/.test(token))
+        !tokens.some((token: string) =>
+          /^ak-layer-(?:lighten|darken)-/.test(token),
+        )
       )
         report(
           file,
@@ -396,7 +427,7 @@ export function auditMigrationSources(sources, { boundaries = true } = {}) {
         );
       if (
         has("ak-frame") &&
-        tokens.some((token) =>
+        tokens.some((token: string) =>
           /^(?:border|border-[0248]|border-\[[\d.]+px\])$/.test(token),
         )
       )
@@ -432,7 +463,7 @@ export function auditMigrationSources(sources, { boundaries = true } = {}) {
       const realFrame = inventory.contexts.some(
         ({ tokens }) =>
           tokens.includes("ak-frame") &&
-          tokens.some((token) =>
+          tokens.some((token: string) =>
             /^ak-frame-(?!border|ring|join|row|col|force|cover|start|end|backdrop|m-)[^\s]+/.test(
               token,
             ),
@@ -550,7 +581,7 @@ export function auditMigrationSources(sources, { boundaries = true } = {}) {
   );
 }
 
-export function formatDiagnostics(diagnostics) {
+export function formatDiagnostics(diagnostics: Diagnostic[]) {
   return diagnostics
     .map(
       ({ file, line, column, rule, message }) =>

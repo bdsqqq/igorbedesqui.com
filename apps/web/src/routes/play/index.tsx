@@ -69,9 +69,7 @@ const [, permutations] = CVAWithPerms(
   cvaConfig,
 );
 
-const variantsPlaceholder = replaceLeafValuesWithDots(
-  cvaConfig as unknown as Record<string, unknown>,
-);
+const variantsPlaceholder = replaceLeafValuesWithDots(cvaConfig);
 
 function Permutations() {
   return (

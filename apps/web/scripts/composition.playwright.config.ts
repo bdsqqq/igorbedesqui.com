@@ -5,7 +5,7 @@ if (!process.env.COMPOSITION_BASE_URL)
   );
 export default defineConfig({
   testDir: ".",
-  testMatch: "composition.spec.mjs",
+  testMatch: "composition.spec.ts",
   fullyParallel: false,
   workers: 1,
   retries: 0,

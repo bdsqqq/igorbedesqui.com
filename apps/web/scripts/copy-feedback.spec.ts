@@ -1,9 +1,9 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page, type Locator } from "@playwright/test";
 
-async function observeSwap(button) {
-  await button.evaluate((element) => {
+async function observeSwap(button: Locator) {
+  await button.evaluate((element: Element) => {
     window.copyFrames = [];
-    const root = element.querySelector(".copy-feedback");
+    const root = element.querySelector(".copy-feedback")!;
     const sample = () =>
       [...root.children].map((layer) => {
         const style = getComputedStyle(layer);
@@ -21,25 +21,24 @@ async function observeSwap(button) {
       // Force style resolution before inspecting the browser's actual transitions.
       sample();
       const animations = root.getAnimations({ subtree: true });
-      const saved = animations.map((animation) => [
-        animation,
-        animation.currentTime,
-        animation.playState,
-      ]);
+      const saved = animations.map(
+        (animation: Animation) =>
+          [animation, animation.currentTime, animation.playState] as const,
+      );
       const record = {
-        success: root.children[1].dataset.visible === "true",
-        effects: animations.map((animation) => ({
-          duration: animation.effect.getTiming().duration,
-          keyframes: animation.effect.getKeyframes(),
+        success: (root.children[1] as HTMLElement).dataset.visible === "true",
+        effects: animations.map((animation: Animation) => ({
+          duration: animation.effect!.getTiming().duration,
+          keyframes: (animation.effect as KeyframeEffect).getKeyframes(),
         })),
-        samples: [],
+        samples: [] as CopyLayerSample[][],
       };
       for (const animation of animations) animation.pause();
       // Seeking exactly to the end can retire a native CSS transition.
       for (const progress of [0, 0.5, 0.999]) {
         for (const animation of animations) {
           animation.currentTime =
-            Number(animation.effect.getTiming().duration) * progress;
+            Number(animation.effect!.getTiming().duration) * progress;
         }
         record.samples.push(sample());
       }
@@ -56,7 +55,10 @@ async function observeSwap(button) {
   });
 }
 
-function assertMorph(record) {
+function assertMorph(
+  record: CopyFrame | undefined,
+): asserts record is CopyFrame {
+  if (!record) throw new Error("no copy frame was recorded");
   expect(record.effects).toHaveLength(6);
   for (const effect of record.effects) expect(effect.duration).toBe(180);
   const [start, middle, end] = record.samples;
@@ -73,9 +75,9 @@ function assertMorph(record) {
   expect(middle[0].center[1]).toBeCloseTo(middle[1].center[1], 2);
 }
 
-async function copyButton(page, route, name) {
+async function copyButton(page: Page, route: string, name: string) {
   const response = await page.goto(route);
-  expect(response.ok()).toBe(true);
+  expect(response!.ok()).toBe(true);
   await expect(
     page.getByRole("button", { name: "inspect portals", exact: true }),
   ).toBeAttached();
@@ -115,8 +117,8 @@ for (const [route, name] of [
     await page.emulateMedia({ reducedMotion: "no-preference" });
     const button = await copyButton(page, route, name);
     const before = await button.evaluate((element) => ({
-      width: element.offsetWidth,
-      height: element.offsetHeight,
+      width: (element as HTMLElement).offsetWidth,
+      height: (element as HTMLElement).offsetHeight,
     }));
     await observeSwap(button);
     await button.click();
@@ -129,8 +131,8 @@ for (const [route, name] of [
     );
     assertMorph(entered);
     const after = await button.evaluate((element) => ({
-      width: element.offsetWidth,
-      height: element.offsetHeight,
+      width: (element as HTMLElement).offsetWidth,
+      height: (element as HTMLElement).offsetHeight,
     }));
     expect(after.width).toBeCloseTo(before.width, 2);
     expect(after.height).toBeCloseTo(before.height, 2);
@@ -179,7 +181,7 @@ for (const mode of ["reduced", "keyboard"]) {
       await button.evaluate(
         (element) =>
           element
-            .querySelector(".copy-feedback")
+            .querySelector(".copy-feedback")!
             .getAnimations({ subtree: true }).length,
       ),
     ).toBe(0);
@@ -233,8 +235,8 @@ test("copy morph verifier rejects an isolated hard swap", async ({ page }) => {
   await observeSwap(button);
   await button.evaluate((element) => {
     const layers = element.querySelectorAll(".copy-feedback > span");
-    layers[0].dataset.visible = "false";
-    layers[1].dataset.visible = "true";
+    (layers[0] as HTMLElement).dataset.visible = "false";
+    (layers[1] as HTMLElement).dataset.visible = "true";
   });
   await expect
     .poll(() => page.evaluate(() => window.copyFrames.length))

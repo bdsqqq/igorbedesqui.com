@@ -3,11 +3,11 @@ import test from "node:test";
 import { createImageLoad, defaultOgText, generateOgUrl } from "./-model.ts";
 
 function imageFixture() {
-  let src;
+  let src: string | undefined;
   return {
-    onload: null,
-    onerror: null,
-    set src(value) {
+    onload: null as (() => void) | null,
+    onerror: null as (() => void) | null,
+    set src(value: string | undefined) {
       assert.equal(typeof this.onload, "function");
       assert.equal(typeof this.onerror, "function");
       src = value;
@@ -29,19 +29,28 @@ test("default URL encoding, multiline input and empty supplied text remain compa
 
 test("a rejected URL can retry; simultaneous loads own distinct image handlers", async () => {
   const first = imageFixture();
-  const rejected = createImageLoad("/same.png", () => first);
-  first.onerror();
+  const rejected = createImageLoad(
+    "/same.png",
+    () => first as unknown as HTMLImageElement,
+  );
+  first.onerror!();
   const failure = await rejected.promise;
   assert.equal(failure.status, "error");
   assert.match(failure.error.message, /Unable to load preview/);
   rejected.dispose();
   assert.equal(first.onload, null);
   const second = imageFixture();
-  const retry = createImageLoad("/same.png", () => second);
+  const retry = createImageLoad(
+    "/same.png",
+    () => second as unknown as HTMLImageElement,
+  );
   const third = imageFixture();
-  const parallel = createImageLoad("/same.png", () => third);
-  second.onload();
-  third.onload();
+  const parallel = createImageLoad(
+    "/same.png",
+    () => third as unknown as HTMLImageElement,
+  );
+  second.onload!();
+  third.onload!();
   assert.deepEqual(await retry.promise, { status: "ready", src: "/same.png" });
   assert.deepEqual(await parallel.promise, {
     status: "ready",

@@ -1,32 +1,36 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Locator } from "@playwright/test";
 
 // Composite actual inherited solid paints: comparing transparent resting CSS
 // strings alone would let an imperceptible hover pass.
-async function paint(locator) {
-  return locator.evaluate((element) => {
+async function paint(locator: Locator) {
+  return locator.evaluate((element: Element) => {
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 1;
     const ctx = canvas.getContext("2d");
-    const ancestors = [];
-    for (let current = element; current; current = current.parentElement)
+    const ancestors: Element[] = [];
+    for (
+      let current: Element | null = element;
+      current;
+      current = current.parentElement
+    )
       ancestors.unshift(current);
     for (const ancestor of ancestors) {
-      ctx.fillStyle = getComputedStyle(ancestor).backgroundColor;
-      ctx.fillRect(0, 0, 1, 1);
+      ctx!.fillStyle = getComputedStyle(ancestor).backgroundColor;
+      ctx!.fillRect(0, 0, 1, 1);
     }
-    const background = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3);
-    ctx.fillStyle = getComputedStyle(element).color;
-    ctx.fillRect(0, 0, 1, 1);
-    const foreground = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3);
+    const background = [...ctx!.getImageData(0, 0, 1, 1).data].slice(0, 3);
+    ctx!.fillStyle = getComputedStyle(element).color;
+    ctx!.fillRect(0, 0, 1, 1);
+    const foreground = [...ctx!.getImageData(0, 0, 1, 1).data].slice(0, 3);
     return { background, foreground };
   });
 }
 
-const linear = (channel) =>
+const linear = (channel: number) =>
   (channel /= 255) <= 0.04045
     ? channel / 12.92
     : ((channel + 0.055) / 1.055) ** 2.4;
-function lightness(rgb) {
+function lightness(rgb: number[]) {
   const [r, g, b] = rgb.map(linear);
   return (
     0.2104542553 *
@@ -37,18 +41,28 @@ function lightness(rgb) {
       Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
   );
 }
-function contrast({ background, foreground }) {
-  const luminance = (rgb) =>
+function contrast({
+  background,
+  foreground,
+}: {
+  background: number[];
+  foreground: number[];
+}) {
+  const luminance = (rgb: number[]) =>
     rgb
       .map(linear)
-      .reduce((sum, value, i) => sum + value * [0.2126, 0.7152, 0.0722][i], 0);
+      .reduce(
+        (sum: number, value: number, i: number) =>
+          sum + value * [0.2126, 0.7152, 0.0722][i],
+        0,
+      );
   const values = [luminance(background), luminance(foreground)].sort(
     (a, b) => a - b,
   );
   return (values[1] + 0.05) / (values[0] + 0.05);
 }
 
-function roundedMedia(element) {
+function roundedMedia(element: Element) {
   const rect = element.getBoundingClientRect();
   return {
     radius: parseFloat(getComputedStyle(element).borderTopLeftRadius),
@@ -91,7 +105,7 @@ for (const colorScheme of ["dark", "light"]) {
   test(`editorial prose keeps its original quiet ground and contrast islands: ${colorScheme}`, async ({
     page,
   }) => {
-    await page.emulateMedia({ colorScheme });
+    await page.emulateMedia({ colorScheme: colorScheme as "light" | "dark" });
     await page.goto("/work/the-manual");
     await expect(
       page.getByRole("button", { name: "inspect portals", exact: true }),
@@ -106,7 +120,9 @@ for (const colorScheme of ["dark", "light"]) {
     ])
       expect(
         Math.max(
-          ...actual.map((channel, i) => Math.abs(channel - reference[i])),
+          ...actual.map((channel: number, i: number) =>
+            Math.abs(channel - reference[i]),
+          ),
         ),
       ).toBeLessThanOrEqual(12);
     expect(contrast(emphasis)).toBeGreaterThan(contrast(prose) + 1);
@@ -118,7 +134,7 @@ for (const colorScheme of ["dark", "light"]) {
   test(`inline links and revealed asides retain the prose hierarchy: ${colorScheme}`, async ({
     page,
   }) => {
-    await page.emulateMedia({ colorScheme });
+    await page.emulateMedia({ colorScheme: colorScheme as "light" | "dark" });
     await page.goto("/");
     await expect(
       page.getByRole("button", { name: "inspect portals", exact: true }),
@@ -157,7 +173,7 @@ for (const colorScheme of ["dark", "light"]) {
   test(`writing preserves authored emphasis without brightening its ground: ${colorScheme}`, async ({
     page,
   }) => {
-    await page.emulateMedia({ colorScheme });
+    await page.emulateMedia({ colorScheme: colorScheme as "light" | "dark" });
     await page.goto("/writing/not-just-the-basics");
     await expect(
       page.getByRole("button", { name: "inspect portals", exact: true }),
@@ -170,7 +186,9 @@ for (const colorScheme of ["dark", "light"]) {
     ])
       expect(
         Math.max(
-          ...actual.map((channel, i) => Math.abs(channel - reference[i])),
+          ...actual.map((channel: number, i: number) =>
+            Math.abs(channel - reference[i]),
+          ),
         ),
       ).toBeLessThanOrEqual(12);
   });
@@ -180,7 +198,7 @@ for (const colorScheme of ["dark", "light"]) {
       page,
     }) => {
       await page.setViewportSize({ width, height: 1000 });
-      await page.emulateMedia({ colorScheme });
+      await page.emulateMedia({ colorScheme: colorScheme as "light" | "dark" });
       await page.goto("/work/the-manual");
       await expect(
         page.getByRole("button", { name: "inspect portals", exact: true }),
@@ -190,13 +208,13 @@ for (const colorScheme of ["dark", "light"]) {
         .evaluateAll((elements) =>
           elements.map((figure) => {
             const boxes = [...figure.querySelectorAll("img")].map((image) =>
-              image.parentElement.getBoundingClientRect(),
+              image.parentElement!.getBoundingClientRect(),
             );
             const caption = figure
-              .querySelector("figcaption")
+              .querySelector("figcaption")!
               .getBoundingClientRect();
             return {
-              gap: caption.top - boxes.at(-1).bottom,
+              gap: caption.top - boxes.at(-1)!.bottom,
               pair: boxes.length > 1 ? boxes[1].top - boxes[0].bottom : null,
             };
           }),
@@ -236,7 +254,7 @@ for (const colorScheme of ["dark", "light"]) {
       page,
     }) => {
       await page.setViewportSize({ width, height: 1000 });
-      await page.emulateMedia({ colorScheme });
+      await page.emulateMedia({ colorScheme: colorScheme as "light" | "dark" });
       await page.goto("/");
       await expect(
         page.getByRole("button", { name: "toggle grid overlay", exact: true }),
@@ -295,7 +313,7 @@ for (const colorScheme of ["dark", "light"]) {
   test(`production buttons and syntax ink follow a changed host material: ${colorScheme}`, async ({
     page,
   }) => {
-    await page.emulateMedia({ colorScheme });
+    await page.emulateMedia({ colorScheme: colorScheme as "light" | "dark" });
     await page.goto("/library/button");
     await expect(
       page.getByRole("button", { name: "inspect portals", exact: true }),
@@ -347,7 +365,7 @@ for (const colorScheme of ["dark", "light"]) {
     const comparison = await comment.evaluate((element) => {
       const native = document.createElement("span");
       native.className = "ak-ink-60";
-      element.parentElement.append(native);
+      element.parentElement!.append(native);
       const result = [
         getComputedStyle(element).color,
         getComputedStyle(native).color,

@@ -12,7 +12,7 @@ pnpm exec vite preview --config scripts/composition.vite.config.mts --host 127.0
 with preview running, use another terminal:
 
 ```sh
-COMPOSITION_BASE_URL=http://127.0.0.1:3116 pnpm exec playwright test --config scripts/composition.playwright.config.mjs
+COMPOSITION_BASE_URL=http://127.0.0.1:3116 pnpm exec playwright test --config scripts/composition.playwright.config.ts
 ```
 
 set `MIGRATION_CHROMIUM_EXECUTABLE` when using an existing chromium binary. this suite never starts a server. one worker, zero retries, failure screenshots and retained failure traces go to `/tmp/composition-playwright-results`. build output is the ignored `apps/web/node_modules/.cache/composition-fixture` directory. this config deliberately excludes tanstack/start, nitro and route generation.

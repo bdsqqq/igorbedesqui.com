@@ -7,7 +7,11 @@ import {
   createRouter,
   lazyRouteComponent,
 } from "@tanstack/react-router";
-import { pageHead, sectionPages } from "./route-catalog.ts";
+import { pageHead, sectionPages, type PageMetadata } from "./route-catalog.ts";
+
+/** Tests feed real router routes; production accepts their structural subset. */
+const pagesOf = (routes: unknown, section: string) =>
+  sectionPages(routes as Parameters<typeof sectionPages>[0], section);
 
 const Component = () => {
   throw new Error("catalog rendered a component");
@@ -15,7 +19,7 @@ const Component = () => {
 
 function fixture(addPage = false) {
   const root = createRootRoute({ component: Component });
-  const page = (path, metadata) =>
+  const page = (path: string, metadata?: PageMetadata) =>
     createRoute({
       getParentRoute: () => root,
       path,
@@ -99,7 +103,7 @@ function fixture(addPage = false) {
 
 test("initialized native routes discover flat, nested index, nested child, and pathless-layout pages", () => {
   const { routes } = fixture();
-  const pages = sectionPages(routes, "/play");
+  const pages = pagesOf(routes, "/play");
   assert.deepEqual(
     pages.map((page) => page.href),
     [
@@ -110,18 +114,18 @@ test("initialized native routes discover flat, nested index, nested child, and p
     ],
   );
   assert.equal(
-    pages.find((page) => page.href === "/play/nested").name,
+    pages.find((page) => page.href === "/play/nested")?.name,
     "Nested",
   );
   assert.deepEqual(
-    sectionPages(routes, "/writing").map((page) => page.href),
+    pagesOf(routes, "/writing").map((page) => page.href),
     ["/writing/flat-article"],
   );
 });
 
 test("adding a route with no authored metadata automatically adds its humanized listing", () => {
-  const before = sectionPages(fixture().routes, "/play");
-  const after = sectionPages(fixture(true).routes, "/play/");
+  const before = pagesOf(fixture().routes, "/play");
+  const after = pagesOf(fixture(true).routes, "/play/");
   assert.equal(after.length, before.length + 1);
   assert.deepEqual(
     after.find((page) => page.href === "/play/brand-new-page"),
@@ -150,7 +154,7 @@ test("native split-component references are discoverable without loading their i
     history: createMemoryHistory(),
   });
   assert.equal(
-    sectionPages(Object.values(router.routesById), "/play")[0].href,
+    pagesOf(Object.values(router.routesById), "/play")[0].href,
     "/play/split-demo",
   );
 });
@@ -168,9 +172,7 @@ test("explicit lazy routes are listed before their options or components load", 
     history: createMemoryHistory(),
   });
   assert.deepEqual(
-    sectionPages(Object.values(router.routesById), "/play").map(
-      (page) => page.name,
-    ),
+    pagesOf(Object.values(router.routesById), "/play").map((page) => page.name),
     ["Explicit lazy"],
   );
 });
@@ -180,12 +182,12 @@ test("metadata edits drive listing and document head from the same source", () =
   metadata.name = "Updated title";
   metadata.description = "Updated description";
   metadata.date = "10/01/2024";
-  const page = sectionPages(routes, "/play").find(
+  const page = pagesOf(routes, "/play").find(
     (entry) => entry.href === "/play/flat-page",
   );
-  assert.equal(page.name, metadata.name);
-  assert.equal(page.description, metadata.description);
-  assert.equal(page.date, metadata.date);
+  assert.equal(page!.name, metadata.name);
+  assert.equal(page!.description, metadata.description);
+  assert.equal(page!.date, metadata.date);
   assert.deepEqual(pageHead(metadata), {
     meta: [
       { title: "Updated title — Igor Bedesqui" },
@@ -199,7 +201,7 @@ test("metadata edits drive listing and document head from the same source", () =
 
 test("excludes API, params, catch-all, layouts, section index, redirects, and other sections", () => {
   const { routes } = fixture();
-  const hrefs = sectionPages(routes, "/play").map((page) => page.href);
+  const hrefs = pagesOf(routes, "/play").map((page) => page.href);
   for (const excluded of [
     "/play",
     "/play/$slug",
@@ -211,14 +213,18 @@ test("excludes API, params, catch-all, layouts, section index, redirects, and ot
   ]) {
     assert.ok(!hrefs.includes(excluded), excluded);
   }
-  assert.deepEqual(sectionPages(routes, "/api"), []);
-  assert.deepEqual(sectionPages(routes, "/missing"), []);
+  assert.deepEqual(pagesOf(routes, "/api"), []);
+  assert.deepEqual(pagesOf(routes, "/missing"), []);
   // A parent shell is omitted; its child index supplies the one public page.
   assert.equal(hrefs.filter((href) => href === "/play/nested").length, 1);
 });
 
 test("ordering and deduplication are stable across traversal order; legacy draft is public", () => {
-  const route = (id, fullPath, page) => ({
+  const route = (
+    id: string,
+    fullPath: string,
+    page: PageMetadata & { draft?: boolean },
+  ) => ({
     id,
     fullPath,
     options: { component: Component, staticData: { page } },
@@ -234,11 +240,14 @@ test("ordering and deduplication are stable across traversal order; legacy draft
     routes[0],
     route("/work/b-alias", "/work/b", { name: "Alias must not win" }),
   );
-  const pages = sectionPages(routes, "/work");
+  const pages = pagesOf(routes, "/work");
   assert.deepEqual(
     pages.map((page) => page.href),
     ["/work/z", "/work/a", "/work/b", "/work/axiom", "/work/c"],
   );
-  assert.deepEqual(sectionPages([...routes].reverse(), "/work"), pages);
-  assert.equal(pages.find((page) => page.href === "/work/axiom").name, "Axiom");
+  assert.deepEqual(pagesOf([...routes].reverse(), "/work"), pages);
+  assert.equal(
+    pages.find((page) => page.href === "/work/axiom")?.name,
+    "Axiom",
+  );
 });

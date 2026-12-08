@@ -140,7 +140,7 @@ export const Route = createFileRoute("/api/og")({
                 },
               ],
             },
-          ) as unknown as Response;
+          );
         } catch (e: unknown) {
           console.log(`${e instanceof Error ? e.message : String(e)}`);
           return new Response("Failed to generate the image", {

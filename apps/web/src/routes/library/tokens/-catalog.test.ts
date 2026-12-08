@@ -33,7 +33,7 @@ test("CSS syntax, resets, and additions drive the inventory without a token regi
     ],
   );
   assert.equal(catalog.resets[0].name, "--color-*");
-  assert.equal(catalog.tokens.at(-1).definitions[0].scope, "component");
+  assert.equal(catalog.tokens.at(-1)!.definitions[0]!.scope, "component");
   assert.match(catalog.previewCss, /--custom-added: color\(display-p3 1 0 0\)/);
   assert.doesNotMatch(
     catalog.previewCss,
@@ -60,10 +60,10 @@ test("local theme previews retain source ordering, gamut/support conditions, ali
     },
   ]);
   const gray = catalog.tokens.find((token) => token.name === "--gray-00");
-  assert.equal(gray.definitions.length, 3);
-  assert.equal(gray.definitions[2].file, "site.css");
-  assert.equal(gray.definitions[2].line, 6);
-  assert.ok(gray.definitions[2].context.includes("@media (color-gamut: p3)"));
+  assert.equal(gray!.definitions.length, 3);
+  assert.equal(gray!.definitions[2].file, "site.css");
+  assert.equal(gray!.definitions[2].line, 6);
+  assert.ok(gray!.definitions[2].context.includes("@media (color-gamut: p3)"));
   assert.match(
     catalog.previewCss,
     /\[data-token-theme="light"\]\{--gray-00: #fff\}/,
@@ -97,13 +97,13 @@ test("literal modifiers are discovered, deduplicated, and tied to source; dynami
     "ak-state-4",
   ]);
   const state = offsets.find((offset) => offset.kind === "state");
-  assert.equal(state.amount, 4);
-  assert.equal(state.direction, "auto");
-  assert.deepEqual(state.references, [{ file: "rows.tsx", line: 2 }]);
+  assert.equal(state!.amount, 4);
+  assert.equal(state!.direction, "auto");
+  assert.deepEqual(state!.references, [{ file: "rows.tsx", line: 2 }]);
 });
 
 test("installed definitions expose semantic pigments without a legacy ramp or default rainbow", async () => {
-  const files = [
+  const files: [string, string | URL][] = [
     ["tailwindcss/theme.css", require.resolve("tailwindcss/theme.css")],
     ["@ariakit/tailwind", require.resolve("@ariakit/tailwind")],
     ["src/routes/-main.css", new URL("../../-main.css", import.meta.url)],
@@ -130,7 +130,7 @@ test("installed definitions expose semantic pigments without a legacy ramp or de
   );
   assert.equal(
     catalog.tokens
-      .find((token) => token.name === "--color-canvas")
+      .find((token) => token.name === "--color-canvas")!
       .definitions.filter(
         (definition) => definition.file === "src/routes/-main.css",
       ).length,

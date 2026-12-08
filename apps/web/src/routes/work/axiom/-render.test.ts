@@ -59,7 +59,7 @@ const { Scales, ScalesResults, ScalesInputs } =
 const { OgPreview, OgTextEditor, OgGeneratedUrl } =
   await import("../../play/og-preview/-preview.tsx");
 
-const beat = (label) => ({
+const beat = (label: string): import("./-types.ts").AxiomBeat => ({
   id: "same-beat",
   label,
   period: label,
@@ -143,7 +143,7 @@ test("scales input widths use the supplied draft before refs mount", () => {
   for (const [values, expected] of [
     [{ ratio: "1.250", f0: "0.125", scaleLength: "14" }, [5, 5, 2]],
     [{ ratio: "", f0: "", scaleLength: "" }, [1, 1, 2]],
-  ]) {
+  ] as const) {
     const markup = render(
       h(Scales, { values, onValuesChange() {}, presets: [] }, h(ScalesInputs)),
     );
@@ -162,7 +162,7 @@ test("supplied og data renders editor/url parts without generating or requesting
   };
   globalThis.Image = function () {
     throw new Error("unexpected image load during static output");
-  };
+  } as unknown as typeof Image;
   try {
     const markup = render(
       h(

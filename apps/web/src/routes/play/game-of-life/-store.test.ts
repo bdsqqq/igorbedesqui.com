@@ -73,9 +73,9 @@ test("clear follows resized board; lazy copy reads the latest snapshot; stores i
 });
 
 test("playback uses an injected scheduler and disposal stops only that store", () => {
-  const tasks = new Set();
+  const tasks = new Set<() => void>();
   const scheduler = {
-    repeat(tick, periodMs) {
+    repeat(tick: () => void, periodMs: number) {
       assert.equal(periodMs, 100);
       tasks.add(tick);
       return () => tasks.delete(tick);

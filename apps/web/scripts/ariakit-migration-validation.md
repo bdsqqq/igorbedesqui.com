@@ -46,10 +46,10 @@ the route smoke derives public page paths from source; API routes, dynamic param
 
 ## follow-up motion and geometry regressions
 
-`ariakit-followup.spec.mjs` runs alongside the original route/navigation/copy/game/keyboard suite. run it alone against the existing server with:
+`ariakit-followup.spec.ts` runs alongside the original route/navigation/copy/game/keyboard suite. run it alone against the existing server with:
 
 ```sh
-MIGRATION_BASE_URL=http://127.0.0.1:3105 pnpm --filter @igorbedesqui/web test:ui ariakit-followup.spec.mjs
+MIGRATION_BASE_URL=http://127.0.0.1:3105 pnpm --filter @igorbedesqui/web test:ui ariakit-followup.spec.ts
 ```
 
 normal-motion tests observe native `getAnimations()` effects for popover, tooltip, scales presets and the modal lightbox backdrop. the probe observes lifecycle/style mutations as well as animation frames, so a short exit or shared-layout update cannot disappear between samples. it pauses, seeks and restores each effect in one synchronous browser turn; it does not inject transition CSS or replace browser clocks. attachments contain actual keyframes, durations and computed start/middle/end opacity and scale. a negative-control fixture must fail the same assertion when content simply appears without an effect. reduced-motion tests separately assert settled state, no running shell/backdrop effects, dismissal and focus restoration. the full-screen lightbox intentionally leaves image geometry to Motion rather than scaling its coordinate space twice.
@@ -58,13 +58,13 @@ the document contract replaces the old collection/timeline card and concentric-b
 
 geometry checks read bounding boxes, text ranges, all four border/padding/margin widths and computed shadows. row text is compared with the list host's content coordinate. timeline period/title/story text is compared with its grid cell content coordinate, including the intentional rail reservation and gutter. retained Stage/media/code edges must be exactly 1px and place their inner edge on an independently chosen baseline: `frame.left + border.left = baseline - gutter`. the tolerance is 0.25 CSS px, so a 1px inward shift fails. no rule requires every wrapper's margin to equal minus its border: prose media/code deliberately combine a 16px gutter and 1px stroke into a -17px horizontal margin. default MDX code text must start on the prose baseline; custom scrollable code adds its explicitly measured frame and scroll padding to `baseline - 16px`. images start at the compensated media content edge. centred Stage children have intentional placement, so the first flex-start permutation Stage checks the frame content origin rather than treating its centred child as document prose. the final Stage sibling checks the auto-width row's right inner edge; media/code check both inner edges against the prose host, catching fixed-width frames that fail to grow by the cancelled stroke.
 
-`document-geometry.test.mjs` executes the pure coordinate verifier against an uncompensated b1 failure, a compensated frame, combined gutter offsets and a gutter missing only its stroke compensation. it also rejects visual offsets without the matching negative horizontal margins. it also checks rejection of persistent inline borders/rings, acceptance of focus outlines and computed shadow sampling. the browser suite has an isolated CSS/DOM fixture using the same verifier; it rejects b1 without compensation and accepts both valid offsets. production DOM/CSS is never patched to make geometry pass. reference: installed `@ariakit/tailwind/readme.md` → frame margin, borders and rings (rings paint outside the border box); `@ariakit/react-components/src/disclosure/disclosure-content.tsx` → double-frame entry and CSS-duration leave retention.
+`document-geometry.test.ts` executes the pure coordinate verifier against an uncompensated b1 failure, a compensated frame, combined gutter offsets and a gutter missing only its stroke compensation. it also rejects visual offsets without the matching negative horizontal margins. it also checks rejection of persistent inline borders/rings, acceptance of focus outlines and computed shadow sampling. the browser suite has an isolated CSS/DOM fixture using the same verifier; it rejects b1 without compensation and accepts both valid offsets. production DOM/CSS is never patched to make geometry pass. reference: installed `@ariakit/tailwind/readme.md` → frame margin, borders and rings (rings paint outside the border box); `@ariakit/react-components/src/disclosure/disclosure-content.tsx` → double-frame entry and CSS-duration leave retention.
 
 focused checks against an existing server:
 
 ```sh
-node --test apps/web/scripts/document-geometry.test.mjs
-MIGRATION_BASE_URL=http://127.0.0.1:3105 pnpm --filter @igorbedesqui/web test:ui ariakit-followup.spec.mjs --grep 'document geometry'
+node --test apps/web/scripts/document-geometry.test.ts
+MIGRATION_BASE_URL=http://127.0.0.1:3105 pnpm --filter @igorbedesqui/web test:ui ariakit-followup.spec.ts --grep 'document geometry'
 MIGRATION_BASE_URL=http://127.0.0.1:3105 pnpm --filter @igorbedesqui/web test:ui
 ```
 

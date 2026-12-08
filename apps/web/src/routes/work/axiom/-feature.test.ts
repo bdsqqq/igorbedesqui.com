@@ -6,15 +6,16 @@ import {
   normalizeCollection,
   updateCollection,
 } from "./-model.ts";
+import type { AxiomBeat, AxiomReceipt } from "./-types.ts";
 
-const receipt = (label) => ({
+const receipt = (label: string): AxiomReceipt => ({
   id: "shared",
   label,
   detail: label,
   source: label,
   kind: "review",
 });
-const beat = (label) => ({
+const beat = (label: string): AxiomBeat => ({
   id: "beat",
   label,
   period: "now",
@@ -25,8 +26,8 @@ const beat = (label) => ({
 test("receipt maps, numbering and collection transitions isolate overlapping IDs", () => {
   const a = createReceiptIndex([beat("first")]);
   const b = createReceiptIndex([beat("second")]);
-  assert.equal(a.receiptById.get("shared").label, "first");
-  assert.equal(b.receiptById.get("shared").label, "second");
+  assert.equal(a.receiptById.get("shared")?.label, "first");
+  assert.equal(b.receiptById.get("shared")?.label, "second");
   a.receiptById.clear();
   assert.equal(b.receiptNumberById.get("shared"), 1);
   assert.equal(b.receiptById.size, 1);
