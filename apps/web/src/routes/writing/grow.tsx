@@ -17,7 +17,7 @@ const getGrowContent = createServerFn({ method: "GET" }).handler(() => {
   return renderServerComponent(<GrowContent />);
 });
 
-const page = { ...growMeta, order: 70 };
+const page = { ...growMeta, order: 70, unlisted: true };
 
 export const Route = createFileRoute("/writing/grow")({
   loader: () => getGrowContent(),

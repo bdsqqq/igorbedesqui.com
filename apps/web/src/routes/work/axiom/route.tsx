@@ -30,7 +30,7 @@ function AxiomWorkPage() {
   );
 }
 
-const page = { ...axiomMeta, order: 0 };
+const page = { ...axiomMeta, order: 0, unlisted: true };
 
 export const Route = createFileRoute("/work/axiom")({
   component: AxiomWorkPage,

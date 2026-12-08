@@ -79,6 +79,18 @@ export function staticPageRoutes(sources: Map<string, string>) {
   return [...routes].sort();
 }
 
+/** Public pages that section listings skip: the page object says `unlisted: true`. */
+export function unlistedPageRoutes(sources: Map<string, string>) {
+  const unlisted = new Set(
+    [...sources]
+      .filter(([, text]) => /\bunlisted:\s*true\b/.test(text))
+      .map(([file]) => file),
+  );
+  return staticPageRoutes(
+    new Map([...sources].filter(([file]) => unlisted.has(file))),
+  );
+}
+
 function strings(node: ts.Node) {
   const values: string[] = [];
   visit(node, (child) => {

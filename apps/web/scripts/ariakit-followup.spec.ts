@@ -486,7 +486,7 @@ for (const viewport of [
     await page.setViewportSize(viewport);
     await ready(page, "/");
     for (const [href, padding] of [
-      ["/work/axiom", 16],
+      ["/work/ibm", 16],
       ["/writing/macos-rice", 8],
     ] as [string, number][]) {
       const list = page

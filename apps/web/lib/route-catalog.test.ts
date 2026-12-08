@@ -252,3 +252,19 @@ test("ordering and deduplication are stable across traversal order; legacy draft
     "Axiom",
   );
 });
+
+test("unlisted pages stay routable but are skipped by listings", () => {
+  const route = (path: string, page: PageMetadata) => ({
+    id: path,
+    fullPath: path,
+    options: { component: Component, staticData: { page } },
+  });
+  const routes = [
+    route("/play/shown", { name: "Shown" }),
+    route("/play/hidden", { name: "Hidden", unlisted: true }),
+  ];
+  assert.deepEqual(
+    pagesOf(routes, "/play").map((page) => page.href),
+    ["/play/shown"],
+  );
+});

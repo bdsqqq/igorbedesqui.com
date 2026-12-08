@@ -21,7 +21,7 @@ export const Route = createFileRoute("/play/example")({
 });
 ```
 
-`pageHead` comes from `@/lib/route-catalog`. `useSectionPages("/play")` reads the initialized router's routes, not page-module imports. adding a page automatically adds its URL; missing metadata falls back to a humanized name. optional `order` ranks pages, with name/URL tie-breakers. layouts, redirects, dynamic routes, APIs, and the section index itself are omitted.
+`pageHead` comes from `@/lib/route-catalog`. `useSectionPages("/play")` reads the initialized router's routes, not page-module imports. adding a page automatically adds its URL; missing metadata falls back to a humanized name. optional `order` ranks pages, with name/URL tie-breakers. `unlisted: true` keeps the URL working but hides the page from listings. layouts, redirects, dynamic routes, APIs, and the section index itself are omitted.
 
 ## choose data, state, and markup independently
 

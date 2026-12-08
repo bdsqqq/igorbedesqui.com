@@ -141,14 +141,16 @@ function PlayIndexPage() {
   return (
     <Container>
       <div className="flex flex-col gap-16">
-        <Band gridless id="pages">
-          <div className={grid()}>
-            <div className="col-span-full md:col-start-2 md:col-end-8 lg:col-start-3 lg:col-end-15">
-              <h1 className="mb-4 font-semibold">Play</h1>
-              <RoutePageList pages={pages} />
+        {pages.length > 0 && (
+          <Band gridless id="pages">
+            <div className={grid()}>
+              <div className="col-span-full md:col-start-2 md:col-end-8 lg:col-start-3 lg:col-end-15">
+                <h1 className="mb-4 font-semibold">Play</h1>
+                <RoutePageList pages={pages} />
+              </div>
             </div>
-          </div>
-        </Band>
+          </Band>
+        )}
         <Band headline={{ bold: "01", thin: "Permutations" }}>
           <Permutations />
         </Band>

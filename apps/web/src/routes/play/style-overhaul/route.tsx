@@ -39,6 +39,7 @@ function StyleOverhaulPlayPage() {
 }
 
 const page = {
+  unlisted: true,
   name: "Style overhaul",
 };
 

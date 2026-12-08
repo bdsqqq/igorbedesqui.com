@@ -16,7 +16,7 @@ export const scalesMeta = {
   backMessage: "",
 };
 
-const page = { ...scalesMeta, order: 60 };
+const page = { ...scalesMeta, order: 60, unlisted: true };
 
 export const Route = createFileRoute("/writing/scales")({
   component: Scales,

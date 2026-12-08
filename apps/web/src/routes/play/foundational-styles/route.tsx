@@ -592,6 +592,7 @@ export function SiteLanguagePage() {
 }
 
 const page = {
+  unlisted: true,
   name: "Foundational styles",
   description:
     "Typography, color, and spacing primitives used across the site.",

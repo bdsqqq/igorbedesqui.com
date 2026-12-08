@@ -17,6 +17,7 @@ function OgPreviewPlayPage() {
 }
 
 const page = {
+  unlisted: true,
   name: "OG Preview",
 };
 

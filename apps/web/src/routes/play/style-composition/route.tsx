@@ -65,6 +65,7 @@ function StyleCompositionPlayPage() {
 }
 
 const page = {
+  unlisted: true,
   name: "Style composition",
 };
 

@@ -265,7 +265,7 @@ for (const colorScheme of ["dark", "light"]) {
       await expect(
         page.getByRole("button", { name: "toggle grid overlay", exact: true }),
       ).toBeAttached();
-      const row = page.locator('main a[href="/work/axiom"]').first();
+      const row = page.locator('main a[href="/work/ibm"]').first();
       const title = row.locator("h3");
       await page.mouse.move(0, 0);
       const resting = await paint(title);
@@ -281,7 +281,7 @@ for (const colorScheme of ["dark", "light"]) {
         .toBeGreaterThan(0.065);
       const hovered = await paint(title);
       expect(contrast(hovered)).toBeGreaterThanOrEqual(4.5);
-      const sibling = page.locator('main a[href="/work/ibm"] h3').first();
+      const sibling = page.locator('main a[href="/work/bebop"] h3').first();
       expect(contrast(await paint(sibling))).toBeLessThan(contrast(resting));
       await page.mouse.move(0, 0);
       await row.focus();

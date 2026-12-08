@@ -78,6 +78,7 @@ function BouncyTooltipPlayPage() {
 }
 
 const page = {
+  unlisted: true,
   name: "Bouncy tooltip",
 };
 

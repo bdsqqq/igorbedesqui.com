@@ -6,6 +6,8 @@ export interface PageMetadata {
   date?: string;
   /** Lower values appear first; ties and unranked pages sort by name, then URL. */
   order?: number;
+  /** The URL works, but section listings skip it. */
+  unlisted?: boolean;
 }
 
 declare module "@tanstack/react-router" {
@@ -63,6 +65,7 @@ export function sectionPages(
       continue;
 
     const page = route.options.staticData?.page;
+    if (page?.unlisted) continue;
     pages.set(href, {
       href,
       name: page?.name ?? humanize(href),

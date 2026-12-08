@@ -11,6 +11,7 @@ function SyncedPositionsPlayPage() {
 }
 
 const page = {
+  unlisted: true,
   name: "Synced positions",
 };
 

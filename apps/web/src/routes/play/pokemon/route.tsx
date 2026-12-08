@@ -15,6 +15,7 @@ function PokemonPlayPage() {
 }
 
 const page = {
+  unlisted: true,
   name: "Pokemon",
 };
 

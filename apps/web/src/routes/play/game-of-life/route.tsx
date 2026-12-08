@@ -58,6 +58,7 @@ function GameOfLifePlayPage() {
 }
 
 const page = {
+  unlisted: true,
   name: "Game of Life",
 };
 

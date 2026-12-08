@@ -2,10 +2,13 @@ import { test, expect } from "@playwright/test";
 import {
   readMigrationSources,
   staticPageRoutes,
+  unlistedPageRoutes,
 } from "./check-ariakit-migration.ts";
 import { defined } from "./defined.ts";
 
-const pages = staticPageRoutes(await readMigrationSources());
+const sources = await readMigrationSources();
+const unlisted = new Set(unlistedPageRoutes(sources));
+const pages = staticPageRoutes(sources).filter((path) => !unlisted.has(path));
 const normalize = (path: string) => path.replace(/\/$/, "") || "/";
 
 for (const section of ["play", "library", "work", "writing"]) {
@@ -20,7 +23,6 @@ for (const section of ["play", "library", "work", "writing"]) {
     const expected = pages
       .filter((path) => path.startsWith(`/${section}/`))
       .sort();
-    expect(expected.length).toBeGreaterThan(0);
     const links = page.locator(`main a[href^="/${section}/"]`);
     const listed = [
       ...new Set(
