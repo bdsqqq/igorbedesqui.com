@@ -3,6 +3,7 @@ import {
   readMigrationSources,
   staticPageRoutes,
 } from "./check-ariakit-migration.ts";
+import { defined } from "./defined.ts";
 
 const pages = staticPageRoutes(await readMigrationSources());
 const normalize = (path: string) => path.replace(/\/$/, "") || "/";
@@ -12,7 +13,7 @@ for (const section of ["play", "library", "work", "writing"]) {
     page,
   }) => {
     const response = await page.goto(`/${section}`);
-    expect(response!.ok()).toBe(true);
+    expect(response?.ok()).toBe(true);
     await expect(
       page.getByRole("button", { name: "inspect portals", exact: true }),
     ).toBeAttached();
@@ -63,14 +64,14 @@ test("work and writing listings agree with each page's document title", async ({
     for (const entry of entries) {
       expect(entry.title).toBeTruthy();
       expect(entry.description).toBeTruthy();
-      const response = await page.goto(entry.href!);
-      expect(response!.ok()).toBe(true);
+      const response = await page.goto(defined(entry.href, "listing href"));
+      expect(response?.ok()).toBe(true);
       expect((await page.title()).toLowerCase()).toContain(
-        entry.title!.toLowerCase(),
+        defined(entry.title, "listing title").toLowerCase(),
       );
       await expect(page.locator('meta[name="description"]')).toHaveAttribute(
         "content",
-        entry.description!,
+        defined(entry.description, "listing description"),
       );
     }
   }

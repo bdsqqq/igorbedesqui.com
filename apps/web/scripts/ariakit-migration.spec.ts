@@ -7,6 +7,7 @@ import {
   readMigrationSources,
   staticPageRoutes,
 } from "./check-ariakit-migration.ts";
+import { defined } from "./defined.ts";
 
 async function gotoReady(page: Page, route: string) {
   const response = await page.goto(route, { waitUntil: "load" });
@@ -41,11 +42,11 @@ test("tooltip responds to hover, keyboard focus and Escape without moving focus"
     .first();
   await button.hover();
   // Ariakit waits for pointer intent after scrolling an anchor into view.
-  const bounds = await button.boundingBox();
+  const bounds = defined(await button.boundingBox(), "bounds bounding box");
   expect(bounds).not.toBeNull();
   await page.mouse.move(
-    bounds!.x + bounds!.width / 2 + 2,
-    bounds!.y + bounds!.height / 2,
+    bounds.x + bounds.width / 2 + 2,
+    bounds.y + bounds.height / 2,
   );
   const tooltip = page
     .getByRole("tooltip")
@@ -315,9 +316,12 @@ for (const width of [390, 1280]) {
       .locator("p")
       .filter({ hasText: "Recently I've been curious" })
       .first();
-    const bounds = await paragraph.boundingBox();
-    expect(bounds!.x).toBeGreaterThanOrEqual(0);
-    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
+    const bounds = defined(
+      await paragraph.boundingBox(),
+      "bounds bounding box",
+    );
+    expect(bounds.x).toBeGreaterThanOrEqual(0);
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
     expect(
       await page
         .locator("html")
@@ -457,7 +461,8 @@ for (const state of [
       const rect = element.getBoundingClientRect();
       const style = getComputedStyle(element);
       const button = element.querySelector("button");
-      const buttonStyle = getComputedStyle(button!);
+      if (!button) throw new Error("dialog has no button");
+      const buttonStyle = getComputedStyle(button);
       return {
         x: rect.x,
         right: rect.right,

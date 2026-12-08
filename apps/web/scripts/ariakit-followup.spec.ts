@@ -13,6 +13,7 @@ import {
   compensated,
   measure,
 } from "./document-geometry.ts";
+import { defined } from "./defined.ts";
 
 test.beforeEach(async ({}, testInfo) => {
   const sourceFingerprint = createHash("sha256")
@@ -140,7 +141,7 @@ async function observe(page: Page) {
         const samples = [0, 0.5, 0.999].map((fraction) => {
           for (const { animation } of states)
             animation.currentTime =
-              Number(animation.effect!.getTiming().duration) * fraction;
+              Number(animation.effect?.getTiming().duration) * fraction;
           return sample(element);
         });
         probe.records.push({
@@ -149,7 +150,7 @@ async function observe(page: Page) {
           samples,
           animations: animations.map((animation) => ({
             type: animation.constructor.name,
-            duration: animation.effect!.getTiming().duration,
+            duration: animation.effect?.getTiming().duration,
             keyframes: (animation.effect as KeyframeEffect).getKeyframes(),
           })),
         });
@@ -193,7 +194,7 @@ async function motionRecord(
       () =>
         page.evaluate(
           ({ kind, phase }) =>
-            window.__surfaceProbe!.records.filter(
+            window.__surfaceProbe?.records.filter(
               (record) => record.kind === kind && record.phase === phase,
             ),
           { kind, phase },
@@ -204,19 +205,22 @@ async function motionRecord(
       },
     )
     .not.toEqual([]);
-  const record = await page.evaluate(
-    ({ kind, phase }) =>
-      window.__surfaceProbe!.records.find(
-        (record) => record.kind === kind && record.phase === phase,
-      ),
-    { kind, phase },
+  const record = defined(
+    await page.evaluate(
+      ({ kind, phase }) =>
+        window.__surfaceProbe?.records.find(
+          (record) => record.kind === kind && record.phase === phase,
+        ),
+      { kind, phase },
+    ),
+    `${kind} ${phase} motion record`,
   );
   await testInfo.attach(`${kind}-${phase}`, {
     body: JSON.stringify(record, null, 2),
     contentType: "application/json",
   });
-  const [start, middle, end] = record!.samples;
-  expect(record!.animations.length).toBeGreaterThan(0);
+  const [start, middle, end] = record.samples;
+  expect(record.animations.length).toBeGreaterThan(0);
   if (phase === "enter") {
     expect(start.opacity).toBeLessThan(middle.opacity);
     expect(middle.opacity).toBeLessThan(end.opacity);
@@ -263,8 +267,8 @@ test.describe("native overlay motion", () => {
     await observe(page);
     await trigger.click();
     const entry = await motionRecord(page, "dialog", "enter", testInfo);
-    expect(entry!.samples[0].transformScale).toBeLessThan(
-      entry!.samples[2].transformScale,
+    expect(entry.samples[0].transformScale).toBeLessThan(
+      entry.samples[2].transformScale,
     );
     const dialog = page.getByRole("dialog");
     await expect(dialog).toHaveCSS("opacity", "1");
@@ -276,7 +280,7 @@ test.describe("native overlay motion", () => {
       ),
     ).toBe(true);
     await page.evaluate(() => {
-      window.__surfaceProbe!.reopen = true;
+      if (window.__surfaceProbe) window.__surfaceProbe.reopen = true;
     });
     await page.keyboard.press("Escape");
     await motionRecord(page, "dialog", "leave", testInfo);
@@ -304,15 +308,14 @@ test.describe("native overlay motion", () => {
       exact: true,
     });
     await trigger.hover();
-    const bounds = await trigger.boundingBox();
-    expect(bounds).not.toBeNull();
+    const bounds = defined(await trigger.boundingBox(), "bounds bounding box");
     await page.mouse.move(
-      bounds!.x + bounds!.width / 2 + 2,
-      bounds!.y + bounds!.height / 2,
+      bounds.x + bounds.width / 2 + 2,
+      bounds.y + bounds.height / 2,
     );
     const entry = await motionRecord(page, "tooltip", "enter", testInfo);
-    expect(entry!.samples[0].transformScale).toBeLessThan(
-      entry!.samples[2].transformScale,
+    expect(entry.samples[0].transformScale).toBeLessThan(
+      entry.samples[2].transformScale,
     );
     const tooltip = page.getByRole("tooltip");
     await expect(tooltip).toHaveCSS("opacity", "1");
@@ -358,7 +361,7 @@ test.describe("native overlay motion", () => {
     // full-screen dialog intentionally has no independent scale effect.
     await expect(dialog).toHaveCSS("scale", "none");
     const imageFrames = await page.evaluate(
-      () => window.__surfaceProbe!.images,
+      () => window.__surfaceProbe?.images ?? [],
     );
     expect(imageFrames.length).toBeGreaterThan(2);
     expect(
@@ -563,8 +566,9 @@ for (const viewport of [
       // Catalog growth can move a card to another column. Derive its baseline
       // from the grid tracks, not from the card's possibly shifted position.
       const columnOffset = await row.evaluate((anchor) => {
-        const item = anchor.parentElement!;
-        const list = item.parentElement!;
+        const item = anchor.parentElement;
+        const list = item?.parentElement;
+        if (!item || !list) throw new Error("row has no grid parent");
         const style = getComputedStyle(list);
         if (style.display !== "grid") return 0;
         const tracks = style.gridTemplateColumns.split(/\s+/).map(parseFloat);
@@ -830,7 +834,10 @@ test("timeline previews collect, select and reorder attachments by keyboard and 
       );
   const original = await order();
   const movingName = await cards.last().getAttribute("aria-label");
-  const moving = hand.getByRole("button", { name: movingName!, exact: true });
+  const moving = hand.getByRole("button", {
+    name: defined(movingName, "moving card label"),
+    exact: true,
+  });
   await moving.focus();
   await page.keyboard.press("ArrowLeft");
   await expect.poll(order).toEqual([...original].reverse());
@@ -842,13 +849,13 @@ test("timeline previews collect, select and reorder attachments by keyboard and 
   await page.keyboard.press("ArrowRight");
   await expect.poll(order).toEqual(original);
   await moving.hover();
-  const box = await moving.boundingBox();
-  const bounds = await hand.boundingBox();
+  const box = defined(await moving.boundingBox(), "box bounding box");
+  const bounds = defined(await hand.boundingBox(), "bounds bounding box");
   expect(box).not.toBeNull();
   expect(bounds).not.toBeNull();
-  await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
-  await page.mouse.move(bounds!.x - 80, box!.y + box!.height / 2, { steps: 8 });
+  await page.mouse.move(bounds.x - 80, box.y + box.height / 2, { steps: 8 });
   await page.mouse.up();
   await expect.poll(order).toEqual([...original].reverse());
   await expect(moving).toHaveAttribute("aria-pressed", "false");
@@ -864,5 +871,5 @@ test("motion verifier rejects a snap in an isolated fixture", async ({
   await expect(motionRecord(page, "dialog", "enter", testInfo)).rejects.toThrow(
     /native enter effect/,
   );
-  await page.evaluate(() => window.__surfaceProbe!.stop());
+  await page.evaluate(() => window.__surfaceProbe?.stop());
 });

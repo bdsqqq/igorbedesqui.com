@@ -23,11 +23,14 @@ export function aligned(
   label = "document coordinate",
 ) {
   assert.ok(
-    Number.isFinite(actual) && Number.isFinite(expected),
+    typeof actual === "number" &&
+      typeof expected === "number" &&
+      Number.isFinite(actual) &&
+      Number.isFinite(expected),
     `${label}: missing geometry`,
   );
   assert.ok(
-    Math.abs(actual! - expected!) <= 0.25,
+    Math.abs(actual - expected) <= 0.25,
     `${label}: ${actual} != ${expected}`,
   );
 }

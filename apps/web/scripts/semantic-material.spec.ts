@@ -7,6 +7,7 @@ async function paint(locator: Locator) {
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 1;
     const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("2d canvas unavailable");
     const ancestors: Element[] = [];
     for (
       let current: Element | null = element;
@@ -15,13 +16,13 @@ async function paint(locator: Locator) {
     )
       ancestors.unshift(current);
     for (const ancestor of ancestors) {
-      ctx!.fillStyle = getComputedStyle(ancestor).backgroundColor;
-      ctx!.fillRect(0, 0, 1, 1);
+      ctx.fillStyle = getComputedStyle(ancestor).backgroundColor;
+      ctx.fillRect(0, 0, 1, 1);
     }
-    const background = [...ctx!.getImageData(0, 0, 1, 1).data].slice(0, 3);
-    ctx!.fillStyle = getComputedStyle(element).color;
-    ctx!.fillRect(0, 0, 1, 1);
-    const foreground = [...ctx!.getImageData(0, 0, 1, 1).data].slice(0, 3);
+    const background = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3);
+    ctx.fillStyle = getComputedStyle(element).color;
+    ctx.fillRect(0, 0, 1, 1);
+    const foreground = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3);
     return { background, foreground };
   });
 }
@@ -207,14 +208,19 @@ for (const colorScheme of ["dark", "light"]) {
         .locator("#visual figure")
         .evaluateAll((elements) =>
           elements.map((figure) => {
-            const boxes = [...figure.querySelectorAll("img")].map((image) =>
-              image.parentElement!.getBoundingClientRect(),
-            );
+            const boxes = [...figure.querySelectorAll("img")].map((image) => {
+              const frame = image.parentElement;
+              if (!frame) throw new Error("figure image has no frame");
+              return frame.getBoundingClientRect();
+            });
             const caption = figure
-              .querySelector("figcaption")!
-              .getBoundingClientRect();
+              .querySelector("figcaption")
+              ?.getBoundingClientRect();
+            const last = boxes.at(-1);
+            if (!caption || !last)
+              throw new Error("figure lacks media or caption");
             return {
-              gap: caption.top - boxes.at(-1)!.bottom,
+              gap: caption.top - last.bottom,
               pair: boxes.length > 1 ? boxes[1].top - boxes[0].bottom : null,
             };
           }),
@@ -365,7 +371,9 @@ for (const colorScheme of ["dark", "light"]) {
     const comparison = await comment.evaluate((element) => {
       const native = document.createElement("span");
       native.className = "ak-ink-60";
-      element.parentElement!.append(native);
+      const parent = element.parentElement;
+      if (!parent) throw new Error("comment has no parent to host the probe");
+      parent.append(native);
       const result = [
         getComputedStyle(element).color,
         getComputedStyle(native).color,

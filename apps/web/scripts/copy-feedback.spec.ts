@@ -3,7 +3,8 @@ import { test, expect, type Page, type Locator } from "@playwright/test";
 async function observeSwap(button: Locator) {
   await button.evaluate((element: Element) => {
     window.copyFrames = [];
-    const root = element.querySelector(".copy-feedback")!;
+    const root = element.querySelector(".copy-feedback");
+    if (!root) throw new Error("copy button has no .copy-feedback layer");
     const sample = () =>
       [...root.children].map((layer) => {
         const style = getComputedStyle(layer);
@@ -28,7 +29,7 @@ async function observeSwap(button: Locator) {
       const record = {
         success: (root.children[1] as HTMLElement).dataset.visible === "true",
         effects: animations.map((animation: Animation) => ({
-          duration: animation.effect!.getTiming().duration,
+          duration: animation.effect?.getTiming().duration,
           keyframes: (animation.effect as KeyframeEffect).getKeyframes(),
         })),
         samples: [] as CopyLayerSample[][],
@@ -38,7 +39,7 @@ async function observeSwap(button: Locator) {
       for (const progress of [0, 0.5, 0.999]) {
         for (const animation of animations) {
           animation.currentTime =
-            Number(animation.effect!.getTiming().duration) * progress;
+            Number(animation.effect?.getTiming().duration) * progress;
         }
         record.samples.push(sample());
       }
@@ -77,7 +78,7 @@ function assertMorph(
 
 async function copyButton(page: Page, route: string, name: string) {
   const response = await page.goto(route);
-  expect(response!.ok()).toBe(true);
+  expect(response?.ok()).toBe(true);
   await expect(
     page.getByRole("button", { name: "inspect portals", exact: true }),
   ).toBeAttached();
@@ -181,8 +182,8 @@ for (const mode of ["reduced", "keyboard"]) {
       await button.evaluate(
         (element) =>
           element
-            .querySelector(".copy-feedback")!
-            .getAnimations({ subtree: true }).length,
+            .querySelector(".copy-feedback")
+            ?.getAnimations({ subtree: true }).length,
       ),
     ).toBe(0);
     if (mode === "reduced") {

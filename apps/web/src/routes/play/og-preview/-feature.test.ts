@@ -7,6 +7,12 @@ function imageFixture() {
   return {
     onload: null as (() => void) | null,
     onerror: null as (() => void) | null,
+    /** Fire the handler the code under test installed; a missing one fails the test. */
+    fire(event: "onload" | "onerror") {
+      const handler = this[event];
+      assert.equal(typeof handler, "function", `${event} was not installed`);
+      handler?.();
+    },
     set src(value: string | undefined) {
       assert.equal(typeof this.onload, "function");
       assert.equal(typeof this.onerror, "function");
@@ -33,7 +39,7 @@ test("a rejected URL can retry; simultaneous loads own distinct image handlers",
     "/same.png",
     () => first as unknown as HTMLImageElement,
   );
-  first.onerror!();
+  first.fire("onerror");
   const failure = await rejected.promise;
   assert.equal(failure.status, "error");
   assert.match(failure.error.message, /Unable to load preview/);
@@ -49,8 +55,8 @@ test("a rejected URL can retry; simultaneous loads own distinct image handlers",
     "/same.png",
     () => third as unknown as HTMLImageElement,
   );
-  second.onload!();
-  third.onload!();
+  second.fire("onload");
+  third.fire("onload");
   assert.deepEqual(await retry.promise, { status: "ready", src: "/same.png" });
   assert.deepEqual(await parallel.promise, {
     status: "ready",

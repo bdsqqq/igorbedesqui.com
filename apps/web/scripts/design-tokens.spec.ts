@@ -1,8 +1,9 @@
 import { test, expect, type Page, type Locator } from "@playwright/test";
+import { defined } from "./defined.ts";
 
 async function ready(page: Page) {
   const response = await page.goto("/library/tokens");
-  expect(response!.ok()).toBe(true);
+  expect(response?.ok()).toBe(true);
   await expect(
     page.getByRole("heading", { name: "Tokens", exact: true }),
   ).toBeVisible();
@@ -19,11 +20,12 @@ async function rgba(locator: Locator, property = "") {
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 1;
     const context = canvas.getContext("2d");
-    context!.fillStyle = property
+    if (!context) throw new Error("2d canvas unavailable");
+    context.fillStyle = property
       ? getComputedStyle(element).getPropertyValue(property)
       : getComputedStyle(element).backgroundColor;
-    context!.fillRect(0, 0, 1, 1);
-    return [...context!.getImageData(0, 0, 1, 1).data];
+    context.fillRect(0, 0, 1, 1);
+    return [...context.getImageData(0, 0, 1, 1).data];
   }, property);
 }
 
@@ -47,10 +49,14 @@ test("token page uses the site bands without cards, subtitles, or disclosures", 
       .first()
       .locator("[data-swatch]"),
   ).toHaveCount(2);
-  const sizes = await page.evaluate(() => [
-    getComputedStyle(document.querySelector("main h1")!).fontSize,
-    getComputedStyle(document.body).fontSize,
-  ]);
+  const sizes = await page.evaluate(() => {
+    const heading = document.querySelector("main h1");
+    if (!heading) throw new Error("token page has no main h1");
+    return [
+      getComputedStyle(heading).fontSize,
+      getComputedStyle(document.body).fontSize,
+    ];
+  });
   expect(sizes[0]).toBe(sizes[1]);
 });
 
@@ -108,7 +114,10 @@ test("palette grids stay compact and expose sources by pointer, tap, and keyboar
     expect(size.columns).toBe(width < 640 ? 2 : 3);
     expect(size.height).toBeLessThan(width < 640 ? 1500 : 700);
     expect(
-      (await page.locator("[data-layer-palette]").boundingBox())!.height,
+      defined(
+        await page.locator("[data-layer-palette]").boundingBox(),
+        "layer palette bounds",
+      ).height,
     ).toBeLessThan(width < 640 ? 1200 : 600);
     const first = page.locator('[data-palette-token="--color-canvas"]');
     await first.focus();
@@ -295,7 +304,9 @@ test("framework defaults are available without masquerading as authored configur
 }) => {
   await ready(page);
   const status = page.getByRole("status", { name: "Token results" });
-  const authored = Number((await status.textContent())!.split("/")[1]);
+  const authored = Number(
+    defined(await status.textContent(), "status text").split("/")[1],
+  );
   expect(authored).toBeGreaterThan(0);
   const search = page.getByRole("searchbox");
   await search.fill("--text-9xl");
@@ -303,11 +314,13 @@ test("framework defaults are available without masquerading as authored configur
   await page.getByRole("checkbox", { name: "Defaults", exact: true }).check();
   await expect(page.locator('[data-definition="--text-9xl"]')).toBeVisible();
   await search.fill("");
-  expect(Number((await status.textContent())!.split("/")[1])).toBeGreaterThan(
-    authored,
-  );
+  expect(
+    Number(defined(await status.textContent(), "status text").split("/")[1]),
+  ).toBeGreaterThan(authored);
   await page.getByRole("checkbox", { name: "Defaults", exact: true }).uncheck();
-  expect(Number((await status.textContent())!.split("/")[1])).toBe(authored);
+  expect(
+    Number(defined(await status.textContent(), "status text").split("/")[1]),
+  ).toBe(authored);
 });
 
 test("numeric layer samples match the literal site utilities", async ({
@@ -320,7 +333,9 @@ test("numeric layer samples match the literal site utilities", async ({
       .map((element) => {
         const native = document.createElement("span");
         native.className = `ak-layer ${element.dataset.offset}`;
-        element.parentElement!.append(native);
+        const parent = element.parentElement;
+        if (!parent) throw new Error("offset row has no parent for the probe");
+        parent.append(native);
         const result = {
           utility: element.dataset.offset,
           theme: element.dataset.offsetTheme,
@@ -346,10 +361,10 @@ test("source-derived state samples match the real row and keyboard adjustment st
       exact: true,
     });
     const row = scope.getByRole("button", { name: /^List row/ });
-    const utility = (await row.locator("span").textContent())!.replace(
-      "hover:",
-      "",
-    );
+    const utility = defined(
+      await row.locator("span").textContent(),
+      "row utility",
+    ).replace("hover:", "");
     const sample = page.locator(
       `[data-offset="${utility}"][data-offset-theme="${theme}"]`,
     );

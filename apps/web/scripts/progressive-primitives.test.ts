@@ -11,6 +11,7 @@ import {
 } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
+import { defined } from "./defined.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 // Transpile-only loader: no compiler program, typecheck, browser, or build.
@@ -24,7 +25,8 @@ async function fixture(
   );
   const modules = new Map<string, string>();
   async function compile(filename: string): Promise<string> {
-    if (modules.has(filename)) return modules.get(filename)!;
+    const cached = modules.get(filename);
+    if (cached) return cached;
     const output = path.join(directory, `${modules.size}.mjs`);
     modules.set(filename, output);
     const source =
@@ -286,12 +288,12 @@ test("copy forwards native render props; its own handler respects cancellation a
         }),
       );
       assert.match(markup, /title="custom"/);
-      assert.equal(typeof endpoint!.ref, "function");
+      assert.equal(typeof defined(endpoint, "render endpoint").ref, "function");
       assert.equal(reads, 0);
-      handler!({ defaultPrevented: true });
+      defined(handler, "copy click handler")({ defaultPrevented: true });
       await Promise.resolve();
       assert.equal(reads, 0);
-      handler!({ defaultPrevented: false });
+      defined(handler, "copy click handler")({ defaultPrevented: false });
       await new Promise(setImmediate);
       assert.deepEqual(writes, ["lazy"]);
       assert.deepEqual(callbacks, [true, false]);
@@ -307,7 +309,7 @@ test("copy forwards native render props; its own handler respects cancellation a
           },
         },
       });
-      handler!({ defaultPrevented: false });
+      defined(handler, "copy click handler")({ defaultPrevented: false });
       await new Promise(setImmediate);
       assert.deepEqual(copied, ["lazy"]);
       assert.deepEqual(failed, [denied]);

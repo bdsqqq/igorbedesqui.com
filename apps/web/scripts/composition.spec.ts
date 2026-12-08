@@ -1,4 +1,5 @@
 import { test, expect, type Page, type Locator } from "@playwright/test";
+import { defined } from "./defined.ts";
 
 const svg =
   '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="80"><rect width="160" height="80" fill="#357"/></svg>';
@@ -45,20 +46,20 @@ async function openCase(page: Page, name: string, host = "page", suffix = "") {
 async function controlledHostEvidence(page: Page, host: string) {
   if (host === "page") return;
   const bounded = page.getByTestId("bounded-host");
-  const box = await bounded.boundingBox();
+  const box = defined(await bounded.boundingBox(), "box bounding box");
   expect(box).not.toBeNull();
-  expect(box!.height).toBeLessThanOrEqual(341);
-  expect(box!.width).toBeLessThanOrEqual(561);
-  expect(box!.x).toBeGreaterThanOrEqual(0);
-  expect(box!.y).toBeGreaterThanOrEqual(0);
-  expect(box!.x + box!.width).toBeLessThanOrEqual(1281);
-  expect(await page.evaluate(() => window.composition.host!.inspect())).toEqual(
-    {
-      open: true,
-      triggerRef: true,
-      contentRef: true,
-    },
-  );
+  expect(box.height).toBeLessThanOrEqual(341);
+  expect(box.width).toBeLessThanOrEqual(561);
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(1281);
+  expect(
+    await page.evaluate(() => window.controller("host").inspect()),
+  ).toEqual({
+    open: true,
+    triggerRef: true,
+    contentRef: true,
+  });
   const scroll = await bounded.evaluate((element) => {
     element.scrollTop = element.scrollHeight;
     return {
@@ -67,9 +68,9 @@ async function controlledHostEvidence(page: Page, host: string) {
     };
   });
   if (scroll.overflows) expect(scroll.top).toBeGreaterThan(0);
-  await page.evaluate(() => window.composition.host!.setOpen(false));
+  await page.evaluate(() => window.controller("host").setOpen(false));
   await expect(bounded).toHaveCount(0);
-  await page.evaluate(() => window.composition.host!.setOpen(true));
+  await page.evaluate(() => window.controller("host").setOpen(true));
   await expect(bounded).toBeVisible();
   await expect
     .poll(() =>
@@ -97,16 +98,16 @@ async function inputWidth(input: Locator) {
 
 async function assertReplacement(page: Page) {
   expect(
-    await page.evaluate(() => window.composition.copy!.inspect().ref),
+    await page.evaluate(() => window.controller("copy").inspect().ref),
     "replacement must forward the actual button ref",
   ).toBe(true);
   const before = await page.evaluate(
-    () => window.composition.copy!.inspect().clicks,
+    () => window.controller("copy").inspect().clicks,
   );
   await page.getByTestId("copy-getter").click();
   await expect
     .poll(
-      () => page.evaluate(() => window.composition.copy!.inspect().clicks),
+      () => page.evaluate(() => window.controller("copy").inspect().clicks),
       {
         timeout: 1000,
         message: "replacement must forward the native onClick",
@@ -129,7 +130,7 @@ for (const host of ["page", "dialog", "popover"]) {
       .poll(() => page.evaluate(() => window.clipboardEvidence.writes))
       .toEqual(["", "default path"]);
     await page.evaluate(() =>
-      window.composition.copy!.setText("latest caller state"),
+      window.controller("copy").setText("latest caller state"),
     );
     await expect(page.getByTestId("copy-getter")).toHaveAttribute(
       "title",
@@ -142,10 +143,10 @@ for (const host of ["page", "dialog", "popover"]) {
     await assertReplacement(page);
     await expect
       .poll(() =>
-        page.evaluate(() => window.composition.copy!.inspect().copied),
+        page.evaluate(() => window.controller("copy").inspect().copied),
       )
       .toEqual(["latest caller state"]);
-    await page.evaluate(() => window.composition.copy!.cancel(true));
+    await page.evaluate(() => window.controller("copy").cancel(true));
     const writes = await page.evaluate(
       () => window.clipboardEvidence.writes.length,
     );
@@ -154,13 +155,13 @@ for (const host of ["page", "dialog", "popover"]) {
       await page.evaluate(() => window.clipboardEvidence.writes.length),
     ).toBe(writes);
     await page.evaluate(() => {
-      window.composition.copy!.cancel(false);
+      window.controller("copy").cancel(false);
       window.clipboardEvidence.reject = true;
     });
     await page.getByTestId("copy-getter").click();
     await expect
       .poll(() =>
-        page.evaluate(() => window.composition.copy!.inspect().errors),
+        page.evaluate(() => window.controller("copy").inspect().errors),
       )
       .toBe(1);
     await expect(page.getByTestId("copy-getter")).toHaveAttribute(
@@ -168,26 +169,26 @@ for (const host of ["page", "dialog", "popover"]) {
       "Could not copy to clipboard",
     );
     expect(
-      await page.evaluate(() => window.composition.copy!.inspect().copied),
+      await page.evaluate(() => window.controller("copy").inspect().copied),
     ).toEqual(["latest caller state"]);
     await page.evaluate(() => {
       window.clipboardEvidence.reject = false;
-      window.composition.copy!.setText("retry caller text");
+      window.controller("copy").setText("retry caller text");
     });
     await page.getByTestId("copy-getter").click();
     await expect
       .poll(() =>
-        page.evaluate(() => window.composition.copy!.inspect().copied),
+        page.evaluate(() => window.controller("copy").inspect().copied),
       )
       .toEqual(["latest caller state", "retry caller text"]);
     await expect(
       page.getByTestId("email").getByRole("link", { name: "Send an email" }),
     ).toHaveAttribute("href", "mailto:");
-    await page.evaluate(() => window.composition.copy!.setTip(true));
+    await page.evaluate(() => window.controller("copy").setTip(true));
     await expect(page.getByTestId("tip")).toBeVisible();
     await expect(page.getByTestId("tip")).toHaveText("0");
     await expect(page.getByTestId("tip").locator("svg")).toHaveCount(0);
-    await page.evaluate(() => window.composition.copy!.setTip(false));
+    await page.evaluate(() => window.controller("copy").setTip(false));
     await expect(page.getByTestId("tip")).toBeHidden();
     await controlledHostEvidence(page, host);
   });
@@ -197,7 +198,7 @@ for (const host of ["page", "dialog", "popover"]) {
     await openCase(page, "images", host);
     await expect
       .poll(() =>
-        page.evaluate(() => window.composition.images!.inspect().refs),
+        page.evaluate(() => window.controller("images").inspect().refs),
       )
       .toEqual([true, true]);
     await expect(page.getByTestId("image")).toHaveCSS("border-radius", "3px");
@@ -221,13 +222,13 @@ for (const host of ["page", "dialog", "popover"]) {
     await expect(lightbox).toBeVisible();
     await expect
       .poll(() =>
-        page.evaluate(() => window.composition.images!.inspect().open),
+        page.evaluate(() => window.controller("images").inspect().open),
       )
       .toBe(true);
     await page.keyboard.press("Escape");
     await expect(lightbox).toHaveCount(0);
     await expect(enlarge).toBeFocused();
-    await page.evaluate(() => window.composition.images!.setOpen(true));
+    await page.evaluate(() => window.controller("images").setOpen(true));
     await expect(lightbox).toBeVisible();
     await page.getByRole("button", { name: "close image preview" }).click();
     await expect(lightbox).toHaveCount(0);
@@ -267,7 +268,7 @@ for (const host of ["page", "dialog", "popover"]) {
     expect(await inputWidth(ratioInput)).toBeCloseTo(shortRatio, 1);
     // A controlled update must resize before a later keystroke or unrelated render.
     await page.evaluate(() =>
-      window.composition.scales!.setValues({
+      window.controller("scales").setValues({
         ratio: "1.250",
         f0: "0.125",
         scaleLength: "14",
@@ -290,7 +291,7 @@ for (const host of ["page", "dialog", "popover"]) {
     await length.fill("1");
     expect(await inputWidth(length)).toBeLessThan(longLength);
     await page.evaluate(() =>
-      window.composition.scales!.setValues({
+      window.controller("scales").setValues({
         ratio: "",
         f0: "",
         scaleLength: "",
@@ -309,7 +310,7 @@ for (const host of ["page", "dialog", "popover"]) {
     await a.getByRole("combobox", { name: "Ratio" }).press("ArrowDown");
     await expect(page.getByRole("option")).toHaveCount(0);
     await page.evaluate(() =>
-      window.composition.scales!.setValues({
+      window.controller("scales").setValues({
         ratio: "1",
         scaleLength: "2",
         f0: "0",
@@ -334,7 +335,7 @@ for (const host of ["page", "dialog", "popover"]) {
       .poll(() => b.locator("sub").allTextContents())
       .not.toEqual(beforeCustom);
     await expect(a.getByRole("combobox", { name: "Ratio" })).toHaveValue("1");
-    await page.evaluate(() => window.composition.scales!.defaults());
+    await page.evaluate(() => window.controller("scales").defaults());
     const defaults = page
       .getByTestId("scales-default")
       .getByRole("combobox", { name: "Ratio" });
@@ -383,7 +384,7 @@ for (const host of ["page", "dialog", "popover"]) {
     ).toBeVisible();
     await page.getByRole("textbox").fill("independent supplied draft");
     await expect
-      .poll(() => page.evaluate(() => window.composition.og!.inspect()))
+      .poll(() => page.evaluate(() => window.controller("og").inspect()))
       .toBe("independent supplied draft");
     expect(apis).toEqual([]);
     expect(
@@ -391,8 +392,8 @@ for (const host of ["page", "dialog", "popover"]) {
     ).toBe(true);
     await expect(page.locator("code")).toHaveText("caller supplied display");
     await page.evaluate(() => {
-      window.composition.og!.mode("url");
-      window.composition.og!.url("/fixture-image.svg?source=two");
+      window.controller("og").mode("url");
+      window.controller("og").url("/fixture-image.svg?source=two");
     });
     await expect(page.getByRole("img")).toHaveAttribute(
       "src",
@@ -403,12 +404,12 @@ for (const host of ["page", "dialog", "popover"]) {
     );
     expect(apis).toEqual([]);
     await page.evaluate(() => {
-      window.composition.og!.mode("default");
-      window.composition.og!.text("");
+      window.controller("og").mode("default");
+      window.controller("og").text("");
     });
     await expect(page.getByRole("img")).toHaveAttribute("src", "/api/og?text=");
     expect(apis.length).toBeGreaterThan(0);
-    await page.evaluate(() => window.composition.og!.mode("custom"));
+    await page.evaluate(() => window.controller("og").mode("custom"));
     await page.getByRole("textbox").fill("caller custom");
     await expect(page.getByRole("img")).toHaveAttribute(
       "src",
@@ -446,7 +447,7 @@ for (const host of ["page", "dialog", "popover"]) {
       owned = page.getByTestId("owned-game");
     expect(
       await page.evaluate(() => {
-        const s = window.composition.game!.inspect();
+        const s = window.controller("game").inspect();
         return [s.boardRef, s.cellRef];
       }),
     ).toEqual([true, true]);
@@ -483,50 +484,54 @@ for (const host of ["page", "dialog", "popover"]) {
     await owned.getByRole("button", { name: "Run simulation" }).click();
     await expect
       .poll(() =>
-        page.evaluate(() => window.composition.game!.inspect().external.ticks),
+        page.evaluate(() => window.controller("game").inspect().external.ticks),
       )
       .toBeGreaterThan(2);
-    await page.evaluate(() => window.composition.game!.controls("custom"));
+    await page.evaluate(() => window.controller("game").controls("custom"));
     await expect(
       external.getByRole("button", { name: "custom playback" }),
     ).toBeVisible();
     const beforeReplacement = await page.evaluate(
-      () => window.composition.game!.inspect().external.ticks,
+      () => window.controller("game").inspect().external.ticks,
     );
     await expect
       .poll(() =>
-        page.evaluate(() => window.composition.game!.inspect().external.ticks),
+        page.evaluate(() => window.controller("game").inspect().external.ticks),
       )
       .toBeGreaterThan(beforeReplacement + 1);
     await external.getByRole("button", { name: "custom playback" }).click();
     expect(
       await page.evaluate(
-        () => window.composition.game!.inspect().external.playing,
+        () => window.controller("game").inspect().external.playing,
       ),
     ).toBe(false);
     await external.getByRole("button", { name: "custom playback" }).click();
-    await page.evaluate(() => window.composition.game!.controls("none"));
+    await page.evaluate(() => window.controller("game").controls("none"));
     const beforeRemoval = await page.evaluate(
-      () => window.composition.game!.inspect().external.ticks,
+      () => window.controller("game").inspect().external.ticks,
     );
     await expect
       .poll(() =>
-        page.evaluate(() => window.composition.game!.inspect().external.ticks),
+        page.evaluate(() => window.controller("game").inspect().external.ticks),
       )
       .toBeGreaterThan(beforeRemoval + 1);
-    await page.evaluate(() => window.composition.game!.unmount());
+    await page.evaluate(() => window.controller("game").unmount());
     await expect(external).toHaveCount(0);
-    const after = await page.evaluate(() => window.composition.game!.inspect());
+    const after = await page.evaluate(() =>
+      window.controller("game").inspect(),
+    );
     expect(after.external.playing).toBe(true);
     expect(after.owned.playing).toBe(false);
     // Wait on the external timer as an actual clock; owned update count must stay fixed.
     await expect
       .poll(() =>
-        page.evaluate(() => window.composition.game!.inspect().external.ticks),
+        page.evaluate(() => window.controller("game").inspect().external.ticks),
       )
       .toBeGreaterThan(after.external.ticks + 2);
     expect(
-      await page.evaluate(() => window.composition.game!.inspect().owned.ticks),
+      await page.evaluate(
+        () => window.controller("game").inspect().owned.ticks,
+      ),
     ).toBe(after.owned.ticks);
   });
 }
@@ -546,7 +551,7 @@ for (const host of ["page", "dialog", "popover"]) {
     );
     await expect(page.getByTestId("scenario").locator("li")).toHaveCount(0);
     expect(api).toEqual([]);
-    await page.evaluate(() => window.composition.axiom!.setBeats(true));
+    await page.evaluate(() => window.controller("axiom").setBeats(true));
     const a = page.getByTestId("story-a"),
       b = page.getByTestId("story-b");
     const revealA = a.getByRole("button", {
@@ -585,11 +590,14 @@ for (const host of ["page", "dialog", "popover"]) {
     await expect(referenceB).toHaveAttribute("aria-expanded", "false");
     const tooltipId = await referenceA.getAttribute("aria-controls");
     const preview = page.getByRole("tooltip");
-    await expect(preview).toHaveAttribute("id", tooltipId!);
+    await expect(preview).toHaveAttribute(
+      "id",
+      defined(tooltipId, "tooltip id"),
+    );
     await expect(preview).toContainText("caller detail one");
-    const box = await preview.boundingBox();
-    expect(box!.x).toBeGreaterThanOrEqual(15);
-    expect(box!.x + box!.width).toBeLessThanOrEqual(1265);
+    const box = defined(await preview.boundingBox(), "box bounding box");
+    expect(box.x).toBeGreaterThanOrEqual(15);
+    expect(box.x + box.width).toBeLessThanOrEqual(1265);
     if (host === "page") await referenceA.press("Escape");
     else await revealA.focus();
     await expect(preview).toHaveCount(0);
@@ -623,7 +631,7 @@ for (const host of ["page", "dialog", "popover"]) {
     await expect
       .poll(() =>
         page.evaluate(
-          () => window.composition.axiom!.inspect()[0].receiptOrder,
+          () => window.controller("axiom").inspect()[0].receiptOrder,
         ),
       )
       .toEqual(["two", "one"]);
@@ -633,7 +641,7 @@ for (const host of ["page", "dialog", "popover"]) {
         .evaluateAll((nodes) => nodes.map((node) => node.dataset.receiptId)),
     ).toEqual(["two", "one"]);
     expect(
-      await page.evaluate(() => window.composition.axiom!.inspect()[1]),
+      await page.evaluate(() => window.controller("axiom").inspect()[1]),
     ).toEqual({
       hoveredId: null,
       previewId: null,
@@ -654,7 +662,7 @@ for (const host of ["page", "dialog", "popover"]) {
     await a.getByRole("button", { name: "clear caller selection" }).click();
     await expect(card).toHaveAttribute("aria-pressed", "false");
     await page.evaluate(() =>
-      window.composition.axiom!.setFirst({
+      window.controller("axiom").setFirst({
         hoveredId: null,
         previewId: null,
         selectedId: null,
@@ -670,10 +678,8 @@ for (const host of ["page", "dialog", "popover"]) {
 test("OG delayed old success cannot overwrite switched failed preview or dirty text; retry loads current URL", async ({
   page,
 }) => {
-  let releaseOld: (() => void) | undefined;
-  const oldHeld = new Promise<void>((resolve) => {
-    releaseOld = resolve;
-  });
+  const { promise: oldHeld, resolve: releaseOld } =
+    Promise.withResolvers<void>();
   let oldSeen = false,
     currentAttempts = 0,
     allowCurrent = false;
@@ -692,13 +698,13 @@ test("OG delayed old success cannot overwrite switched failed preview or dirty t
   await expect.poll(() => oldSeen).toBe(true);
   await page.getByRole("textbox").fill("dirty while pending");
   await page.evaluate(() =>
-    window.composition.og!.url("/fixture-image.svg?source=current"),
+    window.controller("og").url("/fixture-image.svg?source=current"),
   );
   await expect(page.getByRole("alert")).toContainText("unable to load preview");
   const oldResponse = page.waitForResponse((response) =>
     response.url().endsWith("/fixture-image.svg?source=one"),
   );
-  releaseOld!();
+  releaseOld();
   await (await oldResponse).finished();
   // Observe after browser load callbacks have had rendering turns to commit.
   await page.evaluate(
@@ -737,16 +743,16 @@ for (const host of ["page", "dialog", "popover"]) {
     });
     await openCase(page, "motion", host);
     expect(
-      await page.evaluate(() => window.composition.motion!.inspect().refs),
+      await page.evaluate(() => window.controller("motion").inspect().refs),
     ).toEqual([true, true, true]);
     await expect(page.getByTestId("pokemon")).toHaveCSS("opacity", "0.8");
     await expect(page.getByTestId("pokemon")).toHaveCSS("width", "40px");
     const surface = page.getByTestId("surface-a"),
-      bounds = await surface.boundingBox();
-    await page.mouse.move(bounds!.x + 35, bounds!.y + 20);
+      bounds = defined(await surface.boundingBox(), "surface bounding box");
+    await page.mouse.move(bounds.x + 35, bounds.y + 20);
     await expect
       .poll(() =>
-        page.evaluate(() => window.composition.motion!.inspect().cursor.x),
+        page.evaluate(() => window.controller("motion").inspect().cursor.x),
       )
       .toBeCloseTo(35, 0);
     for (const id of ["cross-a", "cross-b"])
@@ -761,7 +767,7 @@ for (const host of ["page", "dialog", "popover"]) {
     await page.keyboard.press("Shift+Tab");
     await expect(page.getByTestId("bouncy-trigger-a")).toBeFocused();
     await expect(page.getByTestId("bouncy-a")).toBeVisible();
-    await page.mouse.move(bounds!.x + 35, bounds!.y + 20);
+    await page.mouse.move(bounds.x + 35, bounds.y + 20);
     await page.evaluate(
       () =>
         new Promise((resolve) =>
@@ -770,22 +776,25 @@ for (const host of ["page", "dialog", "popover"]) {
     );
     await expect(page.getByTestId("bouncy-a")).toBeVisible();
     await expect(page.getByTestId("bouncy-b")).toHaveCount(0);
-    const triggerBox = await page.getByTestId("bouncy-trigger-a").boundingBox();
-    const position = await page.evaluate(
-      () => window.composition.motion!.inspect().bouncy,
+    const triggerBox = defined(
+      await page.getByTestId("bouncy-trigger-a").boundingBox(),
+      "triggerBox bounding box",
     );
-    expect(position.x).toBeCloseTo(triggerBox!.x + triggerBox!.width, 0);
-    expect(position.y).toBeCloseTo(triggerBox!.y, 0);
+    const position = await page.evaluate(
+      () => window.controller("motion").inspect().bouncy,
+    );
+    expect(position.x).toBeCloseTo(triggerBox.x + triggerBox.width, 0);
+    expect(position.y).toBeCloseTo(triggerBox.y, 0);
     await page.keyboard.press("Tab");
     await expect(page.getByTestId("bouncy-trigger-b")).toBeFocused();
     await expect(page.getByTestId("bouncy-b")).toBeVisible();
     await expect(page.getByTestId("bouncy-a")).toHaveCount(0);
     const before = await page.evaluate(() =>
-      window.composition.motion!.inspect(),
+      window.controller("motion").inspect(),
     );
-    await page.evaluate(() => window.composition.motion!.unmount());
+    await page.evaluate(() => window.controller("motion").unmount());
     const after = await page.evaluate(() =>
-      window.composition.motion!.inspect(),
+      window.controller("motion").inspect(),
     );
     expect(after.cursor).toEqual(before.cursor);
     expect(after.bouncy).toEqual(before.bouncy);
@@ -798,7 +807,7 @@ test("layouts honor empty supplied inputs then populated rows, refs, native slot
 }) => {
   await openCase(page, "layouts");
   expect(
-    await page.evaluate(() => window.composition.layouts!.inspect().refs),
+    await page.evaluate(() => window.controller("layouts").inspect().refs),
   ).toEqual(Array(8).fill(true));
   await expect(
     page.getByRole("list", { name: "caller projects" }).locator("li"),
@@ -821,9 +830,9 @@ test("layouts honor empty supplied inputs then populated rows, refs, native slot
   await expect(back).toHaveAccessibleName("Back");
   await back.click();
   expect(
-    await page.evaluate(() => window.composition.layouts!.inspect().clicks),
+    await page.evaluate(() => window.controller("layouts").inspect().clicks),
   ).toBe(1);
-  await page.evaluate(() => window.composition.layouts!.populate());
+  await page.evaluate(() => window.controller("layouts").populate());
   const row = page.getByRole("link", { name: "caller project", exact: true });
   await expect(row).toHaveAttribute("href", "/work/caller");
   await expect(row).toHaveAttribute("title", "caller row");
@@ -833,19 +842,24 @@ test("layouts honor empty supplied inputs then populated rows, refs, native slot
 
   const options = await page
     .locator("#caller-project-band")
-    .evaluate((element) => ({
-      padding: getComputedStyle(element).paddingLeft,
-      columns: getComputedStyle(
-        element.firstElementChild!,
-      ).gridTemplateColumns.split(" ").length,
-    }));
+    .evaluate((element) => {
+      const child = element.firstElementChild;
+      if (!child) throw new Error("caller band has no child");
+      return {
+        padding: getComputedStyle(element).paddingLeft,
+        columns: getComputedStyle(child).gridTemplateColumns.split(" ").length,
+      };
+    });
   expect(parseFloat(options.padding)).toBeGreaterThan(0);
   expect(options.columns).toBe(8);
   await expect(page.getByRole("contentinfo")).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(row).toHaveCSS("padding-top", "32px");
   await expect(row).toHaveCSS("padding-bottom", "32px");
-  const bandBox = await page.locator("#caller-project-band").boundingBox();
-  const rowBox = await row.boundingBox();
-  expect(rowBox!.y).toBeGreaterThanOrEqual(bandBox!.y + bandBox!.height);
+  const bandBox = defined(
+    await page.locator("#caller-project-band").boundingBox(),
+    "bandBox bounding box",
+  );
+  const rowBox = defined(await row.boundingBox(), "rowBox bounding box");
+  expect(rowBox.y).toBeGreaterThanOrEqual(bandBox.y + bandBox.height);
 });

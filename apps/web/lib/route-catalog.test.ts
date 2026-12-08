@@ -185,9 +185,10 @@ test("metadata edits drive listing and document head from the same source", () =
   const page = pagesOf(routes, "/play").find(
     (entry) => entry.href === "/play/flat-page",
   );
-  assert.equal(page!.name, metadata.name);
-  assert.equal(page!.description, metadata.description);
-  assert.equal(page!.date, metadata.date);
+  assert.ok(page, "flat page is discovered");
+  assert.equal(page.name, metadata.name);
+  assert.equal(page.description, metadata.description);
+  assert.equal(page.date, metadata.date);
   assert.deepEqual(pageHead(metadata), {
     meta: [
       { title: "Updated title — Igor Bedesqui" },

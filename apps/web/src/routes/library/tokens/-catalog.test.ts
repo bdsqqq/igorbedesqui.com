@@ -33,7 +33,9 @@ test("CSS syntax, resets, and additions drive the inventory without a token regi
     ],
   );
   assert.equal(catalog.resets[0].name, "--color-*");
-  assert.equal(catalog.tokens.at(-1)!.definitions[0]!.scope, "component");
+  const last = catalog.tokens.at(-1);
+  assert.ok(last, "catalog has tokens");
+  assert.equal(last.definitions[0].scope, "component");
   assert.match(catalog.previewCss, /--custom-added: color\(display-p3 1 0 0\)/);
   assert.doesNotMatch(
     catalog.previewCss,
@@ -60,10 +62,11 @@ test("local theme previews retain source ordering, gamut/support conditions, ali
     },
   ]);
   const gray = catalog.tokens.find((token) => token.name === "--gray-00");
-  assert.equal(gray!.definitions.length, 3);
-  assert.equal(gray!.definitions[2].file, "site.css");
-  assert.equal(gray!.definitions[2].line, 6);
-  assert.ok(gray!.definitions[2].context.includes("@media (color-gamut: p3)"));
+  assert.ok(gray, "--gray-00 is cataloged");
+  assert.equal(gray.definitions.length, 3);
+  assert.equal(gray.definitions[2].file, "site.css");
+  assert.equal(gray.definitions[2].line, 6);
+  assert.ok(gray.definitions[2].context.includes("@media (color-gamut: p3)"));
   assert.match(
     catalog.previewCss,
     /\[data-token-theme="light"\]\{--gray-00: #fff\}/,
@@ -97,9 +100,10 @@ test("literal modifiers are discovered, deduplicated, and tied to source; dynami
     "ak-state-4",
   ]);
   const state = offsets.find((offset) => offset.kind === "state");
-  assert.equal(state!.amount, 4);
-  assert.equal(state!.direction, "auto");
-  assert.deepEqual(state!.references, [{ file: "rows.tsx", line: 2 }]);
+  assert.ok(state, "state offset is cataloged");
+  assert.equal(state.amount, 4);
+  assert.equal(state.direction, "auto");
+  assert.deepEqual(state.references, [{ file: "rows.tsx", line: 2 }]);
 });
 
 test("installed definitions expose semantic pigments without a legacy ramp or default rainbow", async () => {
@@ -128,12 +132,14 @@ test("installed definitions expose semantic pigments without a legacy ramp or de
       /^--(?:gray-|blue-|color-gray-)/.test(token.name),
     ),
   );
+  const canvas = catalog.tokens.find(
+    (token) => token.name === "--color-canvas",
+  );
+  assert.ok(canvas, "--color-canvas is cataloged");
   assert.equal(
-    catalog.tokens
-      .find((token) => token.name === "--color-canvas")!
-      .definitions.filter(
-        (definition) => definition.file === "src/routes/-main.css",
-      ).length,
+    canvas.definitions.filter(
+      (definition) => definition.file === "src/routes/-main.css",
+    ).length,
     2,
   );
   assert.ok(catalog.tokens.some((token) => token.name === "--hue-blue"));

@@ -67,9 +67,18 @@ export interface FixtureController {
 declare global {
   interface Window {
     composition: FixtureController;
+    /** Specs read mounted controllers through this so a missing one fails by name. */
+    controller: <K extends keyof FixtureController>(
+      key: K,
+    ) => NonNullable<FixtureController[K]>;
   }
 }
 window.composition = {};
+window.controller = (key) => {
+  const api = window.composition[key];
+  if (!api) throw new Error(`composition controller "${key}" is not mounted`);
+  return api;
+};
 export function useExpose<K extends keyof FixtureController>(
   key: K,
   api: NonNullable<FixtureController[K]>,
