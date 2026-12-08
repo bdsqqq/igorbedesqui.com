@@ -29,7 +29,6 @@ export const wasmGifMeta: Meta = {
   ],
   date: "2021",
   urlSlug: "wasmgif",
-  draft: false,
 };
 
 /** sync with `../bebop/route.tsx` bebopMeta */

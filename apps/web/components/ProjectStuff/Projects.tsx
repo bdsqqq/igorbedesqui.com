@@ -90,5 +90,4 @@ export type Meta = {
   date: string;
   urlSlug: string;
   backMessage?: string;
-  draft: boolean;
 };

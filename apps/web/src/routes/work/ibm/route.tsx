@@ -22,7 +22,6 @@ export const ibmMeta: Meta = {
   tools: [""],
   date: "2020 ~ 2022",
   urlSlug: "ibm",
-  draft: false,
 };
 
 function IbmWorkPage() {

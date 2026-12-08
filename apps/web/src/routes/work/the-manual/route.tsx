@@ -50,7 +50,6 @@ export const psykipMeta: Meta = {
   ],
   date: "2022",
   urlSlug: "the-manual",
-  draft: false,
 };
 
 const g = grid({ mode: "narrow" });

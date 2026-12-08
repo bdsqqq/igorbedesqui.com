@@ -26,7 +26,6 @@ const project: Meta = {
   tools: [],
   date: "",
   urlSlug: "demo",
-  draft: false,
 };
 const div = createRef<HTMLDivElement>();
 const section = createRef<HTMLElement>();

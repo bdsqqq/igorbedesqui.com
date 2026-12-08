@@ -220,12 +220,8 @@ test("excludes API, params, catch-all, layouts, section index, redirects, and ot
   assert.equal(hrefs.filter((href) => href === "/play/nested").length, 1);
 });
 
-test("ordering and deduplication are stable across traversal order; legacy draft is public", () => {
-  const route = (
-    id: string,
-    fullPath: string,
-    page: PageMetadata & { draft?: boolean },
-  ) => ({
+test("ordering and deduplication are stable across traversal order", () => {
+  const route = (id: string, fullPath: string, page: PageMetadata) => ({
     id,
     fullPath,
     options: { component: Component, staticData: { page } },
@@ -234,7 +230,7 @@ test("ordering and deduplication are stable across traversal order; legacy draft
     route("/work/z", "/work/z", { name: "Zed", order: 1 }),
     route("/work/a", "/work/a", { name: "Same", order: 2 }),
     route("/work/b", "/work/b/", { name: "Same", order: 2 }),
-    route("/work/axiom", "/work/axiom", { name: "Axiom", draft: true }),
+    route("/work/axiom", "/work/axiom", { name: "Axiom" }),
     route("/work/c", "/work/c", { name: "Unranked" }),
   ];
   routes.push(

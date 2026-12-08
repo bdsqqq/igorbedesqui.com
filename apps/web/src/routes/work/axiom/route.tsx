@@ -16,7 +16,6 @@ export const axiomMeta: Meta = {
   tools: [],
   date: "2023 ~ 2026",
   urlSlug: "axiom",
-  draft: true,
 };
 
 function AxiomWorkPage() {

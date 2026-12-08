@@ -22,7 +22,6 @@ const project: Meta = {
   type: "",
   date: "",
   urlSlug: "caller",
-  draft: false,
 };
 const projects: readonly Meta[] = [project];
 export function Layouts() {

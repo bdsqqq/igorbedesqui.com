@@ -58,7 +58,7 @@
 // HUNCH: users, colleagues, and agents consume one product model differently.
 // HUNCH: users need coherence; colleagues need blocks; agents need contracts.
 // igor writes the final prose; this file stays factual and terse.
-// the route remains draft and unlisted until the story is written.
+// the page stays unlisted until the story is written.
 
 import type {
   AxiomBeat,

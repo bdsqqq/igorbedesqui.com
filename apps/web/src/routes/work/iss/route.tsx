@@ -38,7 +38,6 @@ export const issMeta: Meta = {
   date: "2021 ~ 2022",
   urlSlug: "iss",
   backMessage: "Back into orbit",
-  draft: false,
 };
 
 /** sync with `../wasmgif/route.tsx` wasmGifMeta */

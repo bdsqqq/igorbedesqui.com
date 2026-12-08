@@ -43,7 +43,6 @@ export const bebopMeta: Meta = {
   date: "2021",
   urlSlug: "bebop",
   backMessage: "See you space cowboy...",
-  draft: false,
 };
 
 /** next project link; keep name/urlSlug in sync with `../iss/route.tsx` issMeta */
