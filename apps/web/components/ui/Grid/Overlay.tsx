@@ -63,7 +63,14 @@ export const Overlay = () => {
                   "color-mix(in oklab, var(--ak-text) 4%, transparent)",
               }}
             >
-              <div className="relative h-full w-full text-center ink-muted">
+              {/* the second fill marks the content bounds; what's left is gutter. */}
+              <div
+                className="relative h-full w-full text-center ink-muted"
+                style={{
+                  backgroundColor:
+                    "color-mix(in oklab, var(--ak-text) 4%, transparent)",
+                }}
+              >
                 <div className="sticky inset-x-0 top-4">{index + 1}</div>
               </div>
             </div>
