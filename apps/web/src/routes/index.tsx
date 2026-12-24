@@ -25,7 +25,8 @@ export const Route = createFileRoute("/")({
  */
 function Home() {
   const writingPieces = useSectionPages("/writing");
-  const projects = useSectionPages("/work");
+  // Home features the first three; /work lists them all.
+  const projects = useSectionPages("/work").slice(0, 3);
   return (
     <Container key="index">
       <div className="flex flex-col gap-20">
