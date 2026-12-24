@@ -84,9 +84,13 @@ export function Button({
       className={cn(buttonVariants({ variant, size, activeStyle, className }))}
       {...props}
     >
-      {leftIcon !== undefined && leftIcon !== null ? leftIcon : maybeSpacer}
-      {children}
-      {rightIcon !== undefined && rightIcon !== null ? rightIcon : maybeSpacer}
+      <span className="inline-flex items-center gap-1 transition-[scale] duration-[inherit] ease-[inherit]">
+        {leftIcon !== undefined && leftIcon !== null ? leftIcon : maybeSpacer}
+        {children}
+        {rightIcon !== undefined && rightIcon !== null
+          ? rightIcon
+          : maybeSpacer}
+      </span>
     </AriakitButton>
   );
 }
