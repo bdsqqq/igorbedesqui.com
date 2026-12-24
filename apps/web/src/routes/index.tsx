@@ -10,6 +10,7 @@ import StyledLink from "@/components/ui/StyledLink";
 import { cn } from "@/lib/styling";
 
 import { useSectionPages } from "@/lib/use-section-pages";
+import { WorkRow, useWorkEntries } from "./work/-entries";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/")({
  */
 function Home() {
   const writingPieces = useSectionPages("/writing");
-  const projects = useSectionPages("/work").slice(0, 3);
+  const work = useWorkEntries().slice(0, 4);
   return (
     <Container key="index">
       <div className="flex flex-col gap-20">
@@ -74,45 +75,11 @@ function Home() {
           <div className={subGrid()({ mode: "narrow" })}>
             <div className="col-span-full md:col-span-5 lg:col-span-6">
               <ContentList className="-mx-2 -mt-4">
-                <li>
-                  <div className={contentListRow}>
-                    <div className="flex flex-col ">
-                      <div>
-                        <h3 className="inline-block font-bold">
-                          <StyledLink href="https://axiom.co">Axiom</StyledLink>
-                        </h3>{" "}
-                        <span className="text-bold inline-block transform text-end text-xs tracking-tighter ink-base transition-all duration-moderate-01 ease-productive-standard group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100 md:-translate-x-4 md:opacity-0">
-                          2023 ~ 2026
-                        </span>
-                      </div>
-                      <p>
-                        UI & Engineering for making sense of petabytes of logs.
-                      </p>
-                    </div>
-                  </div>
-                </li>
-                {projects.map((projMeta) => {
-                  return (
-                    <li key={projMeta.href}>
-                      <UnstyledLink
-                        className={contentListRow}
-                        href={projMeta.href}
-                      >
-                        <div className="flex flex-col ">
-                          <div>
-                            <h3 className="inline-block font-bold">
-                              {projMeta.name}
-                            </h3>{" "}
-                            <span className="text-bold inline-block transform text-end text-xs tracking-tighter ink-base transition-all duration-moderate-01 ease-productive-standard group-hover:translate-x-0 group-hover:opacity-100 group-focus:translate-x-0 group-focus:opacity-100 md:-translate-x-4 md:opacity-0">
-                              {projMeta.date}
-                            </span>
-                          </div>
-                          <p>{projMeta.description}</p>
-                        </div>
-                      </UnstyledLink>
-                    </li>
-                  );
-                })}
+                {work.map((entry) => (
+                  <li key={entry.name}>
+                    <WorkRow entry={entry} heading="h3" />
+                  </li>
+                ))}
               </ContentList>
               <StyledLink href="/work">More work</StyledLink>
             </div>

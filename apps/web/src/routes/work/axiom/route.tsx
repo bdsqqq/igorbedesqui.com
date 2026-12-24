@@ -6,15 +6,14 @@ import HeroBand from "@/components/HeroBand";
 import type { Meta } from "@/components/ProjectStuff/Projects";
 import { AxiomStory } from "~/routes/work/axiom/-story";
 import { axiomBeats } from "./-timeline";
+import { axiom } from "../-entries";
 
 export const axiomMeta: Meta = {
   shortName: "Axiom",
-  name: "Axiom",
-  description: "UI & Engineering for making sense of petabytes of logs.",
+  ...axiom,
   roles: ["Lorem ipsum"],
   type: "Lorem ipsum",
   tools: [],
-  date: "2023 ~ 2026",
   urlSlug: "axiom",
 };
 
