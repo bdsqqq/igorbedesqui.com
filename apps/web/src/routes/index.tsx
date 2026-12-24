@@ -74,6 +74,23 @@ function Home() {
           <div className={subGrid()({ mode: "narrow" })}>
             <div className="col-span-full md:col-span-5 lg:col-span-6">
               <ContentList className="-mx-2 -mt-4">
+                <li>
+                  <div className={contentListRow}>
+                    <div className="flex flex-col ">
+                      <div>
+                        <h3 className="inline-block font-bold">
+                          <StyledLink href="https://axiom.co">Axiom</StyledLink>
+                        </h3>{" "}
+                        <span className="text-bold inline-block transform text-end text-xs tracking-tighter ink-base transition-all duration-moderate-01 ease-productive-standard group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100 md:-translate-x-4 md:opacity-0">
+                          2023 ~ 2026
+                        </span>
+                      </div>
+                      <p>
+                        UI & Engineering for making sense of petabytes of logs.
+                      </p>
+                    </div>
+                  </div>
+                </li>
                 {projects.map((projMeta) => {
                   return (
                     <li key={projMeta.href}>
