@@ -49,11 +49,11 @@ ${source}
           </section>
         </div>
       </Band>
-      <Band gridless id="showcase">
+      <Band gridless id="showcase" className="text-base/8 snap-baseline">
         <PortalShowcase_FarAwaySlots />
-        <Separator />
+        <Separator className="-mb-px" />
         <PortalShowcase_Multiplexer />
-        <Separator />
+        <Separator className="-mb-px" />
         <PortalShowcase_dynamicOut />
       </Band>
     </Container>

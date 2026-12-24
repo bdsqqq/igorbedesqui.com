@@ -44,96 +44,98 @@ export function ButtonPageContent({ source }: { source: string }) {
 
           <section className="col-start-1 col-end-5 md:col-start-2 md:col-end-8 lg:col-start-3 lg:col-end-15">
             <ButtonPermutations />
-            <Button
-              loading
-              icon={{
-                left: <ArrowLeftIcon />,
-                right: <ArrowRightIcon />,
-              }}
-            />
-            <Button loading icon={<CodeIcon />} />
-            <Button
-              loading
-              icon={{
-                left: <ArrowLeftIcon />,
-              }}
-            />
-            <Button
-              loading
-              icon={{
-                right: <ArrowRightIcon />,
-              }}
-            />
-            <Button
-              icon={{
-                left: <ArrowLeftIcon />,
-                right: <ArrowRightIcon />,
-              }}
-            />
-            <Button icon={<CodeIcon />} />
-            <Button
-              icon={{
-                left: <ArrowLeftIcon />,
-              }}
-            />
-            <Button
-              icon={{
-                right: <ArrowRightIcon />,
-              }}
-            />
+            <div className="flex flex-wrap text-base/8 snap-baseline">
+              <Button
+                loading
+                icon={{
+                  left: <ArrowLeftIcon />,
+                  right: <ArrowRightIcon />,
+                }}
+              />
+              <Button loading icon={<CodeIcon />} />
+              <Button
+                loading
+                icon={{
+                  left: <ArrowLeftIcon />,
+                }}
+              />
+              <Button
+                loading
+                icon={{
+                  right: <ArrowRightIcon />,
+                }}
+              />
+              <Button
+                icon={{
+                  left: <ArrowLeftIcon />,
+                  right: <ArrowRightIcon />,
+                }}
+              />
+              <Button icon={<CodeIcon />} />
+              <Button
+                icon={{
+                  left: <ArrowLeftIcon />,
+                }}
+              />
+              <Button
+                icon={{
+                  right: <ArrowRightIcon />,
+                }}
+              />
 
-            <Button
-              icon={{
-                left: <ArrowLeftIcon />,
-                right: <ArrowRightIcon />,
-              }}
-            >
-              Hej
-            </Button>
-            <Button icon={<CodeIcon />}>Hej</Button>
-            <Button
-              icon={{
-                left: <ArrowLeftIcon />,
-              }}
-            >
-              Hej
-            </Button>
-            <Button
-              icon={{
-                right: <ArrowRightIcon />,
-              }}
-            >
-              Hej
-            </Button>
+              <Button
+                icon={{
+                  left: <ArrowLeftIcon />,
+                  right: <ArrowRightIcon />,
+                }}
+              >
+                Hej
+              </Button>
+              <Button icon={<CodeIcon />}>Hej</Button>
+              <Button
+                icon={{
+                  left: <ArrowLeftIcon />,
+                }}
+              >
+                Hej
+              </Button>
+              <Button
+                icon={{
+                  right: <ArrowRightIcon />,
+                }}
+              >
+                Hej
+              </Button>
 
-            <Button
-              loading
-              icon={{
-                left: <ArrowLeftIcon />,
-                right: <ArrowRightIcon />,
-              }}
-            >
-              Hej
-            </Button>
-            <Button loading icon={<CodeIcon />}>
-              Hej
-            </Button>
-            <Button
-              loading
-              icon={{
-                left: <ArrowLeftIcon />,
-              }}
-            >
-              Hej
-            </Button>
-            <Button
-              loading
-              icon={{
-                right: <ArrowRightIcon />,
-              }}
-            >
-              Hej
-            </Button>
+              <Button
+                loading
+                icon={{
+                  left: <ArrowLeftIcon />,
+                  right: <ArrowRightIcon />,
+                }}
+              >
+                Hej
+              </Button>
+              <Button loading icon={<CodeIcon />}>
+                Hej
+              </Button>
+              <Button
+                loading
+                icon={{
+                  left: <ArrowLeftIcon />,
+                }}
+              >
+                Hej
+              </Button>
+              <Button
+                loading
+                icon={{
+                  right: <ArrowRightIcon />,
+                }}
+              >
+                Hej
+              </Button>
+            </div>
           </section>
 
           <section
@@ -193,7 +195,7 @@ ${source}
                       })({ mode: "narrow" }),
                     )}
                   >
-                    <div className="col-start-1 col-end-5 md:col-start-1 md:col-end-5 lg:col-start-1 lg:col-end-8">
+                    <div className="col-start-1 col-end-5 snap-h-4 md:col-start-1 md:col-end-5 lg:col-start-1 lg:col-end-8">
                       <MDX>
                         {`
                     \`\`\` jsx
@@ -205,7 +207,7 @@ ${source}
                     <div
                       className={cn(
                         "col-start-1 col-end-5 md:col-start-5 md:col-end-9 lg:col-start-8 lg:col-end-13",
-                        "grid place-items-center",
+                        "grid place-items-center text-base/8 snap-baseline",
                       )}
                     >
                       {usage.code}
@@ -330,7 +332,7 @@ const usages = [
 const ButtonPermutations = () => {
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-6">
-      <div className="min-w-0 max-w-full">
+      <div className="snap-h-4 min-w-0 max-w-full">
         <pre className="ak-layer ak-layer-darken-3 ak-frame ak-frame-card/2 overflow-x-auto text-sm">
           {JSON.stringify(buttonPermutations, null, 2)}
         </pre>
@@ -345,7 +347,9 @@ const ButtonPermutations = () => {
               key={`${Object.values(permutation).join(" ")}`}
               title={`${Object.values(permutation).join(" ")}`}
             >
-              <Button {...permutation}>Hej do</Button>
+              <Button {...permutation} className="leading-8 snap-baseline">
+                Hej do
+              </Button>
             </Stage>
           ))}
       </div>

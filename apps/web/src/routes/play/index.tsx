@@ -71,13 +71,13 @@ const variantsPlaceholder = replaceLeafValuesWithDots(cvaConfig);
 function Permutations() {
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-6">
-      <div className="min-w-0 max-w-sm overflow-x-auto">
+      <div className="snap-h-4 min-w-0 max-w-sm overflow-x-auto">
         <pre>{JSON.stringify(variantsPlaceholder, null, 2)}</pre>
       </div>
       <div className="h-4 w-4 text-base">
         <ArrowRightIcon />
       </div>
-      <div className="min-w-0 max-w-full overflow-x-auto">
+      <div className="snap-h-4 min-w-0 max-w-full overflow-x-auto">
         <pre>{JSON.stringify(permutations, null, 2)}</pre>
       </div>
       <div className="h-4 w-4 text-base">
@@ -91,7 +91,12 @@ function Permutations() {
               className=""
               title={`${Object.values(permutation).join(" ")}`}
             >
-              <Button {...permutation}>Hej do</Button>
+              <Button
+                {...permutation}
+                className="max-h-8 leading-8 snap-baseline"
+              >
+                Hej do
+              </Button>
             </Stage>
           ))}
       </div>
@@ -146,7 +151,11 @@ function PlayIndexPage() {
         <Band headline={{ bold: "03", thin: "Composition" }}>
           <div className="flex w-full flex-wrap items-center justify-center gap-8">
             <Stage>
-              <Button aria-pressed={walled} onClick={toggleWalled}>
+              <Button
+                className="leading-8 snap-baseline"
+                aria-pressed={walled}
+                onClick={toggleWalled}
+              >
                 Toggle lock
               </Button>
             </Stage>
@@ -163,7 +172,7 @@ function PlayIndexPage() {
               >
                 <Button
                   loading={count % 2 === 0}
-                  className="font-normal"
+                  className="font-normal leading-8 snap-baseline"
                   onClick={increment}
                   icon={<PlusIcon />}
                 >
@@ -172,7 +181,9 @@ function PlayIndexPage() {
               </Lock>
             </Stage>
             <Stage title={"count"}>
-              <span className="block w-12 text-center">{count}</span>
+              <span className="block w-12 text-center leading-8 snap-baseline">
+                {count}
+              </span>
             </Stage>
           </div>
         </Band>

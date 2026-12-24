@@ -136,9 +136,10 @@
 }
 
 /* moves text so its baseline, not its line box, lands on an 8px row. 0.375em is
-   how far ibm plex serif's baseline sits below the middle of a line. */
+   how far ibm plex serif's baseline sits below the middle of a line; geist mono
+   in pre sets its own. */
 @utility snap-baseline {
-  --_baseline: calc(0.5lh + 0.375em);
+  --_baseline: calc(0.5lh + var(--baseline-offset, 0.375em));
   position: relative;
   top: calc(round(var(--_baseline), --spacing(2)) - var(--_baseline));
 }
@@ -227,14 +228,18 @@
     }
   }
 
-  main :where(p, h1, h2, h3, h4, h5, h6, li, figcaption) {
+  main :where(p, h1, h2, h3, h4, h5, h6, li, figcaption, pre) {
     @apply snap-baseline;
+  }
+
+  main pre {
+    --baseline-offset: 0.355em;
   }
 
   /* the outer element already moved it. */
   main
     :where(p, h1, h2, h3, h4, h5, h6, li, figcaption, .snap-baseline)
-    :where(p, h1, h2, h3, h4, h5, h6, li, figcaption) {
+    :where(p, h1, h2, h3, h4, h5, h6, li, figcaption, pre) {
     top: 0;
   }
 

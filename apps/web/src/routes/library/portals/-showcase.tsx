@@ -153,7 +153,7 @@ function FarAwaySlots_PretendSubTab({ id }: { id: string }) {
 
 export const PortalShowcase_FarAwaySlots = () => {
   return (
-    <div className="ak-layer ak-layer-lighten-3 ak-frame ak-frame-card/2 ak-frame-border -ak-frame-m-px ak-edge-10 flex w-[calc(100%+2px)] min-w-0 flex-col gap-2">
+    <div className="ak-layer ak-layer-lighten-3 ak-frame ak-frame-card/2 ak-frame-ring ak-edge-10 flex w-full min-w-0 flex-col gap-2">
       <FarAwaySlots_PretendNavBar />
       <FarAwaySlots_PretendMain />
     </div>
@@ -210,7 +210,7 @@ function PortalShowcase_MultiPlexer_out() {
     <div className="grid w-full grid-cols-2 gap-2">
       <form
         ref={outputRef}
-        className="ak-layer ak-frame ak-frame-card/0 ak-frame-border -ak-frame-m-px ak-edge-[#f00] ak-edge-raw grid h-24 place-items-center border-dashed"
+        className="ak-layer ak-frame ak-frame-card/0 ak-frame-border -ak-frame-m-px ak-edge-[#f00] ak-edge-raw grid h-[calc(6rem+2px)] place-items-center border-dashed"
       />
       <OutPortal
         name="out-2"

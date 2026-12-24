@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 const stageVariants = cva("", {
   variants: {
     border: {
-      true: "ak-frame-border -ak-frame-m-px h-[calc(100%+2px)]",
+      true: "ak-frame-ring",
     },
     rounded: {
       true: "ak-frame-card",
@@ -33,7 +33,7 @@ export const Stage = ({
   return (
     <div
       className={cn(
-        "ak-layer ak-layer-darken-2 ak-frame ak-frame-p-card relative isolate flex h-full min-w-0 flex-col overflow-visible",
+        "ak-layer ak-layer-darken-2 ak-frame ak-frame-p-card relative isolate flex snap-h-4 min-w-0 flex-col overflow-visible",
         stageVariants({ ...options }),
         className,
       )}
@@ -45,7 +45,10 @@ export const Stage = ({
         </div>
       )}
       <div
-        className={cn("grid w-full flex-1 place-items-center", title && "pt-4")}
+        className={cn(
+          "grid w-full flex-1 auto-rows-[minmax(2rem,auto)] content-start place-items-center",
+          title && "pt-4",
+        )}
       >
         {children}
       </div>
