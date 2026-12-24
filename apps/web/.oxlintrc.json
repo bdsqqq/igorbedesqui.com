@@ -66,6 +66,22 @@
         "browser": true,
         "node": true
       }
+    },
+    {
+      "files": ["src/**", "components/**", "lib/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^(node:)?fs(/promises)?$",
+                "message": "source files aren't deployed to vercel, so this 500s there. import the file with ?raw."
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
