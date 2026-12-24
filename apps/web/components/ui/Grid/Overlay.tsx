@@ -31,10 +31,14 @@ export const Overlay = () => {
         style={{
           backgroundColor:
             "color-mix(in oklab, var(--ak-text) 1%, transparent)",
-          // one row per line of body text.
-          backgroundImage:
-            "linear-gradient(color-mix(in oklab, var(--ak-text) 8%, transparent) 1px, transparent 1px)",
-          backgroundSize: "100% 1rlh",
+          // 8px rows; every third is stronger and marks a line of body text.
+          backgroundImage: [10, 4]
+            .map(
+              (strength) =>
+                `linear-gradient(color-mix(in oklab, var(--ak-text) ${strength}%, transparent) 1px, transparent 1px)`,
+            )
+            .join(", "),
+          backgroundSize: "100% 1rlh, 100% calc(1rlh / 3)",
         }}
       >
         <div
