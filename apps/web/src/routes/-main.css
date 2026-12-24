@@ -89,12 +89,12 @@
   --ease-expressive-entrance: cubic-bezier(0, 0, 0.3, 1);
   --ease-expressive-exit: cubic-bezier(0.4, 0.14, 1, 1);
 
-  --duration-fast-01: 70ms;
-  --duration-fast-02: 110ms;
-  --duration-moderate-01: 150ms;
-  --duration-moderate-02: 240ms;
-  --duration-slow-01: 400ms;
-  --duration-slow-02: 700ms;
+  --transition-duration-fast-01: 70ms;
+  --transition-duration-fast-02: 110ms;
+  --transition-duration-moderate-01: 150ms;
+  --transition-duration-moderate-02: 240ms;
+  --transition-duration-slow-01: 400ms;
+  --transition-duration-slow-02: 700ms;
 
   /* frames own surface chrome; the page grid stays square and flush. */
   --radius-field: var(--radius-lg);
