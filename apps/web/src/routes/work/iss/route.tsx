@@ -49,7 +49,15 @@ const nextFromIss = {
 function IssWorkPage() {
   return (
     <ProjectContainer key="issProj" backMessage={issMeta.backMessage}>
-      <HeroBand heroVideo={{ webm: space_webm, mp4: space_mp4 }}>
+      <HeroBand
+        heroVideo={{ webm: space_webm, mp4: space_mp4 }}
+        actions={
+          <CodeAndDemoButtons
+            codeUrl="https://github.com/bdsqqq/iss-asset"
+            demoUrl="https://iss.igorbedesqui.com/"
+          />
+        }
+      >
         <span>
           Where’s the{" "}
           <Tooltip content="International Space Station">
@@ -60,12 +68,6 @@ function IssWorkPage() {
         <p className="text-transparent" aria-hidden="true">
           (In space, probably, don’t tell anyone)
         </p>
-        <div className="mt-6">
-          <CodeAndDemoButtons
-            codeUrl="https://github.com/bdsqqq/iss-asset"
-            demoUrl="https://iss.igorbedesqui.com/"
-          />
-        </div>
       </HeroBand>
       <div className="mb-16" />
 
@@ -120,12 +122,10 @@ function IssWorkPage() {
               <Border asWrapper className="relative z-31">
                 <Image className="ak-frame w-full" src={iss_blur} alt="" />
               </Border>
-              <figcaption>
-                <span className="block text-center text-sm italic tracking-wide ink-muted">
-                  <MDX>
-                    {`The UI in browsers that support filter properties blurs elements behind it.`}
-                  </MDX>
-                </span>
+              <figcaption className="text-center text-sm italic tracking-wide ink-muted">
+                <MDX>
+                  {`The UI in browsers that support filter properties blurs elements behind it.`}
+                </MDX>
               </figcaption>
             </figure>
             <figure className="col-start-2">
@@ -133,12 +133,10 @@ function IssWorkPage() {
                 <Image className="ak-frame w-full" src={iss_no_blur} alt="" />
               </Border>
 
-              <figcaption>
-                <span className="block text-center text-sm italic tracking-wide ink-muted">
-                  <MDX>
-                    {`While the UI in browsers that don’t support filters, fallbacks into a solid color.`}
-                  </MDX>
-                </span>
+              <figcaption className="text-center text-sm italic tracking-wide ink-muted">
+                <MDX>
+                  {`While the UI in browsers that don’t support filters, fallbacks into a solid color.`}
+                </MDX>
               </figcaption>
             </figure>
           </div>

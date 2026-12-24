@@ -40,14 +40,16 @@ const nextFromWasmgif = {
 function WasmGifWorkPage() {
   return (
     <ProjectContainer key="wasmGifProj" backMessage={wasmGifMeta.backMessage}>
-      <HeroBand heroVideo={{ webm: wow_webm, mp4: wow_mp4 }}>
-        <MDX>{`**Fast** and **secure** gif making.`}</MDX>
-        <div className="mt-6">
+      <HeroBand
+        heroVideo={{ webm: wow_webm, mp4: wow_mp4 }}
+        actions={
           <CodeAndDemoButtons
             codeUrl="https://github.com/bdsqqq/next-wasm-gif"
             demoUrl="https://gif-maker-bdsq.vercel.app/"
           />
-        </div>
+        }
+      >
+        <MDX>{`**Fast** and **secure** gif making.`}</MDX>
       </HeroBand>
       <div className="mb-16" />
 

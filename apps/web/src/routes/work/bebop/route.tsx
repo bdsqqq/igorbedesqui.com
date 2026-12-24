@@ -54,18 +54,20 @@ const nextFromBebop = {
 function BebopWorkPage() {
   return (
     <ProjectContainer key="bebopProj" backMessage={bebopMeta.backMessage}>
-      <HeroBand heroVideo={{ webm: noodles_webm, mp4: noodles_mp4 }}>
+      <HeroBand
+        heroVideo={{ webm: noodles_webm, mp4: noodles_mp4 }}
+        actions={
+          <CodeAndDemoButtons
+            codeUrl="https://github.com/bdsqqq/bebop-webjam"
+            demoUrl="https://bebop-webjam.vercel.app/"
+          />
+        }
+      >
         <MDX>
           {`
             **The work** which **becomes a new genre itself** will be called... **COWBOY BEBOP**
           `}
         </MDX>
-        <div className="mt-6">
-          <CodeAndDemoButtons
-            codeUrl="https://github.com/bdsqqq/bebop-webjam"
-            demoUrl="https://bebop-webjam.vercel.app/"
-          />
-        </div>
       </HeroBand>
       <div className="mb-16" />
 

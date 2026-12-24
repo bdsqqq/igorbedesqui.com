@@ -66,16 +66,18 @@ function TheManualWorkPage() {
       backable
       backMessage={psykipMeta.backMessage}
     >
-      <HeroBand heroVideo={{ webm: cat_webm, mp4: cat_mp4 }}>
-        <span className="ink-strong">
-          The best way to read the Enchiridion.
-        </span>
-        <div className="mt-6">
+      <HeroBand
+        heroVideo={{ webm: cat_webm, mp4: cat_mp4 }}
+        actions={
           <CodeAndDemoButtons
             codeUrl="https://github.com/bdsqqq/psykip"
             demoUrl="https://psykip.vercel.app/"
           />
-        </div>
+        }
+      >
+        <span className="ink-strong">
+          The best way to read the Enchiridion.
+        </span>
       </HeroBand>
 
       <div className="flex flex-col gap-20">
@@ -302,9 +304,11 @@ function TheManualWorkPage() {
               <SidebarContent projMeta={psykipMeta} />
               <div className="col-span-full mt-12">
                 <h3 className="font-bold ink-muted">Next project</h3>
-                <StyledLink href="/work/bebop">
-                  Cowboy Bebop web poster
-                </StyledLink>
+                <p>
+                  <StyledLink href="/work/bebop">
+                    Cowboy Bebop web poster
+                  </StyledLink>
+                </p>
               </div>
             </div>
           </div>

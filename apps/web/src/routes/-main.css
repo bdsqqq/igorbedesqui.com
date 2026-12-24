@@ -135,6 +135,14 @@
   height: calc-size(auto, round(up, size, --spacing(--value(integer))));
 }
 
+/* moves text so its baseline, not its line box, lands on an 8px row. 0.375em is
+   how far ibm plex serif's baseline sits below the middle of a line. */
+@utility snap-baseline {
+  --_baseline: calc(0.5lh + 0.375em);
+  position: relative;
+  top: calc(round(var(--_baseline), --spacing(2)) - var(--_baseline));
+}
+
 /* replaces ak-ink-*, whose contrast floor keeps muted too close to base. */
 @utility ink-* {
   --ak-text: --value(--ink-*);
@@ -217,6 +225,17 @@
       color-scheme: light;
       --color-canvas: #fff;
     }
+  }
+
+  main :where(p, h1, h2, h3, h4, h5, h6, li, figcaption) {
+    @apply snap-baseline;
+  }
+
+  /* the outer element already moved it. */
+  main
+    :where(p, h1, h2, h3, h4, h5, h6, li, figcaption, .snap-baseline)
+    :where(p, h1, h2, h3, h4, h5, h6, li, figcaption) {
+    top: 0;
   }
 
   /* Prose stuff */

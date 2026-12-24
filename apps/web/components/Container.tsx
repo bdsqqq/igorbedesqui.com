@@ -44,7 +44,7 @@ function Container({
             />
           )}
           <GridOverlay />
-          <div className="relative -mr-2 flex min-h-[calc(100vh_-_104px)] w-full flex-col justify-between gap-16">
+          <div className="relative -mr-2 flex min-h-[calc(round(down,100vh,0.5rem)_-_104px)] w-full flex-col justify-between gap-16">
             <main
               {...mainProps}
               className={cn(

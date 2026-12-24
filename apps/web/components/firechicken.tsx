@@ -2,7 +2,7 @@ import StyledLink from "@/ui/StyledLink";
 
 export default function FireChicken() {
   return (
-    <div className="inline-flex w-full flex-wrap justify-end gap-1 text-right">
+    <div className="inline-flex w-full flex-wrap justify-end gap-x-1 text-right">
       <StyledLink
         className="whitespace-nowrap"
         iconless

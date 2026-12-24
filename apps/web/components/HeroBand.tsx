@@ -16,6 +16,7 @@ type HeroBandVideo = {
 export type HeroBandMediaProps = HeroBandImg | HeroBandVideo;
 export type HeroBandProps = ComponentPropsWithRef<"section"> & {
   headingProps?: Omit<ComponentPropsWithRef<"h1">, "children">;
+  actions?: ReactNode;
 } & (
     | (HeroBandMediaProps & { media?: never })
     | { media: ReactNode; heroImg?: never; heroVideo?: never }
@@ -56,6 +57,7 @@ function HeroBand({
   heroVideo,
   media,
   headingProps,
+  actions,
   id = "hero",
   children,
   ...props
@@ -83,16 +85,11 @@ function HeroBand({
           </div>
         )}
         <div className="relative col-span-full row-start-1 flex min-h-[round(40vh,1rem)] items-center md:col-end-7 lg:col-start-2 lg:col-end-13">
-          <h1
-            {...headingProps}
-            className={cn(
-              // centered, so an odd number of 8px rows would land it between lines.
-              "snap-h-4 mb-4 text-3xl uppercase tracking-tight md:text-4xl",
-              headingProps?.className,
-            )}
-          >
-            {children}
-          </h1>
+          {/* centered, so an odd number of 8px rows would land it between lines. */}
+          <div className="snap-h-4 mb-4 text-3xl uppercase tracking-tight md:text-4xl">
+            <h1 {...headingProps}>{children}</h1>
+            {actions && <div className="mt-6">{actions}</div>}
+          </div>
         </div>
       </div>
     </Band>

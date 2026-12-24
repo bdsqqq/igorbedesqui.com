@@ -129,7 +129,11 @@ function IbmWorkPage() {
             <div className="prose col-span-5 space-y-4 md:col-end-9 lg:col-span-12 lg:col-start-5">
               <MDX
                 components={{
-                  Blur: Blur,
+                  Blur: (props) => (
+                    <p>
+                      <Blur {...props} />
+                    </p>
+                  ),
                   strong: ({ children }) => (
                     <span className="ink-faint transition-colors duration-moderate-02 ease-productive-standard group-hover/blur:ink-strong group-focus/blur:ink-strong">
                       {children}

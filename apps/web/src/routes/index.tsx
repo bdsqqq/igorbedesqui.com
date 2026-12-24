@@ -81,7 +81,9 @@ function Home() {
                   </li>
                 ))}
               </ContentList>
-              <StyledLink href="/work">More work</StyledLink>
+              <p>
+                <StyledLink href="/work">More work</StyledLink>
+              </p>
             </div>
 
             <div className="col-span-full lg:col-start-8 lg:col-end-12">
@@ -89,7 +91,7 @@ function Home() {
               <div className="mt-2">
                 <ContentList className="-m-2">
                   {writingPieces.map((piece) => (
-                    <li key={piece.href}>
+                    <li key={piece.href} className="leading-none">
                       <UnstyledLink
                         className={cn(contentListRow, "py-2 leading-none")}
                         href={piece.href}
@@ -119,7 +121,7 @@ function Home() {
           }}
         >
           <div className={subGrid()({ mode: "narrow" })}>
-            <div className="col-span-4 col-start-1 row-start-1 -mt-6">
+            <div className="col-span-4 col-start-1 row-start-1 -mt-6 snap-baseline">
               <span className="text-xs font-bold tracking-tighter ink-faint">
                 Last updated on <time>06 Oct 2023</time>
               </span>

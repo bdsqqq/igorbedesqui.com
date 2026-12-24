@@ -57,8 +57,8 @@ export function ProjectLayout({
           {nextProjMeta && (
             <>
               <div className="col-span-4 mt-12">
-                <span className="ink-muted font-bold">Next project</span>
-                <span className="flex items-center gap-0.5 ink-base">
+                <p className="ink-muted font-bold">Next project</p>
+                <span className="flex snap-baseline items-center gap-0.5 ink-base">
                   <StyledLink href={`/work/${nextProjMeta.urlSlug}`}>
                     {nextProjMeta.name}
                   </StyledLink>
@@ -88,8 +88,8 @@ export function ProjectLayout({
               <div className="col-span-4">
                 <Separator className="mb-[calc(3rem-1px)] w-11" />
 
-                <span className="ink-muted font-bold">Next project</span>
-                <span className="flex items-center gap-0.5 ink-base">
+                <p className="ink-muted font-bold">Next project</p>
+                <span className="flex snap-baseline items-center gap-0.5 ink-base">
                   <StyledLink href={`/work/${nextProjMeta.urlSlug}`}>
                     {nextProjMeta.name}
                   </StyledLink>
@@ -121,7 +121,7 @@ export const SidebarContent = ({ projMeta }: { projMeta: Meta }) => {
       </div>
 
       <div className="col-span-2">
-        <span className="ink-muted font-bold">Project type</span>
+        <p className="ink-muted font-bold">Project type</p>
         <p>{projMeta.type}</p>
       </div>
 
@@ -139,7 +139,7 @@ export const SidebarContent = ({ projMeta }: { projMeta: Meta }) => {
         </ul>
       </div>
       <div className="col-span-2">
-        <span className="ink-muted font-bold">Date</span>
+        <p className="ink-muted font-bold">Date</p>
         <p>{projMeta.date}</p>
       </div>
     </>

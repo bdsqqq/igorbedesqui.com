@@ -9,8 +9,8 @@ const CodeAndDemoButtons = ({
   demoUrl?: string;
 }) => {
   return (
-    // -ml-2 align text to the grid instead of the button container
-    <div className="-ml-2 flex gap-2">
+    // -ml-2 and snap-baseline align text to the grid instead of the button container
+    <div className="-ml-2 flex gap-2 text-base/8 snap-baseline">
       {codeUrl && (
         <Button
           icon={<GitHubLogoIcon />}

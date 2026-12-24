@@ -77,7 +77,7 @@ export function MainNavView({
           aria-label={backMessage === "" ? "Back" : undefined}
           {...backLinkProps}
           className={cn(
-            "group -mx-4 flex translate-x-0 transform cursor-pointer select-none items-center gap-1 px-4 pb-0 text-xl ink-base duration-moderate-01 ease-productive-standard hover:-translate-x-2 hover:ink-strong focus:-translate-x-2 focus:ink-strong motion-safe:transition-all",
+            "group snap-baseline -mx-4 flex translate-x-0 transform cursor-pointer select-none items-center gap-1 px-4 pb-0 text-xl ink-base duration-moderate-01 ease-productive-standard hover:-translate-x-2 hover:ink-strong focus:-translate-x-2 focus:ink-strong motion-safe:transition-all",
             backLinkProps?.className,
           )}
         >
