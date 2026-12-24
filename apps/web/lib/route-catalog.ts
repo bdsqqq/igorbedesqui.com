@@ -6,7 +6,7 @@ export interface PageMetadata {
   date?: string;
   /** Lower values appear first; ties and unranked pages sort by name, then URL. */
   order?: number;
-  /** The URL works, but section listings skip it. */
+  /** hides the page from listings only; its url stays public. */
   unlisted?: boolean;
 }
 

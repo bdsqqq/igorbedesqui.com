@@ -26,7 +26,6 @@ export type AsChildProps<
       }
   );
 
-/** Controlled mode needs a setter and cannot also carry a default. */
 export function assertOpenOwnership(
   name: string,
   {

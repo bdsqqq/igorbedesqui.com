@@ -34,11 +34,13 @@
   --color-primary: #0090ff;
   --color-danger: #e5484d;
 
-  /* Text strengths, light then dark. */
-  --ink-strong: light-dark(rgb(0 0 0 / 0.87), rgb(255 255 255 / 0.93));
-  --ink-base: light-dark(rgb(0 0 0 / 0.61), rgb(255 255 255 / 0.69));
-  --ink-muted: light-dark(rgb(0 0 0 / 0.45), rgb(255 255 255 / 0.41));
-  --ink-faint: light-dark(rgb(0 0 0 / 0.27), rgb(255 255 255 / 0.36));
+  /* alphas match the old gray ramp by contrast, so they differ per theme.
+     muted and faint sit below wcag aa on purpose. */
+  --ink: light-dark(#21201c, #eeeeec);
+  --ink-strong: var(--ink);
+  --ink-base: light-dark(--alpha(var(--ink) / 70%), --alpha(var(--ink) / 74%));
+  --ink-muted: light-dark(--alpha(var(--ink) / 52%), --alpha(var(--ink) / 43%));
+  --ink-faint: light-dark(--alpha(var(--ink) / 30%), --alpha(var(--ink) / 38%));
 
   --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --font-sans: "IBM Plex Serif", Georgia, "Times New Roman", serif;
@@ -114,14 +116,14 @@
   --z-aboveVignette: 11;
 }
 
-/* Text keeps its strength through nested surfaces instead of being re-derived
-   per layer. Text on a surface that flips polarity must set its own color. */
+/* ak-layer re-derives its own text color, so rows ignored their list's dimmed
+   ink. the cost of inheriting: text on ak-layer-contrast must set its own. */
 @utility ak-layer {
   --ak-text: inherit;
   color: inherit;
 }
 
-/* ink-strong | ink-base | ink-muted | ink-faint */
+/* replaces ak-ink-*, whose contrast floor keeps muted too close to base. */
 @utility ink-* {
   --ak-text: --value(--ink-*);
   color: var(--ak-text);

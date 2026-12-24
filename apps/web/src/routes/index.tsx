@@ -25,7 +25,6 @@ export const Route = createFileRoute("/")({
  */
 function Home() {
   const writingPieces = useSectionPages("/writing");
-  // Home features the first three; /work lists them all.
   const projects = useSectionPages("/work").slice(0, 3);
   return (
     <Container key="index">
