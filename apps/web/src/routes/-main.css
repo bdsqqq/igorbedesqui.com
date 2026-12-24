@@ -34,11 +34,11 @@
   --color-primary: #0090ff;
   --color-danger: #e5484d;
 
-  /* Text strength over the current layer, as alpha. Light values follow below. */
-  --ink-strong: 0.93;
-  --ink-base: 0.69;
-  --ink-muted: 0.41;
-  --ink-faint: 0.36;
+  /* Text strengths, light then dark. */
+  --ink-strong: light-dark(rgb(0 0 0 / 0.87), rgb(255 255 255 / 0.93));
+  --ink-base: light-dark(rgb(0 0 0 / 0.61), rgb(255 255 255 / 0.69));
+  --ink-muted: light-dark(rgb(0 0 0 / 0.45), rgb(255 255 255 / 0.41));
+  --ink-faint: light-dark(rgb(0 0 0 / 0.27), rgb(255 255 255 / 0.36));
 
   --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --font-sans: "IBM Plex Serif", Georgia, "Times New Roman", serif;
@@ -114,23 +114,16 @@
   --z-aboveVignette: 11;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --ink-strong: 0.87;
-    --ink-base: 0.61;
-    --ink-muted: 0.45;
-    --ink-faint: 0.27;
-  }
+/* Text keeps its strength through nested surfaces instead of being re-derived
+   per layer. Text on a surface that flips polarity must set its own color. */
+@utility ak-layer {
+  --ak-text: inherit;
+  color: inherit;
 }
 
-/* ink-strong | ink-base | ink-muted | ink-faint. Unlike ak-ink-*, no contrast
-   floor, so muted text can sit clearly below base. The --_ak-* names are
-   private to the pinned @ariakit/tailwind; recheck them when upgrading. */
+/* ink-strong | ink-base | ink-muted | ink-faint */
 @utility ink-* {
-  --_ak-text-alpha: --value(--ink-*);
-  --ak-text: oklch(
-    from var(--ak-layer) var(--_ak-tfcl) 0 0 / var(--_ak-text-alpha)
-  );
+  --ak-text: --value(--ink-*);
   color: var(--ak-text);
 }
 
