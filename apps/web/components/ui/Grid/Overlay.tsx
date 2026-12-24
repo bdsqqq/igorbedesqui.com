@@ -31,6 +31,10 @@ export const Overlay = () => {
         style={{
           backgroundColor:
             "color-mix(in oklab, var(--ak-text) 1%, transparent)",
+          // one row per line of body text.
+          backgroundImage:
+            "linear-gradient(color-mix(in oklab, var(--ak-text) 8%, transparent) 1px, transparent 1px)",
+          backgroundSize: "100% 1rlh",
         }}
       >
         <div
