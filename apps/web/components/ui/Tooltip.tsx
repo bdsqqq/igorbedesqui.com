@@ -4,6 +4,7 @@ import * as React from "react";
 import * as Ariakit from "@ariakit/react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/styling";
+import { getUnscaledAnchorRect } from "./anchor";
 import {
   assertOpenOwnership,
   assertSingleSlot,
@@ -86,6 +87,7 @@ export function TooltipContent({
   return (
     <Ariakit.Tooltip
       gutter={0}
+      getAnchorRect={getUnscaledAnchorRect}
       data-side={placement?.split("-")[0]}
       {...props}
       className={cn(tooltipVariants(options), className)}

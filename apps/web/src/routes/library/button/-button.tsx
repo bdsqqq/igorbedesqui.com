@@ -12,10 +12,6 @@ export const [buttonVariants, buttonPermutations] = CVAWithPerms(
     "ak-layer ak-frame [:where(&)]:ak-frame-field/field",
     "focus-visible:ak-outline focus-visible:ak-outline-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:z-10",
     "disabled:ink-muted aria-disabled:ink-muted",
-    // the surface is painted on ::before so pressing can shrink it without
-    // shrinking the button's box, which tooltips and popovers are anchored to.
-    "isolate bg-transparent before:absolute before:inset-0 before:-z-1 before:rounded-[inherit] before:bg-(--ak-layer)",
-    "before:transition-[scale,background-color] before:duration-[inherit] before:ease-[inherit]",
   ),
   {
     variants: {
@@ -33,7 +29,7 @@ export const [buttonVariants, buttonPermutations] = CVAWithPerms(
         ),
       },
       activeStyle: {
-        scale: "enabled:active:before:scale-95 enabled:active:*:scale-95",
+        scale: "enabled:active:scale-95",
         none: "",
       },
     },

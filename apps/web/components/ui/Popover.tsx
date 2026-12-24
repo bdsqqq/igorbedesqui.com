@@ -3,6 +3,7 @@
 import * as React from "react";
 import * as Ariakit from "@ariakit/react";
 import { cn } from "@/lib/styling";
+import { getUnscaledAnchorRect } from "./anchor";
 import {
   assertOpenOwnership,
   assertSingleSlot,
@@ -105,6 +106,7 @@ function PopoverContent({
       modal={modal}
       backdrop={false}
       gutter={sideOffset}
+      getAnchorRect={getUnscaledAnchorRect}
       shift={align === "center" ? 0 : alignOffset}
       flip={avoidCollisions}
       slide={avoidCollisions}
