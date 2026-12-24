@@ -69,7 +69,10 @@ function HeroBand({
   return (
     <Band gridless id={id} {...props}>
       <div
-        className={cn(grid({ mode: "narrow" }), "relative min-h-[40vh] w-full")}
+        className={cn(
+          grid({ mode: "narrow" }),
+          "relative min-h-[round(40vh,1rem)] w-full",
+        )}
       >
         {visual !== null && visual !== undefined && visual !== false && (
           <div className="absolute col-span-full col-start-2 row-start-1 my-0 -ml-4 h-full w-full md:col-start-3 lg:col-start-5 lg:col-end-16">
@@ -79,11 +82,12 @@ function HeroBand({
             </div>
           </div>
         )}
-        <div className="relative col-span-full row-start-1 flex min-h-[40vh] items-center md:col-end-7 lg:col-start-2 lg:col-end-13">
+        <div className="relative col-span-full row-start-1 flex min-h-[round(40vh,1rem)] items-center md:col-end-7 lg:col-start-2 lg:col-end-13">
           <h1
             {...headingProps}
             className={cn(
-              "mb-4 text-3xl uppercase tracking-tight md:text-4xl",
+              // centered, so an odd number of 8px rows would land it between lines.
+              "snap-h-4 mb-4 text-3xl uppercase tracking-tight md:text-4xl",
               headingProps?.className,
             )}
           >

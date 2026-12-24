@@ -52,7 +52,7 @@ function IbmWorkPage() {
           <ul
             className={cn(
               grid({ mode: "narrow" }),
-              "gap-y-8 [&>li]:pt-3",
+              "gap-y-8 [&>li]:pt-4",
               //"hover:ink-muted focus-within:ink-muted"
             )}
           >

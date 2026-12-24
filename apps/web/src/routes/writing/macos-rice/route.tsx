@@ -47,7 +47,7 @@ const ScrollableCodeWithCopy = ({
   ...passthrough
 }: ComponentProps<"code"> & { heightclassname: string }) => {
   return (
-    <Border className="mx-[calc(-1rem-1px)] my-[calc(0.5rem-1px)]">
+    <Border className="-mx-4 my-2">
       <pre className="ak-layer ak-layer-darken-2 ak-frame ak-frame-card/0 relative text-sm">
         <ScrollArea
           className={cn("ak-frame ak-frame-field/3.5", heightclassname)}
@@ -106,13 +106,13 @@ Fine! First off, this is how my setup looks right now:
       </MDX>
 
       <LightBox
-        className="ak-layer ak-layer-darken-2 ak-frame ak-frame-card/0 mx-[calc(-1rem-1px)]"
+        className="ak-layer ak-layer-darken-2 ak-frame ak-frame-card/0 -mx-4"
         alt="Screenshot of customized MacOS Desktop. The colors in VSCode, Obsidian, and the btop system monitor running in a terminal match the Vesper color palette"
         src={setup_1}
       />
 
       <LightBox
-        className="ak-layer ak-layer-darken-2 ak-frame ak-frame-card/0 mx-[calc(-1rem-1px)]"
+        className="ak-layer ak-layer-darken-2 ak-frame ak-frame-card/0 -mx-4"
         alt="Screenshot of customized MacOS Desktop. The colors in Linear, Spotify, Raycast, Discord, and VSCode match the Vesper color palette."
         src={setup_2}
       />
@@ -131,7 +131,7 @@ The bulk of my rice consists of setting colors, but the most important part of m
 and you're pretty much done, the Window Management Extension has everything I use, and if you want my exact keybindings (and the _aesthetic_ gap between windows), you can copy the following settings:`}
       </MDX>
       <LightBox
-        className="ak-layer ak-layer-darken-2 ak-frame ak-frame-card/0 mx-[calc(-1rem-1px)]"
+        className="ak-layer ak-layer-darken-2 ak-frame ak-frame-card/0 -mx-4"
         alt="Screenshot of Raycast settings for Window Manager extension. The hotkeys are as follows: Almost maximize = control + option + command + arrow up; Bottom Left Quarter = control + option + command + h; Bottom Left Sixth = control + option + Shift + command + h; Bottom Right Quarter = control + option + command + j; Bottom Right Sixth = control + option + Shift + command + j; Left Half = control + option + command + arrow left; Make Larger = control + option + Shift + command + arrow up; Make Smaller = control + option + Shift + command + arrow down; Reasonable Size = control + option + command + arrow down; Right Half = control + option + command + arrow right; Top Left Quarter = control + option + command + y; Top Left Sixth = control + option + Shift + command + Y; Top Right Quarter = control + option + command + u; Top Right Sixth = control + option + Shift + command + u. Window Management settings are: Gap = Tiny(8px); Cycling: Cycle ½, ⅔, ⅓; Advanced, Respect Stage Manager: off."
         src={raycast_wm}
       />
@@ -159,7 +159,7 @@ You can either install them from the VSCode Extension Marketplace or use the fol
 For even more control, the [Apc Customize UI++](https://marketplace.visualstudio.com/items?itemName=drcika.apc-extension) extension enables you to apply styles to the app with no limits, if it's something the VSCode devs could do, you can do it. I use it to change the App font, making it the same as the editor, but see others do way crazier things. You can install it from the marketplace or run the following command:
 `}
       </MDX>
-      <ScrollableCodeWithCopy heightclassname="h-13">
+      <ScrollableCodeWithCopy heightclassname="h-14">
         {`sh code --install-extension drcika.apc-extension`}
       </ScrollableCodeWithCopy>
       <MDX>
@@ -318,7 +318,7 @@ You can install it with the following commands:
 
 `}
       </MDX>
-      <ScrollableCodeWithCopy heightclassname="h-13">
+      <ScrollableCodeWithCopy heightclassname="h-14">
         {`curl -fsSL https://raw.githubusercontent.com/spicetify/spicetify-cli/master/install.sh | sh`}
       </ScrollableCodeWithCopy>
       <MDX>
@@ -418,7 +418,7 @@ Ah, and the Vesper mania wouldn't be complete if I didn't make the LEDs in my ke
       </MDX>
 
       <LightBox
-        className="ak-layer ak-layer-darken-2 ak-frame ak-frame-card/0 mx-[calc(-1rem-1px)]"
+        className="ak-layer ak-layer-darken-2 ak-frame ak-frame-card/0 -mx-4"
         alt="Keyboard and mouse in the dark, both with LED lights shining in an orange color that matches the Vesper theme's orange"
         src={keyboard}
       />

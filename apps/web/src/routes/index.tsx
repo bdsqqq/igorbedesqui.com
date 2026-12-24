@@ -98,7 +98,7 @@ function Home() {
                         {piece.description.length > 0 && (
                           <>
                             <span>{" — "}</span>
-                            <p className="inline text-xs">
+                            <p className="inline text-xs leading-none">
                               {piece.description}
                             </p>
                           </>

@@ -118,15 +118,10 @@ function IssWorkPage() {
           <div className="my-2 grid grid-cols-2 gap-2">
             <figure className="col-start-1">
               <Border asWrapper className="relative z-31">
-                <Image
-                  className="ak-frame w-full"
-                  objectFit="contain"
-                  src={iss_blur}
-                  alt=""
-                />
+                <Image className="ak-frame w-full" src={iss_blur} alt="" />
               </Border>
               <figcaption>
-                <span className="mt-1 inline-block text-center text-sm italic tracking-wide ink-muted">
+                <span className="block text-center text-sm italic tracking-wide ink-muted">
                   <MDX>
                     {`The UI in browsers that support filter properties blurs elements behind it.`}
                   </MDX>
@@ -135,16 +130,11 @@ function IssWorkPage() {
             </figure>
             <figure className="col-start-2">
               <Border asWrapper className="relative z-31">
-                <Image
-                  className="ak-frame w-full"
-                  objectFit="contain"
-                  src={iss_no_blur}
-                  alt=""
-                />
+                <Image className="ak-frame w-full" src={iss_no_blur} alt="" />
               </Border>
 
               <figcaption>
-                <span className="mt-1 inline-block text-center text-sm italic tracking-wide ink-muted">
+                <span className="block text-center text-sm italic tracking-wide ink-muted">
                   <MDX>
                     {`While the UI in browsers that don’t support filters, fallbacks into a solid color.`}
                   </MDX>
@@ -161,7 +151,6 @@ function IssWorkPage() {
             <Border asWrapper className="relative z-31">
               <Image
                 className="ak-frame w-full"
-                objectFit="contain"
                 src={iss_full}
                 alt="Website screenshot"
               />

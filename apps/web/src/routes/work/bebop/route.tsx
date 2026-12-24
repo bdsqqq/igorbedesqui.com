@@ -130,7 +130,7 @@ function BebopWorkPage() {
               [Visit the website](https://bebop-webjam.vercel.app/). or take a peek with some screenshots:
             `}
           </MDX>
-          <div className="my-1 grid min-h-0 grid-cols-4 items-center gap-2">
+          <div className="my-2 grid min-h-0 grid-cols-4 items-center gap-2">
             <div className="col-start-1 col-end-2">
               <Border asWrapper className="relative z-31">
                 <Image

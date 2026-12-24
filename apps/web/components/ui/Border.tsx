@@ -25,11 +25,11 @@ const VOID_ELEMENTS = [
 
 const MANUALLY_ADDED_ELEMENTS_THAT_BEHAVE_LIKE_VOID = ["video"];
 
-export const shadowBorderStyles =
-  "relative ak-frame [:where(&)]:ak-frame-border [:where(&)]:-ak-frame-m-px";
+export const shadowBorderStyles = "relative ak-frame [:where(&)]:ak-frame-ring";
 
+// max-h-none!: Image caps its height inline, which would undo the snap.
 const wrapperStyles =
-  "block ak-layer ak-layer-darken-2 [:where(&)]:ak-frame-card/0 [&>img]:ak-frame [&>video]:ak-frame";
+  "block ak-layer ak-layer-darken-2 [:where(&)]:ak-frame-card/0 [&>img]:ak-frame [&>video]:ak-frame [&>img]:snap-h-2 [&>img]:max-h-none! [&>video]:snap-h-2 [&>video]:object-cover";
 
 export type BorderProps = Omit<
   React.ComponentPropsWithRef<"span">,
@@ -44,7 +44,7 @@ export type BorderProps = Omit<
 /**
  * Adds a single frame edge to a child or its media wrapper.
  *
- * A negative frame margin places the physical border outside the content grid.
+ * The edge is a ring: it draws outside the content grid without taking space.
  * Wrappers have no bed inset; nested media derive their radius from the frame.
  * Zero-specificity defaults let canonical caller utilities override the geometry.
  *

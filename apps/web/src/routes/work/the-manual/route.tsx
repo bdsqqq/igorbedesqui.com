@@ -169,7 +169,7 @@ function TheManualWorkPage() {
                     {...props}
                   />
                 ),
-                li: (props) => <li className="col-span-4 pt-3" {...props} />,
+                li: (props) => <li className="col-span-4 pt-4" {...props} />,
                 strong: (props) => <span className="ink-strong" {...props} />,
               }}
             >
@@ -184,7 +184,7 @@ function TheManualWorkPage() {
             <div
               className={cn("col-span-4 flex flex-col gap-y-8 lg:col-span-8")}
             >
-              <figure className="flex flex-col gap-3">
+              <figure className="flex flex-col gap-4">
                 <Border asWrapper>
                   <Image className="ak-frame w-full" alt="" src={manual_1} />
                 </Border>
@@ -193,7 +193,7 @@ function TheManualWorkPage() {
                 </figcaption>
               </figure>
 
-              <figure className="flex flex-col gap-3">
+              <figure className="flex flex-col gap-4">
                 <Border asWrapper>
                   <Image className="ak-frame w-full" alt="" src={manual_2} />
                 </Border>
@@ -207,7 +207,7 @@ function TheManualWorkPage() {
             <div
               className={cn("col-span-4 flex flex-col gap-y-8 lg:col-span-8")}
             >
-              <figure className="flex flex-col gap-3">
+              <figure className="flex flex-col gap-4">
                 <Border asWrapper>
                   <Image className="w-full " alt="" src={manual_5} />
                 </Border>
@@ -219,8 +219,8 @@ function TheManualWorkPage() {
                 </figcaption>
               </figure>
 
-              <figure className="flex flex-col gap-3">
-                <div className="flex flex-col gap-3">
+              <figure className="flex flex-col gap-4">
+                <div className="flex flex-col gap-4">
                   <Border asWrapper>
                     <Image className="w-full" alt="" src={manual_3} />
                   </Border>

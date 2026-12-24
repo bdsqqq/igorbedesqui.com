@@ -46,6 +46,12 @@
   --font-sans: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --font-mono: "Geist Mono Variable", "Geist Mono", "SF Mono", Menlo, monospace;
 
+  /* multiples of 8px, so text stays on the grid overlay's rows. */
+  --text-sm--line-height: calc(1.5 / 0.875);
+  --text-lg--line-height: calc(1.5 / 1.125);
+  --text-xl--line-height: calc(2 / 1.25);
+  --text-3xl--line-height: calc(2.5 / 1.875);
+
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
@@ -121,6 +127,12 @@
 @utility ak-layer {
   --ak-text: inherit;
   color: inherit;
+}
+
+/* rounds a content-sized height up to the spacing scale, so what follows stays
+   on the grid. browsers without calc-size() keep the natural height. */
+@utility snap-h-* {
+  height: calc-size(auto, round(up, size, --spacing(--value(integer))));
 }
 
 /* replaces ak-ink-*, whose contrast floor keeps muted too close to base. */
@@ -226,17 +238,12 @@
     @apply opacity-100;
   }
 
-  .prose h1,
-  .prose h2 {
-    @apply mb-[1.5em];
-  }
-
   .prose h1 {
-    @apply text-2xl;
+    @apply mb-8 text-2xl;
   }
 
   .prose h2 {
-    @apply text-lg font-bold;
+    @apply mb-6 text-lg font-bold;
   }
 
   .prose h3,

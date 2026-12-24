@@ -86,7 +86,7 @@ export function ProjectLayout({
           {nextProjMeta && (
             <>
               <div className="col-span-4">
-                <Separator className="mb-12 w-11" />
+                <Separator className="mb-[calc(3rem-1px)] w-11" />
 
                 <span className="ink-muted font-bold">Next project</span>
                 <span className="flex items-center gap-0.5 ink-base">
