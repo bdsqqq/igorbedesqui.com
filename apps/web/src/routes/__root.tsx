@@ -84,7 +84,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <link rel="stylesheet" href={css} />
         <HeadContent />
       </head>
-      <body className="ak-layer ak-layer-canvas ak-ink-60 dark:ak-ink-70 font-serif leading-normal relative">
+      <body className="ak-layer ak-layer-canvas ink-base font-serif leading-normal relative">
         <PortalStoreProvider>
           <HistoryTracker />
           <Fuck_you_safari_for_taking_my_fullscreen_overlays_I_guess_Im_stuck_rendering_solids_behind_your_liquid_ass />
@@ -125,7 +125,7 @@ export function RootError({ error }: ErrorComponentProps) {
     <div className="flex min-h-lvh items-center justify-center p-8">
       <div className="ak-frame ak-frame-card/card max-w-md text-center">
         <h1 className="text-2xl font-bold">Something went wrong</h1>
-        <p className="ak-ink-60 mt-2">
+        <p className="ink-muted mt-2">
           {error instanceof Error ? error.message : String(error)}
           <br />
           How did you get here...?

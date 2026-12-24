@@ -15,16 +15,13 @@ export function PortalDevtools() {
       <h2 className="pb-2 font-bold">Portals</h2>
       <div className="grid grid-cols-2 gap-2 pt-2">
         <div className="min-w-0">
-          <h3 className="ak-ink-60">out</h3>
+          <h3 className="ink-base">out</h3>
           <ul className="break-words">
             {outPortals.map((p) => {
               const linked = inPortals.find((i) => i.intendedOut === p.name);
 
               return (
-                <li
-                  className={linked ? "ak-ink-100" : "ak-ink-85"}
-                  key={p.name}
-                >
+                <li className={linked ? "ink-strong" : "ink-base"} key={p.name}>
                   {p.name}
                 </li>
               );
@@ -33,16 +30,13 @@ export function PortalDevtools() {
         </div>
 
         <div className="min-w-0">
-          <h3 className="ak-ink-60">in</h3>
+          <h3 className="ink-base">in</h3>
           <ul className="break-words">
             {inPortals.map((p) => {
               const linked = outPortals.find((o) => o.name === p.intendedOut);
 
               return (
-                <li
-                  className={linked ? "ak-ink-100" : "ak-ink-85"}
-                  key={p.name}
-                >
+                <li className={linked ? "ink-strong" : "ink-base"} key={p.name}>
                   {p.name}
                 </li>
               );

@@ -11,7 +11,7 @@ export const [buttonVariants, buttonPermutations] = CVAWithPerms(
     "motion-safe:duration-fast-01 motion-safe:ease-expressive-standard transition-all",
     "ak-layer ak-frame [:where(&)]:ak-frame-field/field",
     "focus-visible:ak-outline focus-visible:ak-outline-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:z-10",
-    "disabled:ak-ink-0 aria-disabled:ak-ink-0",
+    "disabled:ink-muted aria-disabled:ink-muted",
   ),
   {
     variants: {

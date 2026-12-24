@@ -55,7 +55,7 @@ export const Overlay = () => {
                   "color-mix(in oklab, var(--ak-text) 4%, transparent)",
               }}
             >
-              <div className="relative h-full w-full text-center ak-ink-70">
+              <div className="relative h-full w-full text-center ink-muted">
                 <div className="sticky inset-x-0 top-4">{index + 1}</div>
               </div>
             </div>

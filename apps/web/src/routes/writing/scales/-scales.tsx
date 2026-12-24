@@ -242,7 +242,7 @@ export function ScalesResults() {
   return (
     <>
       {inputsSetAsDefault.length > 0 && (
-        <ul className="ak-ink-70 [&>li]:py-2">
+        <ul className="ink-base [&>li]:py-2">
           {inputsSetAsDefault.map((input) => (
             <li key={`${input.name}_InputSetAsDefault`}>
               {input.label} is not a valid number. Using the default value:{" "}

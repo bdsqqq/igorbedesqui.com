@@ -57,8 +57,8 @@ export function ProjectLayout({
           {nextProjMeta && (
             <>
               <div className="col-span-4 mt-12">
-                <span className="ak-ink-60 font-bold">Next project</span>
-                <span className="flex items-center gap-0.5 ak-ink-60 dark:ak-ink-70">
+                <span className="ink-muted font-bold">Next project</span>
+                <span className="flex items-center gap-0.5 ink-base">
                   <StyledLink href={`/work/${nextProjMeta.urlSlug}`}>
                     {nextProjMeta.name}
                   </StyledLink>
@@ -88,8 +88,8 @@ export function ProjectLayout({
               <div className="col-span-4">
                 <Separator className="mb-12 w-11" />
 
-                <span className="ak-ink-60 font-bold">Next project</span>
-                <span className="flex items-center gap-0.5 ak-ink-60 dark:ak-ink-70">
+                <span className="ink-muted font-bold">Next project</span>
+                <span className="flex items-center gap-0.5 ink-base">
                   <StyledLink href={`/work/${nextProjMeta.urlSlug}`}>
                     {nextProjMeta.name}
                   </StyledLink>
@@ -107,7 +107,7 @@ export const SidebarContent = ({ projMeta }: { projMeta: Meta }) => {
   return (
     <>
       <div className="col-span-2">
-        <p className="ak-ink-60 font-bold">Type of work</p>
+        <p className="ink-muted font-bold">Type of work</p>
         <ul>
           {projMeta.roles.map((role, i) => {
             return (
@@ -121,12 +121,12 @@ export const SidebarContent = ({ projMeta }: { projMeta: Meta }) => {
       </div>
 
       <div className="col-span-2">
-        <span className="ak-ink-60 font-bold">Project type</span>
+        <span className="ink-muted font-bold">Project type</span>
         <p>{projMeta.type}</p>
       </div>
 
       <div className="col-span-2">
-        <p className="ak-ink-60 font-bold">Tools</p>
+        <p className="ink-muted font-bold">Tools</p>
         <ul>
           {projMeta.tools.map((tool, i) => {
             return (
@@ -139,7 +139,7 @@ export const SidebarContent = ({ projMeta }: { projMeta: Meta }) => {
         </ul>
       </div>
       <div className="col-span-2">
-        <span className="ak-ink-60 font-bold">Date</span>
+        <span className="ink-muted font-bold">Date</span>
         <p>{projMeta.date}</p>
       </div>
     </>

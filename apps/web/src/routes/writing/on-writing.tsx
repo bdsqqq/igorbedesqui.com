@@ -91,7 +91,7 @@ function OnWritingContent() {
       <MDX
         components={{
           Update1: () => (
-            <time className="text-xs font-bold ak-ink-60">March 14th 2023</time>
+            <time className="text-xs font-bold ink-muted">March 14th 2023</time>
           ),
           Popover: (props) => (
             <Popover>

@@ -67,7 +67,7 @@ export function CopyButton({
         tooltipContent !== undefined && !failed ? (
           tooltipContent
         ) : (
-          <span className="text-sm italic tracking-[0.2px] ak-ink-70">
+          <span className="text-sm italic tracking-[0.2px] ink-base">
             {feedback}
           </span>
         )

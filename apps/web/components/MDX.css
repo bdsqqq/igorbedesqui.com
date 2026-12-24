@@ -1,16 +1,16 @@
 /* Sugar High uses inline color variables. Bind each token on its own span so
    Ariakit can resolve ink against the actual code surface, including nested layers. */
 .syntax-code .sh__token--keyword {
-  @apply ak-ink-100;
+  @apply ink-strong;
   --sh-keyword: var(--ak-text);
 }
 
 .syntax-code .sh__token--sign {
-  @apply ak-ink-70;
+  @apply ink-base;
   --sh-sign: var(--ak-text);
 }
 
 .syntax-code .sh__token--comment {
-  @apply ak-ink-60;
+  @apply ink-muted;
   --sh-comment: var(--ak-text);
 }

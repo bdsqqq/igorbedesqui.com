@@ -11,7 +11,7 @@ export function RoutePageList({ pages }: { pages: readonly CatalogPage[] }) {
             <h2 className="font-bold">{page.name}</h2>
             {page.description && <p>{page.description}</p>}
             {page.date && (
-              <span className="text-xs ak-ink-60">{page.date}</span>
+              <span className="text-xs ink-muted">{page.date}</span>
             )}
           </UnstyledLink>
         </li>

@@ -10,7 +10,7 @@ export default function FireChicken() {
       >
         Fire Chicken Webring
       </StyledLink>
-      <span className="ak-ink-60 inline-flex justify-end gap-0.5">
+      <span className="ink-muted inline-flex justify-end gap-0.5">
         (
         <StyledLink iconless href="https://firechicken.club/igor/prev">
           prev

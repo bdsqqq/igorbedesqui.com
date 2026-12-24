@@ -67,7 +67,7 @@ function TheManualWorkPage() {
       backMessage={psykipMeta.backMessage}
     >
       <HeroBand heroVideo={{ webm: cat_webm, mp4: cat_mp4 }}>
-        <span className="ak-ink-90 dark:ak-ink-95">
+        <span className="ink-strong">
           The best way to read the Enchiridion.
         </span>
         <div className="mt-6">
@@ -84,9 +84,7 @@ function TheManualWorkPage() {
             <div className="prose col-span-4 mb-8 mt-16 space-y-4 lg:col-span-8 lg:col-start-2">
               <MDX
                 components={{
-                  strong: (props) => (
-                    <span className="ak-ink-90 dark:ak-ink-95" {...props} />
-                  ),
+                  strong: (props) => <span className="ink-strong" {...props} />,
                 }}
               >
                 {`
@@ -108,9 +106,7 @@ function TheManualWorkPage() {
                   h2: (props) => (
                     <h2 className="mb-4 block text-2xl font-bold" {...props} />
                   ),
-                  strong: (props) => (
-                    <span className="ak-ink-90 dark:ak-ink-95" {...props} />
-                  ),
+                  strong: (props) => <span className="ink-strong" {...props} />,
                 }}
               >
                 {`
@@ -137,7 +133,7 @@ function TheManualWorkPage() {
               </Border>
             </div>
             <div className="col-span-3 -col-end-1 flex items-end md:col-end-9 lg:col-start-14 lg:col-end-17">
-              <div className="ak-layer ak-layer-lighten-2 ak-frame ak-frame-card/card -mx-4 h-fit ak-ink-60">
+              <div className="ak-layer ak-layer-lighten-2 ak-frame ak-frame-card/card -mx-4 h-fit ink-muted">
                 <MDX>
                   {`
                       *The recent dark theme update follows the same “show, don’t tell” pattern by choosing a theme based purely on system preferences, and a “highlights” feature is planned in the [public roadmap](https://psykip-git-next-bdsq.vercel.app/roadmap).*
@@ -155,9 +151,7 @@ function TheManualWorkPage() {
             <div className={cn(slottedInMiddle)}>
               <MDX
                 components={{
-                  strong: (props) => (
-                    <span className="ak-ink-90 dark:ak-ink-95" {...props} />
-                  ),
+                  strong: (props) => <span className="ink-strong" {...props} />,
                 }}
               >
                 {`**The visual design of the site exaggerates the print aesthetic and feel by heavily borrowing defining characteristics and working within carefully built constraints**:`}
@@ -170,15 +164,13 @@ function TheManualWorkPage() {
                     className={cn(
                       subGrid({ lg: 8, md: 8, sm: 4 })(),
                       slottedInMiddleWide,
-                      "list-inside list-decimal gap-y-4 marker:ak-ink-50",
+                      "list-inside list-decimal gap-y-4 marker:ink-faint",
                     )}
                     {...props}
                   />
                 ),
                 li: (props) => <li className="col-span-4 pt-3" {...props} />,
-                strong: (props) => (
-                  <span className="ak-ink-90 dark:ak-ink-95" {...props} />
-                ),
+                strong: (props) => <span className="ink-strong" {...props} />,
               }}
             >
               {`
@@ -196,7 +188,7 @@ function TheManualWorkPage() {
                 <Border asWrapper>
                   <Image className="ak-frame w-full" alt="" src={manual_1} />
                 </Border>
-                <figcaption className="text-sm italic tracking-wide ak-ink-55">
+                <figcaption className="text-sm italic tracking-wide ink-muted">
                   The landing page mimics a book cover.
                 </figcaption>
               </figure>
@@ -205,7 +197,7 @@ function TheManualWorkPage() {
                 <Border asWrapper>
                   <Image className="ak-frame w-full" alt="" src={manual_2} />
                 </Border>
-                <figcaption className="text-sm italic tracking-wide ak-ink-55">
+                <figcaption className="text-sm italic tracking-wide ink-muted">
                   The chapters borrow from actual books with generous line
                   heights, chapter numbers and drop caps.
                 </figcaption>
@@ -219,7 +211,7 @@ function TheManualWorkPage() {
                 <Border asWrapper>
                   <Image className="w-full " alt="" src={manual_5} />
                 </Border>
-                <figcaption className="text-sm italic tracking-wide ak-ink-55">
+                <figcaption className="text-sm italic tracking-wide ink-muted">
                   The “compare” pages were inspired by newspapers’s approach to
                   dense information in using columns, adapted to the infinite
                   scrollable canvas of the web to include more whitespace and
@@ -236,7 +228,7 @@ function TheManualWorkPage() {
                     <Image className="w-full" alt="" src={manual_4} />
                   </Border>
                 </div>
-                <figcaption className="text-sm italic tracking-wide ak-ink-55">
+                <figcaption className="text-sm italic tracking-wide ink-muted">
                   The About and Sources pages use layouts inspired by magazines
                   with their horizontal spread and use of whitespace.
                 </figcaption>
@@ -273,9 +265,7 @@ function TheManualWorkPage() {
                       </PopoverContent>
                     </Popover>
                   ),
-                  strong: (props) => (
-                    <span className="ak-ink-90 dark:ak-ink-95" {...props} />
-                  ),
+                  strong: (props) => <span className="ink-strong" {...props} />,
                 }}
               >
                 {`
@@ -311,7 +301,7 @@ function TheManualWorkPage() {
             >
               <SidebarContent projMeta={psykipMeta} />
               <div className="col-span-full mt-12">
-                <h3 className="font-bold ak-ink-60">Next project</h3>
+                <h3 className="font-bold ink-muted">Next project</h3>
                 <StyledLink href="/work/bebop">
                   Cowboy Bebop web poster
                 </StyledLink>
@@ -378,7 +368,7 @@ function TheManualWorkPage() {
             components={{
               ul: (props) => (
                 <ul
-                  className="list-outside list-disc marker:ak-ink-50"
+                  className="list-outside list-disc marker:ink-faint"
                   {...props}
                 />
               ),

@@ -126,10 +126,10 @@ function ProgressCard({
         zIndex: 2_147_483_646,
       }}
     >
-      <div className="flex items-center gap-2 border-b border-(--ak-edge) px-3 py-2 font-mono text-[11px] ak-ink-70">
+      <div className="flex items-center gap-2 border-b border-(--ak-edge) px-3 py-2 font-mono text-[11px] ink-muted">
         <span
           className={
-            status === "failed" ? "ak-text ak-text-danger" : "ak-ink-100"
+            status === "failed" ? "ak-text ak-text-danger" : "ink-strong"
           }
         >
           {isStreaming ? spinner : status === "completed" ? "✓" : "×"}

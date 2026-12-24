@@ -78,14 +78,12 @@ function RiceContent() {
           Blur: (props) => <Blur {...props} />,
           blockquote: (props) => (
             <blockquote
-              className="-indent-4 text-3xl ak-ink-90 dark:ak-ink-95 sm:-indent-6 sm:text-5xl"
+              className="-indent-4 text-3xl ink-strong sm:-indent-6 sm:text-5xl"
               {...props}
             />
           ),
-          strong: (props) => (
-            <span className="ak-ink-90 dark:ak-ink-95" {...props} />
-          ),
-          em: (props) => <em className="italic ak-ink-70" {...props} />,
+          strong: (props) => <span className="ink-strong" {...props} />,
+          em: (props) => <em className="italic ink-muted" {...props} />,
         }}
       >
         {`

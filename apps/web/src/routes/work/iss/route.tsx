@@ -53,7 +53,7 @@ function IssWorkPage() {
         <span>
           Where’s the{" "}
           <Tooltip content="International Space Station">
-            <strong className="ak-ink-90 dark:ak-ink-95">ISS</strong>
+            <strong className="ink-strong">ISS</strong>
           </Tooltip>
           ?
         </span>
@@ -84,7 +84,7 @@ function IssWorkPage() {
                 <h4 className="mb-4 text-xl font-bold">{children}</h4>
               ),
               del: ({ children }) => (
-                <del className="ak-ink-50">{children}</del>
+                <del className="ink-faint">{children}</del>
               ),
             }}
           >
@@ -126,7 +126,7 @@ function IssWorkPage() {
                 />
               </Border>
               <figcaption>
-                <span className="mt-1 inline-block text-center text-sm italic tracking-wide ak-ink-70">
+                <span className="mt-1 inline-block text-center text-sm italic tracking-wide ink-muted">
                   <MDX>
                     {`The UI in browsers that support filter properties blurs elements behind it.`}
                   </MDX>
@@ -144,7 +144,7 @@ function IssWorkPage() {
               </Border>
 
               <figcaption>
-                <span className="mt-1 inline-block text-center text-sm italic tracking-wide ak-ink-70">
+                <span className="mt-1 inline-block text-center text-sm italic tracking-wide ink-muted">
                   <MDX>
                     {`While the UI in browsers that don’t support filters, fallbacks into a solid color.`}
                   </MDX>

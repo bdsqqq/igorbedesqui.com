@@ -50,7 +50,7 @@ export function EmailPopoverContent({
       <span className="self-center px-2 py-1">{email}</span>
       <Tooltip
         content={
-          <span className="text-sm italic tracking-[0.2px] ak-ink-70">
+          <span className="text-sm italic tracking-[0.2px] ink-base">
             Send an email
           </span>
         }
@@ -91,7 +91,7 @@ export default function EmailLink({
       <StyledPopoverTrigger
         {...triggerProps}
         className={cn(
-          "aria-expanded:ak-ink-100 focus-visible:ak-outline focus-visible:ak-outline-primary focus-visible:outline-2 focus-visible:outline-offset-2",
+          "aria-expanded:ink-strong focus-visible:ak-outline focus-visible:ak-outline-primary focus-visible:outline-2 focus-visible:outline-offset-2",
           triggerProps?.className,
         )}
       >

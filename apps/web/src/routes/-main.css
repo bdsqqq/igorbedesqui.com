@@ -34,6 +34,12 @@
   --color-primary: #0090ff;
   --color-danger: #e5484d;
 
+  /* Text strength over the current layer, as alpha. Light values follow below. */
+  --ink-strong: 0.93;
+  --ink-base: 0.69;
+  --ink-muted: 0.41;
+  --ink-faint: 0.36;
+
   --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --font-sans: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --font-mono: "Geist Mono Variable", "Geist Mono", "SF Mono", Menlo, monospace;
@@ -106,6 +112,26 @@
 
   --z-vignette: 10;
   --z-aboveVignette: 11;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --ink-strong: 0.87;
+    --ink-base: 0.61;
+    --ink-muted: 0.45;
+    --ink-faint: 0.27;
+  }
+}
+
+/* ink-strong | ink-base | ink-muted | ink-faint. Unlike ak-ink-*, no contrast
+   floor, so muted text can sit clearly below base. The --_ak-* names are
+   private to the pinned @ariakit/tailwind; recheck them when upgrading. */
+@utility ink-* {
+  --_ak-text-alpha: --value(--ink-*);
+  --ak-text: oklch(
+    from var(--ak-layer) var(--_ak-tfcl) 0 0 / var(--_ak-text-alpha)
+  );
+  color: var(--ak-text);
 }
 
 @layer base {
@@ -197,7 +223,7 @@
   }
 
   .prose .anchor:after {
-    @apply absolute -left-4 ak-ink-60 opacity-0 transition-opacity duration-75 ease-out;
+    @apply absolute -left-4 ink-muted opacity-0 transition-opacity duration-75 ease-out;
     content: "#";
   }
 

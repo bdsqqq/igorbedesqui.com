@@ -38,9 +38,7 @@ function IbmWorkPage() {
             <div className="col-span-5 text-xl lg:col-span-9">
               <MDX
                 components={{
-                  strong: (props) => (
-                    <span className="ak-ink-90 dark:ak-ink-95" {...props} />
-                  ),
+                  strong: (props) => <span className="ink-strong" {...props} />,
                 }}
               >
                 {`
@@ -55,7 +53,7 @@ function IbmWorkPage() {
             className={cn(
               grid({ mode: "narrow" }),
               "gap-y-8 [&>li]:pt-3",
-              //"hover:ak-ink-70 focus-within:ak-ink-70"
+              //"hover:ink-muted focus-within:ink-muted"
             )}
           >
             <li className="col-span-4 cursor-text lg:col-span-8">
@@ -89,7 +87,7 @@ function IbmWorkPage() {
                     <h2 className="font-semibold">{children}</h2>
                   ),
                   ol: ({ children }) => (
-                    <ol className="list-outside list-decimal space-y-2 marker:ak-ink-50 [&>li+li]:pt-2">
+                    <ol className="list-outside list-decimal space-y-2 marker:ink-faint [&>li+li]:pt-2">
                       {children}
                     </ol>
                   ),
@@ -113,13 +111,11 @@ function IbmWorkPage() {
               <MDX
                 components={{
                   ol: ({ children }) => (
-                    <ol className="list-outside list-decimal space-y-2 marker:ak-ink-50 [&>li+li]:pt-2">
+                    <ol className="list-outside list-decimal space-y-2 marker:ink-faint [&>li+li]:pt-2">
                       {children}
                     </ol>
                   ),
-                  strong: (props) => (
-                    <span className="ak-ink-90 dark:ak-ink-95" {...props} />
-                  ),
+                  strong: (props) => <span className="ink-strong" {...props} />,
                 }}
               >
                 {`
@@ -135,7 +131,7 @@ function IbmWorkPage() {
                 components={{
                   Blur: Blur,
                   strong: ({ children }) => (
-                    <span className="ak-ink-50 transition-colors duration-moderate-02 ease-productive-standard group-hover/blur:ak-ink-90 dark:group-hover/blur:ak-ink-95 group-focus/blur:ak-ink-90 dark:group-focus/blur:ak-ink-95">
+                    <span className="ink-faint transition-colors duration-moderate-02 ease-productive-standard group-hover/blur:ink-strong group-focus/blur:ink-strong">
                       {children}
                     </span>
                   ),

@@ -34,8 +34,8 @@ function Home() {
           <div className={cn(grid({ mode: "narrow" }), "mt-32")}>
             <div className="col-span-full md:col-start-2 md:col-end-7 lg:col-start-5 lg:col-end-12">
               <br />
-              <h1 className="text-2xl ak-ink-90 dark:ak-ink-95">
-                <span className="col-span-full text-base ak-ink-60 dark:ak-ink-70">
+              <h1 className="text-2xl ink-strong">
+                <span className="col-span-full text-base ink-base">
                   Igor Bedesqui
                 </span>
                 <p>
@@ -54,7 +54,7 @@ function Home() {
                   Github
                 </StyledLink>
                 ,{" "}
-                <Blur focusable={false} className="ak-ink-60">
+                <Blur focusable={false} className="ink-muted">
                   or find me on{" "}
                   <StyledLink href="https://www.linkedin.com/in/igor-bedesqui/">
                     platforms I don&apos;t like using
@@ -87,7 +87,7 @@ function Home() {
                             <h3 className="inline-block font-bold">
                               {projMeta.name}
                             </h3>{" "}
-                            <span className="text-bold inline-block transform text-end text-xs tracking-tighter ak-ink-60 dark:ak-ink-70 transition-all duration-moderate-01 ease-productive-standard group-hover:translate-x-0 group-hover:opacity-100 group-focus:translate-x-0 group-focus:opacity-100 md:-translate-x-4 md:opacity-0">
+                            <span className="text-bold inline-block transform text-end text-xs tracking-tighter ink-base transition-all duration-moderate-01 ease-productive-standard group-hover:translate-x-0 group-hover:opacity-100 group-focus:translate-x-0 group-focus:opacity-100 md:-translate-x-4 md:opacity-0">
                               {projMeta.date}
                             </span>
                           </div>
@@ -137,30 +137,30 @@ function Home() {
         >
           <div className={subGrid()({ mode: "narrow" })}>
             <div className="col-span-4 col-start-1 row-start-1 -mt-6">
-              <span className="text-xs font-bold tracking-tighter ak-ink-50">
+              <span className="text-xs font-bold tracking-tighter ink-faint">
                 Last updated on <time>06 Oct 2023</time>
               </span>
             </div>
             <div className="col-span-6 col-start-1 row-start-1 flex flex-col gap-y-4 lg:col-end-10">
               <p>
-                <Blur className="[&_strong]:ak-ink-50 [&_strong]:transition-colors [&_strong]:duration-moderate-02 [&_strong]:ease-productive-standard">
+                <Blur className="[&_strong]:ink-faint [&_strong]:transition-colors [&_strong]:duration-moderate-02 [&_strong]:ease-productive-standard">
                   Trying my hardest to heal my declining mental health,{" "}
-                  <strong className="font-normal ak-ink-90 dark:ak-ink-95 group-hover/blur:ak-ink-90 dark:group-hover/blur:ak-ink-95 group-focus/blur:ak-ink-90 dark:group-focus/blur:ak-ink-95">
+                  <strong className="font-normal ink-strong group-hover/blur:ink-strong group-focus/blur:ink-strong">
                     one
                   </strong>{" "}
                   <del>small</del>{" "}
-                  <strong className="font-normal ak-ink-90 dark:ak-ink-95 group-hover/blur:ak-ink-90 dark:group-hover/blur:ak-ink-95 group-focus/blur:ak-ink-90 dark:group-focus/blur:ak-ink-95">
+                  <strong className="font-normal ink-strong group-hover/blur:ink-strong group-focus/blur:ink-strong">
                     win at a time
                   </strong>
                   ,{" "}
-                  <strong className="font-normal ak-ink-90 dark:ak-ink-95 group-hover/blur:ak-ink-90 dark:group-hover/blur:ak-ink-95 group-focus/blur:ak-ink-90 dark:group-focus/blur:ak-ink-95">
+                  <strong className="font-normal ink-strong group-hover/blur:ink-strong group-focus/blur:ink-strong">
                     every single day
                   </strong>
                   .
                 </Blur>{" "}
                 Figuring out how to balance all the aspects of my life without
                 neglecting any of them.{" "}
-                <Blur className="[&_strong]:ak-ink-50 [&_strong]:transition-colors [&_strong]:duration-moderate-02 [&_strong]:ease-productive-standard">
+                <Blur className="[&_strong]:ink-faint [&_strong]:transition-colors [&_strong]:duration-moderate-02 [&_strong]:ease-productive-standard">
                   Instead of hyper-focusing on a single one and neglecting
                   everything else as I usually do...
                 </Blur>
@@ -168,7 +168,7 @@ function Home() {
 
               <p>
                 Now,{" "}
-                <strong className="font-bold ak-ink-90 dark:ak-ink-95">
+                <strong className="font-bold ink-strong">
                   I&apos;m focusing on the basics of my craft. The fine and
                   detailed polish I strive for will come as I build{" "}
                   <UnstyledLink
@@ -180,21 +180,21 @@ function Home() {
                   with care
                 </strong>
                 .{" "}
-                <Blur className="[&_strong]:ak-ink-50 [&_strong]:transition-colors [&_strong]:duration-moderate-02 [&_strong]:ease-productive-standard">
+                <Blur className="[&_strong]:ink-faint [&_strong]:transition-colors [&_strong]:duration-moderate-02 [&_strong]:ease-productive-standard">
                   I hope…
                 </Blur>
               </p>
 
               <p>
                 Collaborating with amazing people,{" "}
-                <Blur className="[&_strong]:ak-ink-50 [&_strong]:transition-colors [&_strong]:duration-moderate-02 [&_strong]:ease-productive-standard">
+                <Blur className="[&_strong]:ink-faint [&_strong]:transition-colors [&_strong]:duration-moderate-02 [&_strong]:ease-productive-standard">
                   convincing myself I belong among them.{" "}
                 </Blur>{" "}
                 Trying to make something worth stealing.{" "}
-                <Blur className="[&_strong]:ak-ink-50 [&_strong]:transition-colors [&_strong]:duration-moderate-02 [&_strong]:ease-productive-standard">
+                <Blur className="[&_strong]:ink-faint [&_strong]:transition-colors [&_strong]:duration-moderate-02 [&_strong]:ease-productive-standard">
                   Naively trying to raise the bar for an industry, knowing that
                   I myself am below the current one.{" "}
-                  <strong className="font-normal ak-ink-90 dark:ak-ink-95 group-hover/blur:ak-ink-90 dark:group-hover/blur:ak-ink-95 group-focus/blur:ak-ink-90 dark:group-focus/blur:ak-ink-95">
+                  <strong className="font-normal ink-strong group-hover/blur:ink-strong group-focus/blur:ink-strong">
                     I&apos;ll get there.
                   </strong>
                 </Blur>

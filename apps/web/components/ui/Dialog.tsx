@@ -170,7 +170,7 @@ function DialogDescription({
 }: Ariakit.DialogDescriptionProps) {
   return (
     <Ariakit.DialogDescription
-      className={cn("ak-ink-70 text-sm", className)}
+      className={cn("ink-muted text-sm", className)}
       {...props}
     />
   );

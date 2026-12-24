@@ -77,7 +77,7 @@ const receiptStyles = {
     kind: "merged pull request",
   },
   review: {
-    pigment: "ak-ink-70",
+    pigment: "ink-muted",
     kind: "performance review",
   },
   screenshot: {
@@ -112,7 +112,7 @@ function ReceiptArtifact({
       className="ak-layer ak-layer-lighten-6 ak-frame ak-frame-card/5 ak-frame-border -ak-frame-m-px flex min-h-44 w-[calc(100vw-2rem)] max-w-[29.5rem] flex-col text-left shadow-xl shadow-[color-mix(in_oklab,var(--ak-layer),transparent_80%)]"
       data-receipt-id={receipt.id}
     >
-      <span className="mb-4 flex items-center justify-between font-sans text-xs uppercase tracking-wide ak-ink-70">
+      <span className="mb-4 flex items-center justify-between font-sans text-xs uppercase tracking-wide ink-muted">
         <span className={cn("ak-text", style.pigment)}>{style.kind}</span>
         {number ? <span>{String(number).padStart(2, "0")}</span> : null}
       </span>
@@ -132,7 +132,7 @@ function ReceiptArtifact({
       >
         {receipt.detail}
       </span>
-      <span className="mt-auto block pt-4 font-sans text-xs ak-ink-70">
+      <span className="mt-auto block pt-4 font-sans text-xs ink-muted">
         {receipt.source}
       </span>
     </div>
@@ -190,9 +190,9 @@ function FoundReceiptReference({
         aria-expanded={isOpen}
         aria-label={`attachment ${number}: ${receipt.label}`}
         className={cn(
-          "ak-frame ak-frame-field/0 px-0.5 text-xs font-semibold leading-none ak-ink-70 underline decoration-dotted underline-offset-2",
-          "motion-safe:transition-colors hover:ak-ink-100 focus-visible:ak-ink-100 focus-visible:ak-outline focus-visible:outline-2 focus-visible:outline-offset-2",
-          interaction.activeId === receipt.id && "ak-ink-100",
+          "ak-frame ak-frame-field/0 px-0.5 text-xs font-semibold leading-none ink-muted underline decoration-dotted underline-offset-2",
+          "motion-safe:transition-colors hover:ink-strong focus-visible:ink-strong focus-visible:ak-outline focus-visible:outline-2 focus-visible:outline-offset-2",
+          interaction.activeId === receipt.id && "ink-strong",
         )}
         onBlur={dismiss}
         onClick={preview}
@@ -296,7 +296,7 @@ function InlineReveal({
       <span
         className={cn(
           "motion-safe:transition-colors",
-          interaction.activeId && (isRelated ? "ak-ink-100" : "ak-ink-50"),
+          interaction.activeId && (isRelated ? "ink-strong" : "ink-faint"),
         )}
       >
         {reveal.before}
@@ -403,7 +403,7 @@ function TimelineBeat({
         <section aria-labelledby={`${beatId}-period`}>
           <p
             id={`${beatId}-period`}
-            className="pb-2 text-xs uppercase ak-ink-70"
+            className="pb-2 text-xs uppercase ink-muted"
           >
             {beat.period}
           </p>
@@ -625,7 +625,7 @@ export function AxiomCollection(
 
   return (
     <div {...props}>
-      <p className="mb-4 text-xs uppercase ak-ink-60">
+      <p className="mb-4 text-xs uppercase ink-muted">
         attachments {interaction.receiptOrder.length}/{storyReceipts.length}
       </p>
       <div

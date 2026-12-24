@@ -40,7 +40,7 @@ export const Stage = ({
       {...rest}
     >
       {title && (
-        <div className="ak-frame ak-frame-cover ak-frame-start px-4 py-1 text-xs ak-ink-60">
+        <div className="ak-frame ak-frame-cover ak-frame-start px-4 py-1 text-xs ink-muted">
           {title}
         </div>
       )}

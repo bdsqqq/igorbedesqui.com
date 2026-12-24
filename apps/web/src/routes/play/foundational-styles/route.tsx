@@ -80,12 +80,12 @@ function SectionHeading({
 }) {
   return (
     <header className={cn(foundationGrid, "col-span-full gap-y-3 pt-4")}>
-      <p className="col-span-full font-mono text-xs ak-ink-60 md:col-span-2 lg:col-span-4">
+      <p className="col-span-full font-mono text-xs ink-muted md:col-span-2 lg:col-span-4">
         {eyebrow}
       </p>
       <div className="col-span-full md:col-start-3 md:col-end-9 lg:col-start-5 lg:col-end-17">
         <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
-        <p className="mt-2 max-w-xl text-sm ak-ink-70">{description}</p>
+        <p className="mt-2 max-w-xl text-sm ink-muted">{description}</p>
       </div>
     </header>
   );
@@ -105,9 +105,9 @@ function PatternEntry({
   return (
     <article className={cn(showcaseColumns, patternGrid, "gap-y-6 pt-4")}>
       <div className="col-span-full md:col-span-2 lg:col-span-4">
-        <p className="font-mono text-xs ak-ink-60">{number}</p>
-        <h3 className="mt-2 font-semibold ak-ink-100">{title}</h3>
-        <p className="mt-2 max-w-xs text-sm ak-ink-70">{description}</p>
+        <p className="font-mono text-xs ink-muted">{number}</p>
+        <h3 className="mt-2 font-semibold ink-strong">{title}</h3>
+        <p className="mt-2 max-w-xs text-sm ink-muted">{description}</p>
       </div>
       <div className="col-span-full min-w-0 md:col-span-4 lg:col-span-8">
         {children}
@@ -122,14 +122,14 @@ function FoundationalStylesPage() {
       <Band gridless id="foundational-styles">
         <main className="pb-24 pt-12 md:pt-20">
           <header className={cn(foundationGrid, "gap-y-8 pb-20 md:pb-28")}>
-            <p className="col-span-full font-mono text-xs uppercase tracking-wider ak-ink-60 md:col-span-2 lg:col-span-4">
+            <p className="col-span-full font-mono text-xs uppercase tracking-wider ink-muted md:col-span-2 lg:col-span-4">
               Foundations / 01
             </p>
             <div className="col-span-full md:col-start-3 md:col-end-9 lg:col-start-5 lg:col-end-17">
               <h1 className="max-w-2xl text-2xl font-semibold tracking-tight md:text-4xl">
                 The quiet system beneath the site.
               </h1>
-              <p className="mt-5 max-w-xl ak-ink-70">
+              <p className="mt-5 max-w-xl ink-muted">
                 Type, color, and space—the small set of primitives used to build
                 hierarchy and rhythm across every page.
               </p>
@@ -150,22 +150,22 @@ function FoundationalStylesPage() {
               )}
             >
               <article className="flex min-h-72 flex-col ak-layer p-6 md:p-8">
-                <p className="font-mono text-xs ak-ink-60">font-serif</p>
+                <p className="font-mono text-xs ink-muted">font-serif</p>
                 <p className="mt-12 text-2xl leading-tight md:text-4xl">
                   Almost before we knew it, we had left the ground.
                 </p>
-                <p className="mt-auto pt-8 text-sm ak-ink-70">
+                <p className="mt-auto pt-8 text-sm ink-muted">
                   IBM Plex Serif · Regular 400
                 </p>
               </article>
               <article className="flex min-h-72 flex-col ak-layer p-6 font-mono md:p-8">
-                <p className="text-xs ak-ink-60">font-mono</p>
+                <p className="text-xs ink-muted">font-mono</p>
                 <p className="mt-12 text-xl leading-snug md:text-2xl">
                   Almost before we knew it,
                   <br />
                   we had left the ground.
                 </p>
-                <p className="mt-auto pt-8 text-xs ak-ink-70">
+                <p className="mt-auto pt-8 text-xs ink-muted">
                   Geist Mono Variable · Regular 400
                 </p>
               </article>
@@ -178,17 +178,17 @@ function FoundationalStylesPage() {
               )}
             >
               <div>
-                <p className="font-mono text-xs ak-ink-60">Weights</p>
+                <p className="font-mono text-xs ink-muted">Weights</p>
               </div>
               <div className="space-y-5 md:col-span-2">
                 <p className="text-xl font-normal">
-                  Regular <span className="ak-ink-60">400</span>
+                  Regular <span className="ink-muted">400</span>
                 </p>
                 <p className="text-xl font-semibold">
-                  Semibold <span className="ak-ink-60">600</span>
+                  Semibold <span className="ink-muted">600</span>
                 </p>
                 <p className="text-xl font-bold">
-                  Bold <span className="ak-ink-60">700</span>
+                  Bold <span className="ink-muted">700</span>
                 </p>
               </div>
             </div>
@@ -204,7 +204,7 @@ function FoundationalStylesPage() {
                   key={type.name}
                   className="grid min-h-20 items-center gap-4 px-4 py-5 md:grid-cols-3 md:px-6"
                 >
-                  <p className="font-mono text-xs ak-ink-60">
+                  <p className="font-mono text-xs ink-muted">
                     text-{type.name} · {type.size} / {type.lineHeight}
                   </p>
                   <p
@@ -228,7 +228,7 @@ function FoundationalStylesPage() {
             <div className={showcaseColumns}>
               <div className="mb-4 flex items-baseline justify-between">
                 <h3 className="font-semibold">Relative layers</h3>
-                <p className="font-mono text-xs ak-ink-60">ak-layer-0—60</p>
+                <p className="font-mono text-xs ink-muted">ak-layer-0—60</p>
               </div>
               <div className="grid grid-cols-2 gap-px overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-border -ak-frame-m-px bg-(--ak-edge) sm:grid-cols-4 lg:grid-cols-7">
                 {relativeLayers.map((layer, index) => (
@@ -238,7 +238,7 @@ function FoundationalStylesPage() {
                     />
                     <div className="flex items-center justify-between px-3 py-2 font-mono text-[11px]">
                       <span>ak-layer</span>
-                      <span className="ak-ink-60">{index * 5}</span>
+                      <span className="ink-muted">{index * 5}</span>
                     </div>
                   </div>
                 ))}
@@ -248,7 +248,7 @@ function FoundationalStylesPage() {
             <div className={showcaseColumns}>
               <div className="mb-4 flex items-baseline justify-between">
                 <h3 className="font-semibold">Primary mixing</h3>
-                <p className="font-mono text-xs ak-ink-60">ak-layer-mix-5—60</p>
+                <p className="font-mono text-xs ink-muted">ak-layer-mix-5—60</p>
               </div>
               <div className="grid grid-cols-2 gap-px overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-border -ak-frame-m-px bg-(--ak-edge) sm:grid-cols-4 lg:grid-cols-6">
                 {primaryMixes.map((mix) => (
@@ -259,9 +259,7 @@ function FoundationalStylesPage() {
                         mix,
                       )}
                     />
-                    <p className="mt-3 font-mono text-[11px] ak-ink-80">
-                      {mix}
-                    </p>
+                    <p className="mt-3 font-mono text-[11px] ink-base">{mix}</p>
                   </div>
                 ))}
               </div>
@@ -274,19 +272,19 @@ function FoundationalStylesPage() {
               )}
             >
               <div className="flex min-h-48 flex-col ak-layer p-6">
-                <div className="h-10 w-10 shrink-0 ak-frame ak-frame-badge/0 ak-ink-100 bg-current" />
+                <div className="h-10 w-10 shrink-0 ak-frame ak-frame-badge/0 ink-strong bg-current" />
                 <p className="mt-auto pt-8 font-semibold">High emphasis</p>
-                <p className="mt-1 font-mono text-xs ak-ink-60">ak-ink-100</p>
+                <p className="mt-1 font-mono text-xs ink-muted">ink-strong</p>
               </div>
               <div className="flex min-h-48 flex-col ak-layer p-6">
-                <div className="h-10 w-10 shrink-0 ak-frame ak-frame-badge/0 ak-ink-70 bg-current" />
-                <p className="mt-auto pt-8 ak-ink-70">Secondary content</p>
-                <p className="mt-1 font-mono text-xs ak-ink-60">ak-ink-70</p>
+                <div className="h-10 w-10 shrink-0 ak-frame ak-frame-badge/0 ink-muted bg-current" />
+                <p className="mt-auto pt-8 ink-muted">Secondary content</p>
+                <p className="mt-1 font-mono text-xs ink-muted">ink-muted</p>
               </div>
               <div className="flex min-h-48 flex-col ak-layer p-6">
                 <div className="h-10 w-10 shrink-0 ak-layer ak-layer-lighten-2 ak-frame ak-frame-badge/0 ak-frame-border -ak-frame-m-px ak-edge-15" />
                 <p className="mt-auto pt-8">Subtle surface</p>
-                <p className="mt-1 font-mono text-xs ak-ink-60">
+                <p className="mt-1 font-mono text-xs ink-muted">
                   ak-layer-lighten-2 + ak-edge-15
                 </p>
               </div>
@@ -311,7 +309,7 @@ function FoundationalStylesPage() {
                   key={space.name}
                   className="grid min-h-14 grid-cols-[4rem_1fr_3rem] items-center gap-4 px-4 py-3 md:grid-cols-[8rem_1fr_5rem] md:px-6"
                 >
-                  <p className="font-mono text-xs ak-ink-70">
+                  <p className="font-mono text-xs ink-muted">
                     space-{space.name}
                   </p>
                   <div className="flex min-h-4 items-center">
@@ -320,7 +318,7 @@ function FoundationalStylesPage() {
                       style={{ width: space.value }}
                     />
                   </div>
-                  <p className="text-right font-mono text-xs ak-ink-60">
+                  <p className="text-right font-mono text-xs ink-muted">
                     {space.pixels}
                   </p>
                 </div>
@@ -347,7 +345,7 @@ function FoundationalStylesPage() {
                   </div>
                   <div className="mt-auto flex items-baseline justify-between pt-6">
                     <p className="font-semibold">{example.label}</p>
-                    <p className="font-mono text-xs ak-ink-60">
+                    <p className="font-mono text-xs ink-muted">
                       {example.token}
                     </p>
                   </div>
@@ -370,10 +368,10 @@ function SiteLanguageSection() {
           "ak-layer ak-layer-3 ak-frame ak-frame-card/6 ak-frame-border -ak-frame-m-px ak-edge-15 md:ak-frame-p-10",
         )}
       >
-        <p className="font-mono text-xs uppercase tracking-wider ak-ink-60">
+        <p className="font-mono text-xs uppercase tracking-wider ink-muted">
           Disclaimer
         </p>
-        <p className="mt-4 max-w-3xl text-2xl leading-tight ak-ink-90 dark:ak-ink-95 md:text-4xl">
+        <p className="mt-4 max-w-3xl text-2xl leading-tight ink-strong md:text-4xl">
           This is agent slop, but Igor found it cool and wanted to share it with
           friends.
         </p>
@@ -395,7 +393,7 @@ function SiteLanguageSection() {
             headline={{ bold: "01", thin: "Work" }}
             options={{ narrow: true }}
           >
-            <p className="max-w-sm ak-ink-80">
+            <p className="max-w-sm ink-base">
               Content sits beside the sticky chapter marker, borrowing its
               rhythm without competing with it.
             </p>
@@ -409,13 +407,13 @@ function SiteLanguageSection() {
         description="Weight is rarely enough on its own. High, normal, and low contrast let a paragraph expose its essential reading path."
       >
         <div className="flex min-h-56 items-center ak-layer ak-frame ak-frame-card/6 ak-frame-border -ak-frame-m-px">
-          <p className="text-xl leading-relaxed ak-ink-80">
-            <strong className="font-normal ak-ink-90 dark:ak-ink-95">
+          <p className="text-xl leading-relaxed ink-base">
+            <strong className="font-normal ink-strong">
               Start with the thought that must survive a skim.
             </strong>{" "}
             Let the supporting sentence sit at the site&apos;s natural reading
             contrast.{" "}
-            <span className="ak-ink-50">
+            <span className="ink-faint">
               Then allow context to recede without removing it.
             </span>
           </p>
@@ -434,7 +432,7 @@ function SiteLanguageSection() {
               The messier version is still here for anyone curious enough to
               reach for it.
             </Blur>{" "}
-            <strong className="font-normal ak-ink-90 dark:ak-ink-95">
+            <strong className="font-normal ink-strong">
               Important words can remain clear inside the aside.
             </strong>
           </p>
@@ -446,7 +444,7 @@ function SiteLanguageSection() {
         title="A list reacts as one object"
         description="Project and writing indexes dim together. The item under attention returns to full contrast while its date slides quietly into view."
       >
-        <ul className="pointer-events-none flex min-h-56 flex-col justify-center ak-layer ak-frame ak-frame-card/0 ak-frame-border -ak-frame-m-px px-6 focus-within:ak-ink-70 hover:ak-ink-70">
+        <ul className="pointer-events-none flex min-h-56 flex-col justify-center ak-layer ak-frame ak-frame-card/0 ak-frame-border -ak-frame-m-px px-6 focus-within:ink-muted hover:ink-muted">
           {[
             ["Axiom", "UI & engineering for observability.", "2023 ~ 2026"],
             ["The Manual", "A careful reading experience.", "2022"],
@@ -455,11 +453,11 @@ function SiteLanguageSection() {
             <li
               key={name}
               tabIndex={0}
-              className="group pointer-events-auto py-3 transition-colors duration-fast-02 ease-productive-standard hover:ak-ink-100 focus:ak-ink-100 focus:outline-none"
+              className="group pointer-events-auto py-3 transition-colors duration-fast-02 ease-productive-standard hover:ink-strong focus:ink-strong focus:outline-none"
             >
               <p>
                 <strong className="font-bold">{name}</strong>{" "}
-                <span className="inline-block text-xs tracking-tighter ak-ink-80 transition-all duration-moderate-01 ease-productive-standard group-focus:translate-x-0 group-focus:opacity-100 group-hover:translate-x-0 group-hover:opacity-100 md:-translate-x-4 md:opacity-0">
+                <span className="inline-block text-xs tracking-tighter ink-base transition-all duration-moderate-01 ease-productive-standard group-focus:translate-x-0 group-focus:opacity-100 group-hover:translate-x-0 group-hover:opacity-100 md:-translate-x-4 md:opacity-0">
                   {date}
                 </span>
               </p>
@@ -475,7 +473,7 @@ function SiteLanguageSection() {
         description="Writing remains compact until a sentence deserves the room. Large blockquotes use negative indentation to hang punctuation outside the prose edge."
       >
         <div className="flex min-h-64 items-center ak-layer ak-frame ak-frame-card/0 ak-frame-border -ak-frame-m-px px-8 py-10 md:px-12">
-          <blockquote className="-indent-4 text-3xl leading-tight ak-ink-90 dark:ak-ink-95 sm:-indent-6 sm:text-5xl">
+          <blockquote className="-indent-4 text-3xl leading-tight ink-strong sm:-indent-6 sm:text-5xl">
             “Elevating content through presentation.”
           </blockquote>
         </div>
@@ -488,11 +486,11 @@ function SiteLanguageSection() {
       >
         <div className="grid min-h-56 gap-px overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-border -ak-frame-m-px bg-(--ak-edge) sm:grid-cols-2">
           <div className="flex flex-col justify-between ak-layer p-6">
-            <p className="text-xs font-bold tracking-tighter ak-ink-50">
+            <p className="text-xs font-bold tracking-tighter ink-faint">
               Last updated on <time>06 Oct 2023</time>
             </p>
             <div>
-              <p className="text-xs uppercase tracking-wide ak-ink-60">
+              <p className="text-xs uppercase tracking-wide ink-muted">
                 2022 — Direction
               </p>
               <p className="mt-1 text-xl font-semibold">
@@ -502,7 +500,7 @@ function SiteLanguageSection() {
           </div>
           <figure className="ak-layer ak-layer-3 ak-frame ak-frame-card/4 flex flex-col">
             <div className="min-h-28 flex-1 ak-layer ak-frame ak-frame-field/0 ak-layer-darken-3" />
-            <figcaption className="mt-2 text-end text-sm italic tracking-wide ak-ink-70">
+            <figcaption className="mt-2 text-end text-sm italic tracking-wide ink-muted">
               The detail should reward a closer look.
             </figcaption>
           </figure>
@@ -545,10 +543,10 @@ function SiteLanguageSection() {
           <div className="absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-(--ak-layer) to-transparent" />
           <div className="relative grid min-h-64 place-items-center p-8">
             <div className="ak-layer ak-layer-lighten-6 ak-frame ak-frame-card/6 ak-frame-border -ak-frame-m-px shadow-highlight">
-              <p className="font-semibold ak-ink-90 dark:ak-ink-95">
+              <p className="font-semibold ink-strong">
                 Texture, not decoration.
               </p>
-              <p className="mt-1 text-sm ak-ink-70">
+              <p className="mt-1 text-sm ink-muted">
                 The content keeps the highest contrast.
               </p>
             </div>
@@ -570,7 +568,7 @@ function SiteLanguageSection() {
               />
             ))}
           </div>
-          <p className="mt-3 font-mono text-xs ak-ink-60">
+          <p className="mt-3 font-mono text-xs ink-muted">
             4 columns / 8 columns / 16 columns
           </p>
         </div>
