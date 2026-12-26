@@ -1,16 +1,19 @@
 "use client";
 
 import Band, { BandProps } from "../Band";
+import { Focusable } from "@ariakit/react";
 
 export function ProjectLayout({
   children,
   projMeta,
   nextProjMeta,
-}: React.PropsWithChildren<{
+  className,
+  ...props
+}: React.ComponentPropsWithRef<"div"> & {
   projMeta: Meta;
   /** only name + slug are rendered; keeps work routes from circular-importing full meta */
   nextProjMeta?: Pick<Meta, "name" | "urlSlug">;
-}>) {
+}) {
   const [isFaded, setIsFaded] = React.useState(false);
   const asideRef = React.useRef<HTMLDivElement>(null);
 
@@ -39,20 +42,23 @@ export function ProjectLayout({
   }, []);
 
   return (
-    <div className={cn("px-4 md:px-16", grid({ mode: "narrow" }))}>
-      <div className="col-span-full flex flex-col gap-16 md:col-end-7 lg:col-end-13">
+    <div
+      className={cn("page-grid", grid({ mode: "narrow" }), className)}
+      {...props}
+    >
+      <div className="col-span-full flex flex-col gap-18 md:col-end-7 lg:col-end-13">
         {children}
       </div>
 
       <div className="sticky top-[1.5rem] z-aboveVignette col-span-full -my-2 h-fit max-h-[calc(100vh_-_4.5rem)] overflow-auto py-2 md:col-start-7 lg:col-start-13">
         {/* Mobile */}
-        <div className={cn(subGrid()(), "mt-20 gap-y-4 md:hidden")}>
+        <div className={cn(subGrid()(), "mt-18 gap-y-6 md:hidden")}>
           <SidebarContent projMeta={projMeta} />
           {nextProjMeta && (
             <>
-              <div className="col-span-4 mt-12">
-                <span className="text-gray-09 font-bold">Next project</span>
-                <span className="flex items-center gap-0.5 text-gray-11">
+              <div className="type-stack col-span-4 mt-12">
+                <p className="ink-muted font-bold">Next project</p>
+                <span className="ink-base">
                   <StyledLink href={`/work/${nextProjMeta.urlSlug}`}>
                     {nextProjMeta.name}
                   </StyledLink>
@@ -73,17 +79,16 @@ export function ProjectLayout({
               isFaded ? "opacity-40" : "opacity-100",
             )}
           >
-            <div tabIndex={0} className={"flex md:flex-col md:gap-6"}>
+            <Focusable className={"flex md:flex-col md:gap-6"}>
               <SidebarContent projMeta={projMeta} />
-            </div>
+            </Focusable>
           </aside>
           {nextProjMeta && (
             <>
-              <div className="col-span-4">
-                <Separator className="mb-12 w-11" />
-
-                <span className="text-gray-09 font-bold">Next project</span>
-                <span className="flex items-center gap-0.5 text-gray-11">
+              <Separator className="-mb-px w-11" />
+              <div className="type-stack">
+                <p className="ink-muted font-bold">Next project</p>
+                <span className="ink-base">
                   <StyledLink href={`/work/${nextProjMeta.urlSlug}`}>
                     {nextProjMeta.name}
                   </StyledLink>
@@ -100,8 +105,8 @@ export function ProjectLayout({
 export const SidebarContent = ({ projMeta }: { projMeta: Meta }) => {
   return (
     <>
-      <div className="col-span-2">
-        <p className="text-gray-09 font-bold">Type of work</p>
+      <div className="type-stack col-span-2 self-start">
+        <p className="ink-muted font-bold">Type of work</p>
         <ul>
           {projMeta.roles.map((role, i) => {
             return (
@@ -114,13 +119,13 @@ export const SidebarContent = ({ projMeta }: { projMeta: Meta }) => {
         </ul>
       </div>
 
-      <div className="col-span-2">
-        <span className="text-gray-09 font-bold">Project type</span>
+      <div className="type-stack col-span-2 self-start">
+        <p className="ink-muted font-bold">Project type</p>
         <p>{projMeta.type}</p>
       </div>
 
-      <div className="col-span-2">
-        <p className="text-gray-09 font-bold">Tools</p>
+      <div className="type-stack col-span-2 self-start">
+        <p className="ink-muted font-bold">Tools</p>
         <ul>
           {projMeta.tools.map((tool, i) => {
             return (
@@ -132,8 +137,8 @@ export const SidebarContent = ({ projMeta }: { projMeta: Meta }) => {
           })}
         </ul>
       </div>
-      <div className="col-span-2">
-        <span className="text-gray-09 font-bold">Date</span>
+      <div className="type-stack col-span-2 self-start">
+        <p className="ink-muted font-bold">Date</p>
         <p>{projMeta.date}</p>
       </div>
     </>
@@ -142,20 +147,25 @@ export const SidebarContent = ({ projMeta }: { projMeta: Meta }) => {
 
 export function ProjectBand({
   options,
+  children,
   ...props
 }: PropsWithChildren<BandProps>) {
   return (
     <Band
       options={{
         padding: "none",
+        ...options,
         subGrid: {
           lg: 12,
           md: 6,
           sm: 4,
+          ...options?.subGrid,
         },
       }}
       {...props}
-    />
+    >
+      <div className="type-flow">{children}</div>
+    </Band>
   );
 }
 

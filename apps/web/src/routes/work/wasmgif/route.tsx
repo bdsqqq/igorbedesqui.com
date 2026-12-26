@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/route-catalog";
 import HeroBand from "@/components/HeroBand";
 import CodeAndDemoButtons from "@/components/ProjectStuff/CodeAndDemoButtons";
 import ProjectContainer from "@/components/ProjectStuff/ProjectContainer";
@@ -28,7 +29,6 @@ export const wasmGifMeta: Meta = {
   ],
   date: "2021",
   urlSlug: "wasmgif",
-  draft: false,
 };
 
 /** sync with `../bebop/route.tsx` bebopMeta */
@@ -40,16 +40,18 @@ const nextFromWasmgif = {
 function WasmGifWorkPage() {
   return (
     <ProjectContainer key="wasmGifProj" backMessage={wasmGifMeta.backMessage}>
-      <HeroBand heroVideo={{ webm: wow_webm, mp4: wow_mp4 }}>
-        <MDX>{`**Fast** and **secure** gif making.`}</MDX>
-        <div className="mt-6">
+      <HeroBand
+        heroVideo={{ webm: wow_webm, mp4: wow_mp4 }}
+        actions={
           <CodeAndDemoButtons
             codeUrl="https://github.com/bdsqqq/next-wasm-gif"
             demoUrl="https://gif-maker-bdsq.vercel.app/"
           />
-        </div>
+        }
+      >
+        <MDX>{`**Fast** and **secure** gif making.`}</MDX>
       </HeroBand>
-      <div className="mb-16" />
+      <div className="mb-18" />
 
       <ProjectLayout projMeta={wasmGifMeta} nextProjMeta={nextFromWasmgif}>
         <ProjectBand headline={{ bold: "01", thin: "Why?" }}>
@@ -90,15 +92,10 @@ function WasmGifWorkPage() {
   );
 }
 
+const page = { ...wasmGifMeta, order: 50 };
+
 export const Route = createFileRoute("/work/wasmgif")({
   component: WasmGifWorkPage,
-  head: () => ({
-    meta: [
-      { title: `${wasmGifMeta.name} — Igor Bedesqui` },
-      {
-        name: "description",
-        content: wasmGifMeta.description,
-      },
-    ],
-  }),
+  staticData: { page },
+  head: () => pageHead(page),
 });

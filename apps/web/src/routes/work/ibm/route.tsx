@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/route-catalog";
 import HeroBand from "@/components/HeroBand";
 import type { Meta } from "@/components/ProjectStuff/Projects";
 import { MDX } from "@/components/MDX";
@@ -21,7 +22,6 @@ export const ibmMeta: Meta = {
   tools: [""],
   date: "2020 ~ 2022",
   urlSlug: "ibm",
-  draft: false,
 };
 
 function IbmWorkPage() {
@@ -30,17 +30,15 @@ function IbmWorkPage() {
       <HeroBand heroVideo={{ webm: tapes_webm, mp4: tapes_mp4 }}>
         Creating web experiences for the enterprise of enterprises.
       </HeroBand>
-      <div className="mb-16" />
+      <div className="mb-18" />
 
-      <div className="flex flex-col gap-20">
+      <div className="flex flex-col gap-18">
         <Band gridless id="context">
           <div className={cn(grid({ mode: "narrow" }))}>
-            <div className="col-span-5 text-xl lg:col-span-9">
+            <div className="type-block col-span-full text-xl md:col-span-5 lg:col-span-9">
               <MDX
                 components={{
-                  strong: (props) => (
-                    <span className="text-gray-12" {...props} />
-                  ),
+                  strong: (props) => <span className="ink-strong" {...props} />,
                 }}
               >
                 {`
@@ -54,8 +52,8 @@ function IbmWorkPage() {
           <ul
             className={cn(
               grid({ mode: "narrow" }),
-              "gap-y-8 ",
-              //"hover:text-gray-10 focus-within:text-gray-10"
+              "gap-y-6 [&>li]:type-stack",
+              //"hover:ink-muted focus-within:ink-muted"
             )}
           >
             <li className="col-span-4 cursor-text lg:col-span-8">
@@ -82,14 +80,14 @@ function IbmWorkPage() {
                 {`Nerding about cool tech to the point it became an actual job activity when our studio decided to focus on unique experiences.`}
               </p>
             </li>
-            <li className="col-span-6 lg:col-span-12 lg:col-end-14">
+            <li className="col-span-full md:col-span-6 lg:col-span-12 lg:col-end-14">
               <MDX
                 components={{
                   h2: ({ children }) => (
                     <h2 className="font-semibold">{children}</h2>
                   ),
                   ol: ({ children }) => (
-                    <ol className="list-outside list-decimal space-y-2 marker:text-gray-08">
+                    <ol className="list-outside list-decimal marker:ink-faint">
                       {children}
                     </ol>
                   ),
@@ -108,18 +106,16 @@ function IbmWorkPage() {
           </ul>
         </Band>
         <Band gridless id="people">
-          <div className={cn(grid({ mode: "narrow" }), "gap-y-20")}>
-            <div className="prose col-span-6 space-y-4 lg:col-span-8 lg:col-start-1">
+          <div className={cn(grid({ mode: "narrow" }), "gap-y-18")}>
+            <div className="prose col-span-full md:col-span-6 type-flow lg:col-span-8 lg:col-start-1">
               <MDX
                 components={{
                   ol: ({ children }) => (
-                    <ol className="list-outside list-decimal space-y-2 marker:text-gray-08">
+                    <ol className="list-outside list-decimal marker:ink-faint">
                       {children}
                     </ol>
                   ),
-                  strong: (props) => (
-                    <span className="text-gray-12" {...props} />
-                  ),
+                  strong: (props) => <span className="ink-strong" {...props} />,
                 }}
               >
                 {`
@@ -130,12 +126,16 @@ function IbmWorkPage() {
                 `}
               </MDX>
             </div>
-            <div className="prose col-span-5 space-y-4 md:col-end-9 lg:col-span-12 lg:col-start-5">
+            <div className="prose col-span-full md:col-span-5 type-flow md:col-end-9 lg:col-span-12 lg:col-start-5">
               <MDX
                 components={{
-                  Blur: Blur,
+                  Blur: (props) => (
+                    <p>
+                      <Blur {...props} />
+                    </p>
+                  ),
                   strong: ({ children }) => (
-                    <span className="text-gray-08 transition-colors duration-moderate-02 ease-productive-standard group-hover/blur:text-gray-12 group-focus/blur:text-gray-12">
+                    <span className="ink-faint transition-colors duration-moderate-02 ease-productive-standard group-hover/blur:ink-strong group-focus/blur:ink-strong">
                       {children}
                     </span>
                   ),
@@ -155,15 +155,10 @@ function IbmWorkPage() {
   );
 }
 
+const page = { ...ibmMeta, order: 10 };
+
 export const Route = createFileRoute("/work/ibm")({
   component: IbmWorkPage,
-  head: () => ({
-    meta: [
-      { title: `${ibmMeta.name} — Igor Bedesqui` },
-      {
-        name: "description",
-        content: ibmMeta.description,
-      },
-    ],
-  }),
+  staticData: { page },
+  head: () => pageHead(page),
 });

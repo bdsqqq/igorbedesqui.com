@@ -2,7 +2,6 @@ import Band from "@/components/Band";
 import Container from "@/components/Container";
 import { MDX } from "@/components/MDX";
 import { grid } from "@/components/ui/Grid";
-import { Separator } from "@/components/ui/Separator";
 import { cn } from "@/lib/styling";
 import {
   PortalShowcase_FarAwaySlots,
@@ -14,13 +13,13 @@ export function PortalsPageContent({ source }: { source: string }) {
   return (
     <Container backable backAnchor="library">
       <Band gridless id="">
-        <div className={cn(grid(), " gap-y-8")}>
+        <div className={cn(grid(), "gap-y-6")}>
           <div
             className={
               "col-start-1 col-end-5 md:col-start-2 md:col-end-8 lg:col-start-2 lg:col-end-9"
             }
           >
-            <section className="prose space-y-4">
+            <section className="prose type-flow">
               <MDX>
                 {`
 # Portals
@@ -49,12 +48,14 @@ ${source}
           </section>
         </div>
       </Band>
-      <Band gridless id="showcase">
-        <PortalShowcase_FarAwaySlots />
-        <Separator />
-        <PortalShowcase_Multiplexer />
-        <Separator />
-        <PortalShowcase_dynamicOut />
+      <Band gridless id="showcase" className="snap-h-6 pt-9 text-base/8">
+        <div className={grid()}>
+          <div className="col-span-full grid gap-8 md:col-start-2 md:col-end-8 lg:col-start-3 lg:col-end-15">
+            <PortalShowcase_FarAwaySlots />
+            <PortalShowcase_Multiplexer />
+            <PortalShowcase_dynamicOut />
+          </div>
+        </div>
       </Band>
     </Container>
   );

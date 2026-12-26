@@ -6,7 +6,7 @@ import {
   buttonPermutations,
   Button,
   ButtonGroup,
-} from "@/components/ui/Button";
+} from "~/routes/library/button/-button";
 import { grid, subGrid } from "@/components/ui/Grid";
 import { UnstyledLink } from "@/components/ui/primitives";
 import { cn } from "@/lib/styling";
@@ -18,7 +18,14 @@ import {
   TextAlignLeftIcon,
   TextAlignRightIcon,
 } from "@radix-ui/react-icons";
-import * as ToggleGroup from "@radix-ui/react-toggle-group";
+import {
+  CheckboxProvider,
+  Composite,
+  CompositeItem,
+  CompositeProvider,
+  useCheckboxContext,
+  useStoreState,
+} from "@ariakit/react";
 import { isValidElement } from "react";
 import jsxToString from "react-element-to-jsx-string";
 
@@ -26,7 +33,7 @@ export function ButtonPageContent({ source }: { source: string }) {
   return (
     <Container backable backAnchor="library">
       <Band gridless id="">
-        <div className={cn(grid(), "gap-y-8")}>
+        <div className={cn(grid(), "gap-y-6")}>
           <div
             className={
               "col-start-1 col-end-5 md:col-start-2 md:col-end-8 lg:col-start-2 lg:col-end-9"
@@ -35,98 +42,100 @@ export function ButtonPageContent({ source }: { source: string }) {
             <ButtonContent />
           </div>
 
-          <section className="col-start-1 col-end-5 md:col-start-2 md:col-end-8 lg:col-start-3 lg:col-end-15">
+          <section className="col-start-1 col-end-5 snap-h-6 pt-2 md:col-start-2 md:col-end-8 lg:col-start-3 lg:col-end-15">
             <ButtonPermutations />
-            <Button
-              loading
-              icon={{
-                left: <ArrowLeftIcon />,
-                right: <ArrowRightIcon />,
-              }}
-            />
-            <Button loading icon={<CodeIcon />} />
-            <Button
-              loading
-              icon={{
-                left: <ArrowLeftIcon />,
-              }}
-            />
-            <Button
-              loading
-              icon={{
-                right: <ArrowRightIcon />,
-              }}
-            />
-            <Button
-              icon={{
-                left: <ArrowLeftIcon />,
-                right: <ArrowRightIcon />,
-              }}
-            />
-            <Button icon={<CodeIcon />} />
-            <Button
-              icon={{
-                left: <ArrowLeftIcon />,
-              }}
-            />
-            <Button
-              icon={{
-                right: <ArrowRightIcon />,
-              }}
-            />
+            <div className="mt-5 grid grid-cols-2 justify-items-start gap-x-6 gap-y-4 text-base/8 md:mt-7 lg:grid-cols-4">
+              <Button
+                loading
+                icon={{
+                  left: <ArrowLeftIcon />,
+                  right: <ArrowRightIcon />,
+                }}
+              />
+              <Button loading icon={<CodeIcon />} />
+              <Button
+                loading
+                icon={{
+                  left: <ArrowLeftIcon />,
+                }}
+              />
+              <Button
+                loading
+                icon={{
+                  right: <ArrowRightIcon />,
+                }}
+              />
+              <Button
+                icon={{
+                  left: <ArrowLeftIcon />,
+                  right: <ArrowRightIcon />,
+                }}
+              />
+              <Button icon={<CodeIcon />} />
+              <Button
+                icon={{
+                  left: <ArrowLeftIcon />,
+                }}
+              />
+              <Button
+                icon={{
+                  right: <ArrowRightIcon />,
+                }}
+              />
 
-            <Button
-              icon={{
-                left: <ArrowLeftIcon />,
-                right: <ArrowRightIcon />,
-              }}
-            >
-              Hej
-            </Button>
-            <Button icon={<CodeIcon />}>Hej</Button>
-            <Button
-              icon={{
-                left: <ArrowLeftIcon />,
-              }}
-            >
-              Hej
-            </Button>
-            <Button
-              icon={{
-                right: <ArrowRightIcon />,
-              }}
-            >
-              Hej
-            </Button>
+              <Button
+                icon={{
+                  left: <ArrowLeftIcon />,
+                  right: <ArrowRightIcon />,
+                }}
+              >
+                Hej
+              </Button>
+              <Button icon={<CodeIcon />}>Hej</Button>
+              <Button
+                icon={{
+                  left: <ArrowLeftIcon />,
+                }}
+              >
+                Hej
+              </Button>
+              <Button
+                icon={{
+                  right: <ArrowRightIcon />,
+                }}
+              >
+                Hej
+              </Button>
 
-            <Button
-              loading
-              icon={{
-                left: <ArrowLeftIcon />,
-                right: <ArrowRightIcon />,
-              }}
-            >
-              Hej
-            </Button>
-            <Button loading icon={<CodeIcon />}>
-              Hej
-            </Button>
-            <Button
-              loading
-              icon={{
-                left: <ArrowLeftIcon />,
-              }}
-            >
-              Hej
-            </Button>
-            <Button
-              loading
-              icon={{
-                right: <ArrowRightIcon />,
-              }}
-            >
-              Hej
-            </Button>
+              <Button
+                loading
+                icon={{
+                  left: <ArrowLeftIcon />,
+                  right: <ArrowRightIcon />,
+                }}
+              >
+                Hej
+              </Button>
+              <Button loading icon={<CodeIcon />}>
+                Hej
+              </Button>
+              <Button
+                loading
+                icon={{
+                  left: <ArrowLeftIcon />,
+                }}
+              >
+                Hej
+              </Button>
+              <Button
+                loading
+                icon={{
+                  right: <ArrowRightIcon />,
+                }}
+              >
+                Hej
+              </Button>
+            </div>
           </section>
 
           <section
@@ -170,13 +179,15 @@ ${source}
 
               return (
                 <div key={`${usage.title}-usage-fragment`}>
-                  <MDX>
-                    {`
+                  <header className="type-stack">
+                    <MDX>
+                      {`
                     ### ${usage.title}
 
                     ${usage.description ? usage.description : ""}
                     `}
-                  </MDX>
+                    </MDX>
+                  </header>
                   <div
                     className={cn(
                       subGrid({
@@ -186,7 +197,7 @@ ${source}
                       })({ mode: "narrow" }),
                     )}
                   >
-                    <div className="col-start-1 col-end-5 md:col-start-1 md:col-end-5 lg:col-start-1 lg:col-end-8">
+                    <div className="col-start-1 col-end-5 snap-h-6 md:col-start-1 md:col-end-5 lg:col-start-1 lg:col-end-8">
                       <MDX>
                         {`
                     \`\`\` jsx
@@ -198,7 +209,7 @@ ${source}
                     <div
                       className={cn(
                         "col-start-1 col-end-5 md:col-start-5 md:col-end-9 lg:col-start-8 lg:col-end-13",
-                        "grid place-items-center",
+                        "grid place-items-start text-base/8 pt-5 pb-5 md:pb-0",
                       )}
                     >
                       {usage.code}
@@ -216,7 +227,7 @@ ${source}
 
 function ButtonContent() {
   return (
-    <section className="prose space-y-4">
+    <section className="prose type-stack">
       <MDX>
         {`
 # The last Button primitive
@@ -225,6 +236,34 @@ A \`Button\` is usually the first component you'll create, and the one your user
 `}
       </MDX>
     </section>
+  );
+}
+
+function AlignmentToggle({
+  value,
+  icon,
+  className,
+}: {
+  value: string;
+  icon: React.ReactNode;
+  className?: string;
+  "data-display-name"?: string;
+}) {
+  const store = useCheckboxContext();
+  const selected = useStoreState(store, (state) => state?.value === value);
+
+  return (
+    <CompositeItem
+      className={className}
+      render={
+        <Button
+          aria-pressed={selected}
+          aria-label={`Align ${value}`}
+          icon={icon}
+          onClick={() => store?.setValue(selected ? false : value)}
+        />
+      }
+    />
   );
 }
 
@@ -251,70 +290,66 @@ const usages = [
     description:
       "By composing primitives, you can extend behaviour. For example, a group of toggle buttons where only one can be active simultaneously.",
     code: (
-      <ToggleGroup.Root
-        data-display-name="ToggleGroup"
-        type="single"
-        defaultValue="left"
-        asChild
+      <CompositeProvider
+        data-display-name="CompositeProvider"
+        orientation="horizontal"
+        focusLoop
       >
-        <ButtonGroup data-display-name="ButtonGroup" orientation="horizontal">
-          <ToggleGroup.Item
-            data-display-name="ToggleGroupItem"
-            value="left"
-            asChild
+        <CheckboxProvider
+          data-display-name="CheckboxProvider"
+          defaultValue="left"
+        >
+          <Composite
+            data-display-name="Composite"
+            role="group"
+            aria-label="Text alignment"
+            render={<ButtonGroup data-display-name="ButtonGroup" />}
           >
-            <Button
-              data-display-name="Button"
+            <AlignmentToggle
+              data-display-name="AlignmentToggle"
+              value="left"
               icon={<TextAlignLeftIcon data-display-name="TextAlignLeftIcon" />}
             />
-          </ToggleGroup.Item>
-          <ToggleGroup.Item
-            data-display-name="ToggleGroupItem"
-            value="center"
-            asChild
-          >
-            <Button
-              data-display-name="Button"
+            <AlignmentToggle
+              data-display-name="AlignmentToggle"
+              value="center"
               icon={
                 <TextAlignCenterIcon data-display-name="TextAlignCenterIcon" />
               }
             />
-          </ToggleGroup.Item>
-          <ToggleGroup.Item
-            data-display-name="ToggleGroupItem"
-            value="right"
-            asChild
-          >
-            <Button
-              data-display-name="Button"
+            <AlignmentToggle
+              data-display-name="AlignmentToggle"
+              value="right"
               icon={
                 <TextAlignRightIcon data-display-name="TextAlignRightIcon" />
               }
             />
-          </ToggleGroup.Item>
-        </ButtonGroup>
-      </ToggleGroup.Root>
+          </Composite>
+        </CheckboxProvider>
+      </CompositeProvider>
     ),
   },
 ];
 
 const ButtonPermutations = () => {
   return (
-    <div className="flex items-center gap-6">
-      <div className="max-w-sm">
-        <pre className="">{JSON.stringify(buttonPermutations, null, 2)}</pre>
+    <div className="grid min-w-0 items-start gap-6 md:grid-cols-2">
+      <div className="-ml-3 min-w-0">
+        <pre className="ak-layer ak-layer-darken-3 ak-frame ak-frame-card overflow-x-auto px-3 py-4 text-sm">
+          {JSON.stringify(buttonPermutations, null, 2)}
+        </pre>
       </div>
-      <div className="h-4 w-4 text-base">
-        <ArrowRightIcon />
-      </div>
-      <div className="flex flex-col gap-4 lg:flex-row">
+      <div className="relative grid gap-6 pt-2 md:pt-4">
+        <ArrowRightIcon className="absolute -top-5 left-0 size-4 rotate-90 md:top-5 md:-left-6 md:rotate-0" />
         {buttonPermutations &&
           buttonPermutations.map((permutation) => (
             <Stage
               key={`${Object.values(permutation).join(" ")}`}
               title={`${Object.values(permutation).join(" ")}`}
             >
-              <Button {...permutation}>Hej do</Button>
+              <Button {...permutation} className="leading-8">
+                Hej do
+              </Button>
             </Stage>
           ))}
       </div>

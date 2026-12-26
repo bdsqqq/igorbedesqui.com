@@ -1,12 +1,12 @@
 const Footer = () => {
   return (
-    <div className="relative z-aboveVignette w-full px-8 md:px-16">
+    <div className="relative z-aboveVignette page-grid px-3">
       <div className="mx-auto w-full md:max-w-7xl">
         <div
-          className="col-span-16 h-px w-full"
+          className="col-span-16 -mb-px h-px w-full"
           style={{
             background:
-              "radial-gradient(ellipse at center, var(--color-gray-07) 0%, var(--color-gray-01) 75%, transparent 100%)",
+              "radial-gradient(ellipse at center, var(--ak-edge) 0%, var(--ak-layer) 75%, transparent 100%)",
           }}
         />
         <footer
@@ -16,13 +16,13 @@ const Footer = () => {
               md: 8,
               sm: 4,
             })(),
-            "py-8",
+            "py-6",
           )}
         >
           {/* <div className="grid grid-cols-2 gap-y-8 gap-x-2 md:grid-cols-3 lg:grid-cols-4"> */}
           {/* <Separator className="col-span-16 my-8 w-11" /> */}
 
-          <div className="col-span-2 col-start-1 md:col-span-4">
+          <div className="type-block self-start col-span-2 col-start-1 md:col-span-4">
             <StyledLink className="no-underline" href="/">
               Igor Bedesqui
             </StyledLink>
@@ -92,7 +92,6 @@ const Footer = () => {
 
 export default Footer;
 
-import { Separator } from "@/ui/Separator";
 import StyledLink from "@/ui/StyledLink";
 import FireChicken from "@/components/firechicken";
 import { subGrid } from "@/components/ui/Grid";

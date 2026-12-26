@@ -7,7 +7,8 @@ import framernoiseBg from "./-framernoise.png?inline";
 
 function dataUrlBuffer(dataUrl: string): ArrayBuffer {
   const base64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
-  return Uint8Array.from(atob(base64), (character) => character.charCodeAt(0)).buffer;
+  return Uint8Array.from(atob(base64), (character) => character.charCodeAt(0))
+    .buffer;
 }
 
 const fontData = dataUrlBuffer(regularFontDataUrl);
@@ -139,7 +140,7 @@ export const Route = createFileRoute("/api/og")({
                 },
               ],
             },
-          ) as unknown as Response;
+          );
         } catch (e: unknown) {
           console.log(`${e instanceof Error ? e.message : String(e)}`);
           return new Response("Failed to generate the image", {

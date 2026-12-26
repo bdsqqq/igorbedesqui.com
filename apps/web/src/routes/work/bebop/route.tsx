@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/route-catalog";
 import HeroBand from "@/components/HeroBand";
 import CodeAndDemoButtons from "@/components/ProjectStuff/CodeAndDemoButtons";
 import ProjectContainer from "@/components/ProjectStuff/ProjectContainer";
@@ -13,6 +14,7 @@ import {
 } from "@/components/ui/Popover";
 import type { Meta } from "@/components/ProjectStuff/Projects";
 import { MDX } from "@/components/MDX";
+import { Border } from "@/components/ui/Border";
 import { Image } from "@/components/ui/Image";
 
 import noodles_webm from "./-noodles.webm";
@@ -41,7 +43,6 @@ export const bebopMeta: Meta = {
   date: "2021",
   urlSlug: "bebop",
   backMessage: "See you space cowboy...",
-  draft: false,
 };
 
 /** next project link; keep name/urlSlug in sync with `../iss/route.tsx` issMeta */
@@ -53,26 +54,26 @@ const nextFromBebop = {
 function BebopWorkPage() {
   return (
     <ProjectContainer key="bebopProj" backMessage={bebopMeta.backMessage}>
-      <HeroBand heroVideo={{ webm: noodles_webm, mp4: noodles_mp4 }}>
+      <HeroBand
+        heroVideo={{ webm: noodles_webm, mp4: noodles_mp4 }}
+        actions={
+          <CodeAndDemoButtons
+            codeUrl="https://github.com/bdsqqq/bebop-webjam"
+            demoUrl="https://bebop-webjam.vercel.app/"
+          />
+        }
+      >
         <MDX>
           {`
             **The work** which **becomes a new genre itself** will be called... **COWBOY BEBOP**
           `}
         </MDX>
-        <div className="mt-6">
-          <CodeAndDemoButtons
-            codeUrl="https://github.com/bdsqqq/bebop-webjam"
-            demoUrl="https://bebop-webjam.vercel.app/"
-          />
-        </div>
       </HeroBand>
-      <div className="mb-16" />
+      <div className="mb-18" />
 
       <ProjectLayout projMeta={bebopMeta} nextProjMeta={nextFromBebop}>
         <ProjectBand options={{ padding: "none" }} gridless id="update">
-          <h2 className="mb-2 text-xl font-bold uppercase text-gray-11">
-            Update
-          </h2>
+          <h2 className="text-xl font-bold uppercase ink-base">Update</h2>
           <MDX>
             {`
               On november 2nd 2021 I got a notification on my discord with the amazing news that this project had won the competition with the majority of votes. Now, I bask in the glory!! [I'll leave the screenshot of the announcement here because I'm very proud of this](https://raw.githubusercontent.com/bdsqqq/bebop-webjam/main/docs/img/winner.jpg).
@@ -131,20 +132,24 @@ function BebopWorkPage() {
               [Visit the website](https://bebop-webjam.vercel.app/). or take a peek with some screenshots:
             `}
           </MDX>
-          <div className="my-1 grid min-h-0 grid-cols-4 items-center gap-2">
-            <div className="col-start-1 col-end-2">
-              <Image
-                className="border-gray-03 relative z-31 overflow-hidden rounded-sm border"
-                src={smartphoneScreenshot}
-                alt=""
-              />
+          <div className="grid min-h-0 grid-cols-4 items-start gap-6 md:grid-cols-5 lg:grid-cols-11">
+            <div className="col-span-1 lg:col-span-3">
+              <Border asWrapper className="relative z-31">
+                <Image
+                  className="ak-frame w-full"
+                  src={smartphoneScreenshot}
+                  alt=""
+                />
+              </Border>
             </div>
-            <div className="col-start-2 col-end-5">
-              <Image
-                className="border-gray-03 relative z-31 overflow-hidden rounded-sm border"
-                src={desktopScreenshot}
-                alt=""
-              />
+            <div className="col-span-3 md:col-span-4 lg:col-span-8">
+              <Border asWrapper className="relative z-31">
+                <Image
+                  className="ak-frame w-full"
+                  src={desktopScreenshot}
+                  alt=""
+                />
+              </Border>
             </div>
           </div>
           <MDX>
@@ -160,15 +165,10 @@ function BebopWorkPage() {
   );
 }
 
+const page = { ...bebopMeta, order: 30 };
+
 export const Route = createFileRoute("/work/bebop")({
   component: BebopWorkPage,
-  head: () => ({
-    meta: [
-      { title: `${bebopMeta.name} — Igor Bedesqui` },
-      {
-        name: "description",
-        content: bebopMeta.description,
-      },
-    ],
-  }),
+  staticData: { page },
+  head: () => pageHead(page),
 });

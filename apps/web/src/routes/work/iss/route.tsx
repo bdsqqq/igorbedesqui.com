@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/route-catalog";
 import HeroBand from "@/components/HeroBand";
 import CodeAndDemoButtons from "@/components/ProjectStuff/CodeAndDemoButtons";
 import ProjectContainer from "@/components/ProjectStuff/ProjectContainer";
@@ -9,6 +10,7 @@ import {
 import Tooltip from "@/components/ui/Tooltip";
 import type { Meta } from "@/components/ProjectStuff/Projects";
 import { MDX } from "@/components/MDX";
+import { Border } from "@/components/ui/Border";
 import { Image } from "@/components/ui/Image";
 
 import space_webm from "./-space.webm";
@@ -36,7 +38,6 @@ export const issMeta: Meta = {
   date: "2021 ~ 2022",
   urlSlug: "iss",
   backMessage: "Back into orbit",
-  draft: false,
 };
 
 /** sync with `../wasmgif/route.tsx` wasmGifMeta */
@@ -48,25 +49,27 @@ const nextFromIss = {
 function IssWorkPage() {
   return (
     <ProjectContainer key="issProj" backMessage={issMeta.backMessage}>
-      <HeroBand heroVideo={{ webm: space_webm, mp4: space_mp4 }}>
-        <span>
-          Where’s the{" "}
-          <Tooltip content="International Space Station">
-            <strong className="text-gray-12">ISS</strong>
-          </Tooltip>
-          ?
-        </span>
-        <p className="text-gray-A01" aria-hidden="true">
-          (In space, probably, don’t tell anyone)
-        </p>
-        <div className="mt-6">
+      <HeroBand
+        heroVideo={{ webm: space_webm, mp4: space_mp4 }}
+        actions={
           <CodeAndDemoButtons
             codeUrl="https://github.com/bdsqqq/iss-asset"
             demoUrl="https://iss.igorbedesqui.com/"
           />
-        </div>
+        }
+      >
+        <span>
+          Where’s the{" "}
+          <Tooltip content="International Space Station">
+            <strong className="ink-strong">ISS</strong>
+          </Tooltip>
+          ?
+        </span>
+        <p className="text-transparent" aria-hidden="true">
+          (In space, probably, don’t tell anyone)
+        </p>
       </HeroBand>
-      <div className="mb-16" />
+      <div className="mb-18" />
 
       <ProjectLayout projMeta={issMeta} nextProjMeta={nextFromIss}>
         <ProjectBand headline={{ bold: "01", thin: "Why?" }}>
@@ -80,10 +83,10 @@ function IssWorkPage() {
           <MDX
             components={{
               h4: ({ children }) => (
-                <h4 className="mb-4 text-xl font-bold">{children}</h4>
+                <h4 className="text-xl font-bold">{children}</h4>
               ),
               del: ({ children }) => (
-                <del className="text-gray-08">{children}</del>
+                <del className="ink-faint">{children}</del>
               ),
             }}
           >
@@ -114,36 +117,26 @@ function IssWorkPage() {
               To keep the experience I wanted for users with cutting-edge browsers without sacrificing the experience for anyone, I leveraged the "@supports" media query to make the blur effect an incremental enhancement.
             `}
           </MDX>
-          <div className="my-2 grid grid-cols-2 gap-2">
-            <figure className="col-start-1">
-              <Image
-                className="border-gray-03 relative z-[31] overflow-hidden rounded-sm border"
-                objectFit="contain"
-                src={iss_blur}
-                alt=""
-              />
-              <figcaption>
-                <span className="mt-1 inline-block text-center text-sm italic tracking-wide text-gray-10">
-                  <MDX>
-                    {`The UI in browsers that support filter properties blurs elements behind it.`}
-                  </MDX>
-                </span>
+          <div className="grid grid-cols-2 gap-6 md:grid-cols-5 lg:grid-cols-11">
+            <figure className="md:col-span-2 lg:col-span-5">
+              <Border asWrapper className="relative z-31">
+                <Image className="ak-frame w-full" src={iss_blur} alt="" />
+              </Border>
+              <figcaption className="text-center text-sm/5 italic tracking-wide ink-muted">
+                <MDX>
+                  {`The UI in browsers that support filter properties blurs elements behind it.`}
+                </MDX>
               </figcaption>
             </figure>
-            <figure className="col-start-2">
-              <Image
-                className="border-gray-03 relative z-[31] overflow-hidden rounded-sm border"
-                objectFit="contain"
-                src={iss_no_blur}
-                alt=""
-              />
+            <figure className="md:col-span-3 lg:col-span-6">
+              <Border asWrapper className="relative z-31">
+                <Image className="ak-frame w-full" src={iss_no_blur} alt="" />
+              </Border>
 
-              <figcaption>
-                <span className="mt-1 inline-block text-center text-sm italic tracking-wide text-gray-10">
-                  <MDX>
-                    {`While the UI in browsers that don’t support filters, fallbacks into a solid color.`}
-                  </MDX>
-                </span>
+              <figcaption className="text-center text-sm/5 italic tracking-wide ink-muted">
+                <MDX>
+                  {`While the UI in browsers that don’t support filters, fallbacks into a solid color.`}
+                </MDX>
               </figcaption>
             </figure>
           </div>
@@ -152,13 +145,14 @@ function IssWorkPage() {
           </MDX>
         </ProjectBand>
         <ProjectBand headline={{ bold: "03", thin: "Result" }}>
-          <figure className="mb-4">
-            <Image
-              className="border-gray-03 relative z-[31] overflow-hidden rounded-sm border"
-              objectFit="contain"
-              src={iss_full}
-              alt="Website screenshot"
-            />
+          <figure>
+            <Border asWrapper className="relative z-31">
+              <Image
+                className="ak-frame w-full"
+                src={iss_full}
+                alt="Website screenshot"
+              />
+            </Border>
           </figure>
 
           <MDX>
@@ -179,15 +173,10 @@ function IssWorkPage() {
   );
 }
 
+const page = { ...issMeta, order: 40 };
+
 export const Route = createFileRoute("/work/iss")({
   component: IssWorkPage,
-  head: () => ({
-    meta: [
-      { title: `${issMeta.name} — Igor Bedesqui` },
-      {
-        name: "description",
-        content: issMeta.description,
-      },
-    ],
-  }),
+  staticData: { page },
+  head: () => pageHead(page),
 });

@@ -9,8 +9,8 @@ const CodeAndDemoButtons = ({
   demoUrl?: string;
 }) => {
   return (
-    // -ml-2 align text to the grid instead of the button container
-    <div className="-ml-2 flex gap-2">
+    // let the button hang into the gutter.
+    <div className="-ml-2 flex h-6 items-center gap-2 text-base">
       {codeUrl && (
         <Button
           icon={<GitHubLogoIcon />}
@@ -31,5 +31,5 @@ const CodeAndDemoButtons = ({
 export default CodeAndDemoButtons;
 
 import { UnstyledLink } from "@/components/ui/primitives";
-import { Button } from "@/ui/Button";
+import { Button } from "~/routes/library/button/-button";
 import { GitHubLogoIcon, ImageIcon } from "@radix-ui/react-icons";

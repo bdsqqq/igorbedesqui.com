@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { pageHead } from "@/lib/route-catalog";
 import Container from "@/components/Container";
 import { Stage } from "@/components/Stage";
-import { Button } from "@/components/ui/Button";
+import { Button } from "~/routes/library/button/-button";
 import { CVAWithPerms } from "@/lib/CVAPermutations";
 import { ArrowRightIcon, PlusIcon } from "@radix-ui/react-icons";
 import { cn } from "@/lib/styling";
@@ -47,11 +48,9 @@ const cvaConfig = {
     },
     intent: {
       primary: [
-        "border-gray-A04",
-        "shadow-gray-A03",
-        "from-gray-A02 to-gray-A04",
-        "hover:border-gray-A08",
-        "focus-visible:border-gray-A08",
+        "ak-layer-6",
+        "hover:ak-state-8",
+        "focus-visible:ak-outline focus-visible:outline-2",
       ],
     },
   },
@@ -60,45 +59,40 @@ const cvaConfig = {
 const [, permutations] = CVAWithPerms(
   cn(
     "select-none appearance-none",
-    "relative rounded-sm px-2 py-1 inline-flex items-center gap-2 align-middle outline-none focus-within:outline-none",
+    "relative ak-layer ak-frame ak-frame-field/1 px-2 inline-flex items-center gap-2 align-middle",
     "motion-safe:duration-fast-01 motion-safe:ease-expressive-standard transition-all",
-    "border",
-    "shadow-input ",
-    "bg-gradient-to-tr",
     "active:scale-95",
-    "before:absolute before:inset-0 before:rounded before:shadow-lg before:shadow-gray-00/50 before:transition-all before:motion-safe:duration-fast-02 before:motion-safe:ease-expressive-standard",
   ),
   cvaConfig,
 );
 
-const variantsPlaceholder = replaceLeafValuesWithDots(
-  cvaConfig as unknown as Record<string, unknown>,
-);
+const variantsPlaceholder = replaceLeafValuesWithDots(cvaConfig);
+
+const demoGrid = "grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-3";
 
 function Permutations() {
   return (
-    <div className="flex items-center gap-6">
-      <div className="max-w-sm">
-        <pre className="">{JSON.stringify(variantsPlaceholder, null, 2)}</pre>
+    <div className={demoGrid}>
+      <div className="min-w-0 overflow-x-auto">
+        <pre>{JSON.stringify(variantsPlaceholder, null, 2)}</pre>
       </div>
-      <div className="h-4 w-4 text-base">
-        <ArrowRightIcon />
+      <div className="relative min-w-0">
+        <ArrowRightIcon className="absolute -top-5 left-0 size-4 rotate-90 lg:top-1 lg:-left-5 lg:rotate-0" />
+        <pre className="overflow-x-auto">
+          {JSON.stringify(permutations, null, 2)}
+        </pre>
       </div>
-      <div className="">
-        <pre>{JSON.stringify(permutations, null, 2)}</pre>
-      </div>
-      <div className="h-4 w-4 text-base">
-        <ArrowRightIcon />
-      </div>
-      <div className="flex flex-col gap-4 lg:flex-row">
+      <div className="relative grid gap-6">
+        <ArrowRightIcon className="absolute -top-5 left-0 size-4 rotate-90 lg:top-1 lg:-left-6 lg:rotate-0" />
         {permutations &&
           permutations.map((permutation) => (
             <Stage
               key={`${Object.values(permutation).join(" ")}`}
-              className=""
               title={`${Object.values(permutation).join(" ")}`}
             >
-              <Button {...permutation}>Hej do</Button>
+              <Button {...permutation} className="max-h-8 leading-8">
+                Hej do
+              </Button>
             </Stage>
           ))}
       </div>
@@ -108,13 +102,13 @@ function Permutations() {
 
 function BorderExamples() {
   return (
-    <div className="flex items-center justify-center gap-6">
+    <div className="grid snap-h-6 grid-cols-1 items-start gap-6 md:grid-cols-7 lg:grid-cols-15">
       <Border>
-        <div className="h-44 w-44 bg-gradient-to-l from-gray-A07 to-gray-A04" />
+        <div className="ak-layer ak-layer-8 ak-frame ak-frame-card/0 h-44 md:col-span-2 lg:col-span-3 bg-gradient-to-l from-(--ak-edge) to-(--ak-layer)" />
       </Border>
-      <Border asWrapper className="max-w-sm rounded">
+      <Border asWrapper className="md:col-span-5">
         <video
-          className=""
+          className="ak-frame ak-frame-cover ak-frame-start ak-frame-end w-full"
           autoPlay={false}
           controls={true}
           loop={true}
@@ -124,8 +118,12 @@ function BorderExamples() {
           <source src={reading_progress_mp4} type="video/mp4" />
         </video>
       </Border>
-      <Border asWrapper className="rounded">
-        <Image className="w-full rounded" alt="" src={manual_2} />
+      <Border asWrapper className="md:col-span-7">
+        <Image
+          className="ak-frame ak-frame-cover ak-frame-start ak-frame-end w-full"
+          alt=""
+          src={manual_2}
+        />
       </Border>
     </div>
   );
@@ -139,7 +137,7 @@ function PlayIndexPage() {
 
   return (
     <Container>
-      <div className="flex flex-col gap-16">
+      <div className="flex flex-col gap-18">
         <Band headline={{ bold: "01", thin: "Permutations" }}>
           <Permutations />
         </Band>
@@ -147,9 +145,15 @@ function PlayIndexPage() {
           <BorderExamples />
         </Band>
         <Band headline={{ bold: "03", thin: "Composition" }}>
-          <div className="flex items-center justify-center gap-8">
-            <Stage>
-              <Button onClick={toggleWalled}>Toggle lock</Button>
+          <div className={demoGrid}>
+            <Stage title="lock">
+              <Button
+                className="leading-8"
+                aria-pressed={walled}
+                onClick={toggleWalled}
+              >
+                Toggle lock
+              </Button>
             </Stage>
             <Stage title={`${!walled ? "unlocked" : "locked"}`}>
               <Lock
@@ -164,7 +168,7 @@ function PlayIndexPage() {
               >
                 <Button
                   loading={count % 2 === 0}
-                  className="font-normal"
+                  className="font-normal leading-8"
                   onClick={increment}
                   icon={<PlusIcon />}
                 >
@@ -173,7 +177,7 @@ function PlayIndexPage() {
               </Lock>
             </Stage>
             <Stage title={"count"}>
-              <span className="block w-12 text-center">{count}</span>
+              <span className="block leading-8">{count}</span>
             </Stage>
           </div>
         </Band>
@@ -182,15 +186,13 @@ function PlayIndexPage() {
   );
 }
 
+const page = {
+  name: "Play",
+  description: "Interactive experiments and component explorations.",
+};
+
 export const Route = createFileRoute("/play/")({
   component: PlayIndexPage,
-  head: () => ({
-    meta: [
-      { title: "Play — Igor Bedesqui" },
-      {
-        name: "description",
-        content: "Interactive experiments and component explorations.",
-      },
-    ],
-  }),
+  staticData: { page },
+  head: () => pageHead(page),
 });
