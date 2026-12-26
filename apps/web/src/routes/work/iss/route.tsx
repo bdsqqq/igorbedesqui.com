@@ -69,7 +69,7 @@ function IssWorkPage() {
           (In space, probably, don’t tell anyone)
         </p>
       </HeroBand>
-      <div className="mb-16" />
+      <div className="mb-18" />
 
       <ProjectLayout projMeta={issMeta} nextProjMeta={nextFromIss}>
         <ProjectBand headline={{ bold: "01", thin: "Why?" }}>
@@ -83,7 +83,7 @@ function IssWorkPage() {
           <MDX
             components={{
               h4: ({ children }) => (
-                <h4 className="mb-4 text-xl font-bold">{children}</h4>
+                <h4 className="text-xl font-bold">{children}</h4>
               ),
               del: ({ children }) => (
                 <del className="ink-faint">{children}</del>
@@ -117,23 +117,23 @@ function IssWorkPage() {
               To keep the experience I wanted for users with cutting-edge browsers without sacrificing the experience for anyone, I leveraged the "@supports" media query to make the blur effect an incremental enhancement.
             `}
           </MDX>
-          <div className="my-2 grid grid-cols-2 gap-2">
-            <figure className="col-start-1">
+          <div className="grid grid-cols-2 gap-6 md:grid-cols-5 lg:grid-cols-11">
+            <figure className="md:col-span-2 lg:col-span-5">
               <Border asWrapper className="relative z-31">
                 <Image className="ak-frame w-full" src={iss_blur} alt="" />
               </Border>
-              <figcaption className="text-center text-sm italic tracking-wide ink-muted">
+              <figcaption className="text-center text-sm/5 italic tracking-wide ink-muted">
                 <MDX>
                   {`The UI in browsers that support filter properties blurs elements behind it.`}
                 </MDX>
               </figcaption>
             </figure>
-            <figure className="col-start-2">
+            <figure className="md:col-span-3 lg:col-span-6">
               <Border asWrapper className="relative z-31">
                 <Image className="ak-frame w-full" src={iss_no_blur} alt="" />
               </Border>
 
-              <figcaption className="text-center text-sm italic tracking-wide ink-muted">
+              <figcaption className="text-center text-sm/5 italic tracking-wide ink-muted">
                 <MDX>
                   {`While the UI in browsers that don’t support filters, fallbacks into a solid color.`}
                 </MDX>
@@ -145,7 +145,7 @@ function IssWorkPage() {
           </MDX>
         </ProjectBand>
         <ProjectBand headline={{ bold: "03", thin: "Result" }}>
-          <figure className="mb-4">
+          <figure>
             <Border asWrapper className="relative z-31">
               <Image
                 className="ak-frame w-full"

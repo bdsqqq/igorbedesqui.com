@@ -37,20 +37,22 @@ export function WorkRow({
 }) {
   const content = (
     <>
-      <Heading className="inline-block font-bold">
-        {entry.site ? (
-          <StyledLink href={entry.site}>{entry.name}</StyledLink>
-        ) : (
-          entry.name
-        )}
-      </Heading>{" "}
-      <span className="text-bold inline-block transform text-end text-xs tracking-tighter ink-base transition-all duration-moderate-01 ease-productive-standard group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100 md:-translate-x-4 md:opacity-0">
-        {entry.date}
-      </span>
+      <header>
+        <Heading className="inline font-bold">
+          {entry.site ? (
+            <StyledLink href={entry.site}>{entry.name}</StyledLink>
+          ) : (
+            entry.name
+          )}
+        </Heading>{" "}
+        <span className="text-bold inline-block transform text-end text-xs tracking-tighter ink-base transition-all duration-moderate-01 ease-productive-standard group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100 md:-translate-x-4 md:opacity-0">
+          {entry.date}
+        </span>
+      </header>
       <p>{entry.description}</p>
     </>
   );
-  const row = cn(contentListRow, className);
+  const row = cn(contentListRow, "type-stack", className);
   return entry.href ? (
     <UnstyledLink className={row} href={entry.href}>
       {content}

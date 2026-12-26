@@ -46,15 +46,17 @@
   --font-sans: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --font-mono: "Geist Mono Variable", "Geist Mono", "SF Mono", Menlo, monospace;
 
-  /* multiples of 8px, so text stays on the grid overlay's rows. */
+  /* body text takes one row; display sizes take two. */
   --text-sm--line-height: calc(1.5 / 0.875);
   --text-lg--line-height: calc(1.5 / 1.125);
-  --text-xl--line-height: calc(2 / 1.25);
-  --text-3xl--line-height: calc(2.5 / 1.875);
+  --text-xl--line-height: calc(1.5 / 1.25);
+  --text-2xl--line-height: 1;
+  --text-3xl--line-height: calc(3 / 1.875);
+  --text-4xl--line-height: calc(3 / 2.25);
 
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
-  --breakpoint-lg: 64rem;
+  --breakpoint-lg: 72rem;
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 96rem;
 
@@ -129,19 +131,49 @@
   color: inherit;
 }
 
+@utility page-grid {
+  --columns: 4;
+  @variant md {
+    --columns: 8;
+  }
+  @variant lg {
+    --columns: 16;
+  }
+
+  width: 100%;
+  max-width: min(48rlh, round(down, 100%, var(--columns) * 1rlh));
+  margin-inline: auto;
+}
+
 /* rounds a content-sized height up to the spacing scale, so what follows stays
    on the grid. browsers without calc-size() keep the natural height. */
 @utility snap-h-* {
   height: calc-size(auto, round(up, size, --spacing(--value(integer))));
 }
 
-/* moves text so its baseline, not its line box, lands on an 8px row. 0.375em is
-   how far ibm plex serif's baseline sits below the middle of a line; geist mono
-   in pre sets its own. */
-@utility snap-baseline {
-  --_baseline: calc(0.5lh + var(--baseline-offset, 0.375em));
-  position: relative;
-  top: calc(round(var(--_baseline), --spacing(2)) - var(--_baseline));
+@utility type-block {
+  @apply snap-h-6 content-center;
+  text-box: trim-both cap alphabetic;
+}
+
+@utility type-stack {
+  @apply flex flex-col justify-center gap-2 snap-h-6;
+
+  & > :where(h1, h2, h3, h4, h5, h6, p, span, header, figcaption, ol, ul) {
+    text-box: trim-both cap alphabetic;
+  }
+}
+
+@utility type-flow {
+  @apply flex flex-col gap-6;
+
+  & > br {
+    display: none;
+  }
+
+  & > :where(h1, h2, h3, h4, h5, h6, p, blockquote, ol, ul) {
+    @apply type-block;
+  }
 }
 
 /* replaces ak-ink-*, whose contrast floor keeps muted too close to base. */
@@ -228,19 +260,8 @@
     }
   }
 
-  main :where(p, h1, h2, h3, h4, h5, h6, li, figcaption, pre) {
-    @apply snap-baseline;
-  }
-
-  main pre {
-    --baseline-offset: 0.355em;
-  }
-
-  /* the outer element already moved it. */
-  main
-    :where(p, h1, h2, h3, h4, h5, h6, li, figcaption, .snap-baseline)
-    :where(p, h1, h2, h3, h4, h5, h6, li, figcaption, pre) {
-    top: 0;
+  figure:has(> figcaption) {
+    @apply type-stack justify-start;
   }
 
   /* Prose stuff */
@@ -263,11 +284,11 @@
   }
 
   .prose h1 {
-    @apply mb-8 text-2xl;
+    @apply text-2xl;
   }
 
   .prose h2 {
-    @apply mb-6 text-lg font-bold;
+    @apply text-lg font-bold;
   }
 
   .prose h3,

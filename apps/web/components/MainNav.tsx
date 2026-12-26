@@ -65,8 +65,8 @@ export function MainNavView({
   return (
     <nav
       className={cn(
-        "relative z-aboveVignette flex w-full items-start justify-start p-8 md:mx-auto md:px-16",
-        backable && "justify-between",
+        "relative z-aboveVignette page-grid flex items-start justify-start px-3 py-9",
+        backable && "justify-between pt-6 pb-12",
         className,
       )}
       {...props}
@@ -77,14 +77,14 @@ export function MainNavView({
           aria-label={backMessage === "" ? "Back" : undefined}
           {...backLinkProps}
           className={cn(
-            "group snap-baseline -mx-4 flex translate-x-0 transform cursor-pointer select-none items-center gap-1 px-4 pb-0 text-xl ink-base duration-moderate-01 ease-productive-standard hover:-translate-x-2 hover:ink-strong focus:-translate-x-2 focus:ink-strong motion-safe:transition-all",
+            "group -mx-3 flex translate-x-0 transform cursor-pointer select-none items-center gap-1 px-3 pb-0 text-xl ink-base duration-moderate-01 ease-productive-standard hover:-translate-x-2 hover:ink-strong focus:-translate-x-2 focus:ink-strong motion-safe:transition-all",
             backLinkProps?.className,
           )}
         >
           <span className="shrink-0 translate-y-px">
             {anchor === "/" ? <PinLeftIcon /> : <ArrowLeftIcon />}
           </span>
-          <span className="ml-1 opacity-[0.01] duration-fast-02 ease-productive-standard group-hover:opacity-100 group-focus:opacity-100 motion-safe:transition-opacity">
+          <span className="type-block ml-1 opacity-[0.01] duration-fast-02 ease-productive-standard group-hover:opacity-100 group-focus:opacity-100 motion-safe:transition-opacity">
             {backMessage ?? "Back"}
           </span>
         </UnstyledLink>

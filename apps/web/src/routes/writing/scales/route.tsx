@@ -36,10 +36,10 @@ function Scales() {
         </p>
       </Band>
       <ScalesFeature>
-        <Band headline={{ bold: "01", thin: "Title" }}>
+        <Band className="snap-h-6" headline={{ bold: "01", thin: "Title" }}>
           <ScalesInputs />
         </Band>
-        <Band gridless options={{ padding: "none" }} id="results">
+        <Band gridless className="snap-h-6" id="results">
           <ScalesResults />
         </Band>
       </ScalesFeature>

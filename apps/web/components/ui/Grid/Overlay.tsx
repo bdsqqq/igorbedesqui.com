@@ -31,34 +31,35 @@ export const Overlay = () => {
         style={{
           backgroundColor:
             "color-mix(in oklab, var(--ak-text) 1%, transparent)",
-          // 8px rows; every third is stronger and marks a line of body text.
-          backgroundImage: [10, 4]
-            .map(
-              (strength) =>
-                `linear-gradient(color-mix(in oklab, var(--ak-text) ${strength}%, transparent) 1px, transparent 1px)`,
-            )
-            .join(", "),
-          backgroundSize: "100% 1rlh, 100% calc(1rlh / 3)",
+          backgroundImage: `linear-gradient(
+            color-mix(in oklab, var(--ak-text) 8%, transparent) 1px,
+            transparent 1px calc((1rlh - 1rem) / 2),
+            color-mix(in oklab, var(--ak-text) 4%, transparent) 0 calc((1rlh + 1rem) / 2),
+            transparent 0
+          )`,
+          backgroundSize: "100% 1rlh",
         }}
       >
         <div
-          className={cn(
-            grid({ mode: "narrow" }),
-            "h-full w-full px-4 md:px-16",
-          )}
+          className={cn(grid({ mode: "narrow" }), "page-grid h-full")}
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, color-mix(in oklab, var(--ak-text) 4%, transparent) 1px, transparent 1px)",
+            backgroundSize: "1rlh 100%",
+          }}
         >
           {Array.from({ length: 16 }, (_, index) => (
             <div
               key={index}
               className={cn(
-                "hidden border-x",
+                "hidden",
                 index < 4 && "block",
                 index < 8 && "md:block",
                 index < 16 && "lg:block",
               )}
               style={{
-                borderColor:
-                  "color-mix(in oklab, var(--ak-text) 8%, transparent)",
+                boxShadow:
+                  "inset 1px 0 color-mix(in oklab, var(--ak-text) 8%, transparent), inset -1px 0 color-mix(in oklab, var(--ak-text) 8%, transparent)",
                 backgroundColor:
                   "color-mix(in oklab, var(--ak-text) 4%, transparent)",
               }}

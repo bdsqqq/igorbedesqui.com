@@ -33,21 +33,17 @@ export const Stage = ({
   return (
     <div
       className={cn(
-        "ak-layer ak-layer-darken-2 ak-frame ak-frame-p-card relative isolate flex snap-h-4 min-w-0 flex-col overflow-visible",
+        "ak-layer ak-layer-darken-2 ak-frame ak-frame-p-card relative isolate -ml-3 px-3 flex snap-h-6 min-w-0 flex-col overflow-visible",
         stageVariants({ ...options }),
         className,
       )}
       {...rest}
     >
-      {title && (
-        <div className="ak-frame ak-frame-cover ak-frame-start px-4 py-1 text-xs ink-muted">
-          {title}
-        </div>
-      )}
+      {title && <div className="-mt-4 py-1 text-xs ink-muted">{title}</div>}
       <div
         className={cn(
-          "grid w-full flex-1 auto-rows-[minmax(2rem,auto)] content-start place-items-center",
-          title && "pt-4",
+          "grid w-full flex-1 auto-rows-[minmax(2rem,auto)] content-start items-center justify-items-start [&>button]:-ml-2 [&>button]:px-2",
+          title && "pt-5",
         )}
       >
         {children}

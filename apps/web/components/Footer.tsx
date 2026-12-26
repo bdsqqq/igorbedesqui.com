@@ -1,6 +1,6 @@
 const Footer = () => {
   return (
-    <div className="relative z-aboveVignette w-full px-8 md:px-16">
+    <div className="relative z-aboveVignette page-grid px-3">
       <div className="mx-auto w-full md:max-w-7xl">
         <div
           className="col-span-16 -mb-px h-px w-full"
@@ -16,13 +16,13 @@ const Footer = () => {
               md: 8,
               sm: 4,
             })(),
-            "py-8",
+            "py-6",
           )}
         >
           {/* <div className="grid grid-cols-2 gap-y-8 gap-x-2 md:grid-cols-3 lg:grid-cols-4"> */}
           {/* <Separator className="col-span-16 my-8 w-11" /> */}
 
-          <div className="col-span-2 col-start-1 snap-baseline md:col-span-4">
+          <div className="type-block self-start col-span-2 col-start-1 md:col-span-4">
             <StyledLink className="no-underline" href="/">
               Igor Bedesqui
             </StyledLink>
@@ -80,7 +80,7 @@ const Footer = () => {
               </ul>
             </div> */}
 
-          <div className="col-span-2 snap-baseline md:col-span-4 md:col-end-9 lg:col-span-8 lg:col-end-17">
+          <div className="col-span-2 md:col-span-4 md:col-end-9 lg:col-span-8 lg:col-end-17">
             <FireChicken />
           </div>
           <div />

@@ -33,7 +33,7 @@ export function ButtonPageContent({ source }: { source: string }) {
   return (
     <Container backable backAnchor="library">
       <Band gridless id="">
-        <div className={cn(grid(), "gap-y-8")}>
+        <div className={cn(grid(), "gap-y-6")}>
           <div
             className={
               "col-start-1 col-end-5 md:col-start-2 md:col-end-8 lg:col-start-2 lg:col-end-9"
@@ -42,9 +42,9 @@ export function ButtonPageContent({ source }: { source: string }) {
             <ButtonContent />
           </div>
 
-          <section className="col-start-1 col-end-5 md:col-start-2 md:col-end-8 lg:col-start-3 lg:col-end-15">
+          <section className="col-start-1 col-end-5 snap-h-6 pt-2 md:col-start-2 md:col-end-8 lg:col-start-3 lg:col-end-15">
             <ButtonPermutations />
-            <div className="flex flex-wrap text-base/8 snap-baseline">
+            <div className="mt-5 grid grid-cols-2 justify-items-start gap-x-6 gap-y-4 text-base/8 md:mt-7 lg:grid-cols-4">
               <Button
                 loading
                 icon={{
@@ -179,13 +179,15 @@ ${source}
 
               return (
                 <div key={`${usage.title}-usage-fragment`}>
-                  <MDX>
-                    {`
+                  <header className="type-stack">
+                    <MDX>
+                      {`
                     ### ${usage.title}
 
                     ${usage.description ? usage.description : ""}
                     `}
-                  </MDX>
+                    </MDX>
+                  </header>
                   <div
                     className={cn(
                       subGrid({
@@ -195,7 +197,7 @@ ${source}
                       })({ mode: "narrow" }),
                     )}
                   >
-                    <div className="col-start-1 col-end-5 snap-h-4 md:col-start-1 md:col-end-5 lg:col-start-1 lg:col-end-8">
+                    <div className="col-start-1 col-end-5 snap-h-6 md:col-start-1 md:col-end-5 lg:col-start-1 lg:col-end-8">
                       <MDX>
                         {`
                     \`\`\` jsx
@@ -207,7 +209,7 @@ ${source}
                     <div
                       className={cn(
                         "col-start-1 col-end-5 md:col-start-5 md:col-end-9 lg:col-start-8 lg:col-end-13",
-                        "grid place-items-center text-base/8 snap-baseline",
+                        "grid place-items-start text-base/8 pt-5 pb-5 md:pb-0",
                       )}
                     >
                       {usage.code}
@@ -225,7 +227,7 @@ ${source}
 
 function ButtonContent() {
   return (
-    <section className="prose space-y-4">
+    <section className="prose type-stack">
       <MDX>
         {`
 # The last Button primitive
@@ -331,23 +333,21 @@ const usages = [
 
 const ButtonPermutations = () => {
   return (
-    <div className="flex min-w-0 flex-wrap items-center gap-6">
-      <div className="snap-h-4 min-w-0 max-w-full">
-        <pre className="ak-layer ak-layer-darken-3 ak-frame ak-frame-card/2 overflow-x-auto text-sm">
+    <div className="grid min-w-0 items-start gap-6 md:grid-cols-2">
+      <div className="-ml-3 min-w-0">
+        <pre className="ak-layer ak-layer-darken-3 ak-frame ak-frame-card overflow-x-auto px-3 py-4 text-sm">
           {JSON.stringify(buttonPermutations, null, 2)}
         </pre>
       </div>
-      <div className="h-4 w-4 text-base">
-        <ArrowRightIcon />
-      </div>
-      <div className="flex flex-col gap-4 lg:flex-row">
+      <div className="relative grid gap-6 pt-2 md:pt-4">
+        <ArrowRightIcon className="absolute -top-5 left-0 size-4 rotate-90 md:top-5 md:-left-6 md:rotate-0" />
         {buttonPermutations &&
           buttonPermutations.map((permutation) => (
             <Stage
               key={`${Object.values(permutation).join(" ")}`}
               title={`${Object.values(permutation).join(" ")}`}
             >
-              <Button {...permutation} className="leading-8 snap-baseline">
+              <Button {...permutation} className="leading-8">
                 Hej do
               </Button>
             </Stage>

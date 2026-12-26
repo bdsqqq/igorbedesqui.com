@@ -30,7 +30,7 @@ function FarAwaySlots_PretendNavBar() {
   return (
     <nav
       className={cn(
-        "ak-layer ak-layer-lighten-6 ak-frame ak-frame-cover ak-frame-start ak-frame-p-2 flex flex-wrap justify-between",
+        "ak-layer ak-layer-lighten-6 ak-frame ak-frame-cover ak-frame-start ak-frame-p-2 px-1 flex flex-wrap justify-between",
         gap,
       )}
     >
@@ -65,7 +65,7 @@ function FarAwaySlots_PretendMain() {
         <Button>action from main</Button>
       </InPortalPretendNavbar>
       <TabProvider defaultSelectedId={`${tabId}-0`}>
-        <div className="ak-frame ak-frame-cover ak-frame-end ak-frame-p-2 flex min-w-0 flex-col gap-2">
+        <div className="ak-frame ak-frame-cover ak-frame-end ak-frame-p-2 px-1 flex min-w-0 flex-col gap-2">
           <TabList
             aria-label="Main tabs"
             render={<ButtonGroup />}
@@ -122,7 +122,7 @@ function FarAwaySlots_PretendTab({ id }: { id: string }) {
               </Tab>
             ))}
           </TabList>
-          <div className="flex flex-col pt-2">
+          <div className="flex flex-col pt-3 leading-6 pb-3">
             <span>tab: {id}</span>
 
             {Array.from({ length: subTabsAmmount }).map((_, i) => (
@@ -153,7 +153,7 @@ function FarAwaySlots_PretendSubTab({ id }: { id: string }) {
 
 export const PortalShowcase_FarAwaySlots = () => {
   return (
-    <div className="ak-layer ak-layer-lighten-3 ak-frame ak-frame-card/2 ak-frame-ring ak-edge-10 flex w-full min-w-0 flex-col gap-2">
+    <div className="ak-layer ak-layer-lighten-3 ak-frame ak-frame-card/2 ak-frame-ring ak-edge-10 -mx-3 flex min-w-0 flex-col gap-6">
       <FarAwaySlots_PretendNavBar />
       <FarAwaySlots_PretendMain />
     </div>
@@ -169,7 +169,7 @@ function PortalShowcase_Multiplexer_content() {
 
   return (
     <>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-4">
         <Button onClick={increment}>+1</Button>
         <Button
           aria-pressed={portalDestination === "out-1"}
@@ -190,7 +190,7 @@ function PortalShowcase_Multiplexer_content() {
           Move to nowhere
         </Button>
 
-        <div className="ak-layer ak-frame ak-frame-field/1 ak-frame-border -ak-frame-m-px ak-edge-primary ak-edge-raw grid place-items-center border-dashed px-2">
+        <div className="ak-layer ak-frame ak-frame-field/1 ak-frame-border -ak-frame-m-px ak-edge-primary ak-edge-raw grid min-h-[calc(2rem+2px)] place-items-center border-dashed px-2">
           <span className="leading-none">in-a: {count}</span>
           <InPortal
             name={`multiplexer-content`}
@@ -207,7 +207,7 @@ function PortalShowcase_Multiplexer_content() {
 function PortalShowcase_MultiPlexer_out() {
   const outputRef = useOutPortal<HTMLFormElement>("out-1");
   return (
-    <div className="grid w-full grid-cols-2 gap-2">
+    <div className="grid w-full grid-cols-2 gap-6">
       <form
         ref={outputRef}
         className="ak-layer ak-frame ak-frame-card/0 ak-frame-border -ak-frame-m-px ak-edge-[#f00] ak-edge-raw grid h-[calc(6rem+2px)] place-items-center border-dashed"
@@ -222,7 +222,7 @@ function PortalShowcase_MultiPlexer_out() {
 
 export function PortalShowcase_Multiplexer() {
   return (
-    <div className="flex w-full flex-col items-center justify-center gap-4">
+    <div className="mt-2 flex w-full flex-col gap-8">
       <PortalShowcase_Multiplexer_content />
       <PortalShowcase_MultiPlexer_out />
     </div>
@@ -233,8 +233,8 @@ export function PortalShowcase_dynamicOut() {
   const [showOut, setShowOut] = React.useState(false);
 
   return (
-    <div className="flex w-full flex-col items-center justify-center gap-4">
-      <div className="flex flex-col gap-2">
+    <div className="flex w-full flex-col items-start gap-4">
+      <div className="flex flex-col gap-4">
         <Button onClick={() => setShowOut(true)}>Show out</Button>
         <Button onClick={() => setShowOut(false)}>Hide out</Button>
       </div>

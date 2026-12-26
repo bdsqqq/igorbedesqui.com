@@ -51,7 +51,7 @@ function WasmGifWorkPage() {
       >
         <MDX>{`**Fast** and **secure** gif making.`}</MDX>
       </HeroBand>
-      <div className="mb-16" />
+      <div className="mb-18" />
 
       <ProjectLayout projMeta={wasmGifMeta} nextProjMeta={nextFromWasmgif}>
         <ProjectBand headline={{ bold: "01", thin: "Why?" }}>

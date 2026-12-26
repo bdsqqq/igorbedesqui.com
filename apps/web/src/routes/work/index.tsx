@@ -23,10 +23,10 @@ function WorkIndexPage() {
       <Band gridless id="01">
         <div className={grid()}>
           <div className="col-span-full">
-            <ContentList className="-mx-4 grid grid-cols-4 md:grid-cols-8 lg:grid-cols-16">
+            <ContentList className="-mx-3 -my-3 grid grid-cols-4 md:grid-cols-8 lg:grid-cols-16">
               {work.map((entry) => (
                 <li className="col-span-4 lg:col-span-8" key={entry.name}>
-                  <WorkRow entry={entry} heading="h2" className="px-4" />
+                  <WorkRow entry={entry} heading="h2" className="px-3" />
                 </li>
               ))}
             </ContentList>

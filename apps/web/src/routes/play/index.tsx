@@ -68,33 +68,29 @@ const [, permutations] = CVAWithPerms(
 
 const variantsPlaceholder = replaceLeafValuesWithDots(cvaConfig);
 
+const demoGrid = "grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-3";
+
 function Permutations() {
   return (
-    <div className="flex min-w-0 flex-wrap items-center gap-6">
-      <div className="snap-h-4 min-w-0 max-w-sm overflow-x-auto">
+    <div className={demoGrid}>
+      <div className="min-w-0 overflow-x-auto">
         <pre>{JSON.stringify(variantsPlaceholder, null, 2)}</pre>
       </div>
-      <div className="h-4 w-4 text-base">
-        <ArrowRightIcon />
+      <div className="relative min-w-0">
+        <ArrowRightIcon className="absolute -top-5 left-0 size-4 rotate-90 lg:top-1 lg:-left-5 lg:rotate-0" />
+        <pre className="overflow-x-auto">
+          {JSON.stringify(permutations, null, 2)}
+        </pre>
       </div>
-      <div className="snap-h-4 min-w-0 max-w-full overflow-x-auto">
-        <pre>{JSON.stringify(permutations, null, 2)}</pre>
-      </div>
-      <div className="h-4 w-4 text-base">
-        <ArrowRightIcon />
-      </div>
-      <div className="flex flex-col gap-4 lg:flex-row">
+      <div className="relative grid gap-6">
+        <ArrowRightIcon className="absolute -top-5 left-0 size-4 rotate-90 lg:top-1 lg:-left-6 lg:rotate-0" />
         {permutations &&
           permutations.map((permutation) => (
             <Stage
               key={`${Object.values(permutation).join(" ")}`}
-              className=""
               title={`${Object.values(permutation).join(" ")}`}
             >
-              <Button
-                {...permutation}
-                className="max-h-8 leading-8 snap-baseline"
-              >
+              <Button {...permutation} className="max-h-8 leading-8">
                 Hej do
               </Button>
             </Stage>
@@ -106,13 +102,13 @@ function Permutations() {
 
 function BorderExamples() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-6">
+    <div className="grid snap-h-6 grid-cols-1 items-start gap-6 md:grid-cols-7 lg:grid-cols-15">
       <Border>
-        <div className="ak-layer ak-layer-8 ak-frame ak-frame-card/0 h-44 w-44 bg-gradient-to-l from-(--ak-edge) to-(--ak-layer)" />
+        <div className="ak-layer ak-layer-8 ak-frame ak-frame-card/0 h-44 md:col-span-2 lg:col-span-3 bg-gradient-to-l from-(--ak-edge) to-(--ak-layer)" />
       </Border>
-      <Border asWrapper className="max-w-sm">
+      <Border asWrapper className="md:col-span-5">
         <video
-          className="ak-frame ak-frame-cover ak-frame-start ak-frame-end"
+          className="ak-frame ak-frame-cover ak-frame-start ak-frame-end w-full"
           autoPlay={false}
           controls={true}
           loop={true}
@@ -122,7 +118,7 @@ function BorderExamples() {
           <source src={reading_progress_mp4} type="video/mp4" />
         </video>
       </Border>
-      <Border asWrapper>
+      <Border asWrapper className="md:col-span-7">
         <Image
           className="ak-frame ak-frame-cover ak-frame-start ak-frame-end w-full"
           alt=""
@@ -141,7 +137,7 @@ function PlayIndexPage() {
 
   return (
     <Container>
-      <div className="flex flex-col gap-16">
+      <div className="flex flex-col gap-18">
         <Band headline={{ bold: "01", thin: "Permutations" }}>
           <Permutations />
         </Band>
@@ -149,10 +145,10 @@ function PlayIndexPage() {
           <BorderExamples />
         </Band>
         <Band headline={{ bold: "03", thin: "Composition" }}>
-          <div className="flex w-full flex-wrap items-center justify-center gap-8">
-            <Stage>
+          <div className={demoGrid}>
+            <Stage title="lock">
               <Button
-                className="leading-8 snap-baseline"
+                className="leading-8"
                 aria-pressed={walled}
                 onClick={toggleWalled}
               >
@@ -172,7 +168,7 @@ function PlayIndexPage() {
               >
                 <Button
                   loading={count % 2 === 0}
-                  className="font-normal leading-8 snap-baseline"
+                  className="font-normal leading-8"
                   onClick={increment}
                   icon={<PlusIcon />}
                 >
@@ -181,9 +177,7 @@ function PlayIndexPage() {
               </Lock>
             </Stage>
             <Stage title={"count"}>
-              <span className="block w-12 text-center leading-8 snap-baseline">
-                {count}
-              </span>
+              <span className="block leading-8">{count}</span>
             </Stage>
           </div>
         </Band>

@@ -24,9 +24,9 @@ function LibraryPage() {
     <Container backable>
       <Band gridless id="">
         <div className={cn(grid(), "gap-y-6")}>
-          <div className="col-span-full md:col-start-2 md:col-end-8 lg:col-start-2 lg:col-end-10">
+          <div className="type-stack col-span-full md:col-start-2 md:col-end-8 lg:col-start-2 lg:col-end-10">
             <h1 className="font-semibold">Library</h1>
-            <p className="mt-2 ink-base">
+            <p className="ink-base">
               Component experiments, primitives, and notes.
             </p>
           </div>

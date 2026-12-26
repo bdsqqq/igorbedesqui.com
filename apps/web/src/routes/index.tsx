@@ -29,19 +29,14 @@ function Home() {
   const work = useWorkEntries().slice(0, 4);
   return (
     <Container key="index">
-      <div className="flex flex-col gap-20">
+      <div className="flex flex-col gap-18">
         <Band gridless id="">
-          <div className={cn(grid({ mode: "narrow" }), "mt-32")}>
-            <div className="col-span-full md:col-start-2 md:col-end-7 lg:col-start-5 lg:col-end-12">
-              <br />
+          <div className={cn(grid({ mode: "narrow" }), "mt-36")}>
+            <div className="type-stack col-span-full md:col-start-2 md:col-end-7 lg:col-start-5 lg:col-end-12">
+              <span className="text-base ink-base">Igor Bedesqui</span>
               <h1 className="text-2xl ink-strong">
-                <span className="col-span-full text-base ink-base">
-                  Igor Bedesqui
-                </span>
-                <p>
-                  Crafting web experiences with care. Exploring design, UX, and
-                  interactivity.
-                </p>
+                Crafting web experiences with care. Exploring design, UX, and
+                interactivity.
               </h1>
 
               <p>
@@ -72,9 +67,9 @@ function Home() {
             narrow: true,
           }}
         >
-          <div className={subGrid()({ mode: "narrow" })}>
+          <div className={subGrid({ lg: 12 })({ mode: "narrow" })}>
             <div className="col-span-full md:col-span-5 lg:col-span-6">
-              <ContentList className="-mx-2 -mt-4">
+              <ContentList className="-mx-2 -mt-3 mb-3">
                 {work.map((entry) => (
                   <li key={entry.name}>
                     <WorkRow entry={entry} heading="h3" />
@@ -87,20 +82,20 @@ function Home() {
             </div>
 
             <div className="col-span-full lg:col-start-8 lg:col-end-12">
-              <h2 className="mt-6 font-bold md:mt-10 lg:mt-0">Writing</h2>
-              <div className="mt-2">
-                <ContentList className="-m-2">
+              <h2 className="mt-6 font-bold md:mt-12 lg:mt-0">Writing</h2>
+              <div className="mt-6">
+                <ContentList className="-mx-2 -my-3">
                   {writingPieces.map((piece) => (
-                    <li key={piece.href} className="leading-none">
+                    <li key={piece.href}>
                       <UnstyledLink
-                        className={cn(contentListRow, "py-2 leading-none")}
+                        className={cn(contentListRow, "block type-block")}
                         href={piece.href}
                       >
                         <h3 className="inline">{piece.name}</h3>
                         {piece.description.length > 0 && (
                           <>
                             <span>{" — "}</span>
-                            <p className="inline text-xs leading-none">
+                            <p className="inline text-xs">
                               {piece.description}
                             </p>
                           </>
@@ -120,37 +115,36 @@ function Home() {
             narrow: true,
           }}
         >
-          <div className={subGrid()({ mode: "narrow" })}>
-            <div className="col-span-4 col-start-1 row-start-1 -mt-6 snap-baseline">
-              <span className="text-xs font-bold tracking-tighter ink-faint">
-                Last updated on <time>06 Oct 2023</time>
-              </span>
-            </div>
-            <div className="col-span-6 col-start-1 row-start-1 flex flex-col gap-y-4 lg:col-end-10">
-              <p>
-                <Blur className="[&_strong]:ink-faint [&_strong]:transition-colors [&_strong]:duration-moderate-02 [&_strong]:ease-productive-standard">
-                  Trying my hardest to heal my declining mental health,{" "}
-                  <strong className="font-normal ink-strong group-hover/blur:ink-strong group-focus/blur:ink-strong">
-                    one
-                  </strong>{" "}
-                  <del>small</del>{" "}
-                  <strong className="font-normal ink-strong group-hover/blur:ink-strong group-focus/blur:ink-strong">
-                    win at a time
-                  </strong>
-                  ,{" "}
-                  <strong className="font-normal ink-strong group-hover/blur:ink-strong group-focus/blur:ink-strong">
-                    every single day
-                  </strong>
-                  .
-                </Blur>{" "}
-                Figuring out how to balance all the aspects of my life without
-                neglecting any of them.{" "}
-                <Blur className="[&_strong]:ink-faint [&_strong]:transition-colors [&_strong]:duration-moderate-02 [&_strong]:ease-productive-standard">
-                  Instead of hyper-focusing on a single one and neglecting
-                  everything else as I usually do...
-                </Blur>
-              </p>
-
+          <div className={subGrid({ lg: 12 })({ mode: "narrow" })}>
+            <div className="type-flow col-span-full -mt-6 md:col-span-6 lg:col-span-9">
+              <div className="type-stack">
+                <span className="block text-xs/6 font-bold tracking-tighter ink-faint">
+                  Last updated on <time>06 Oct 2023</time>
+                </span>
+                <p>
+                  <Blur className="[&_strong]:ink-faint [&_strong]:transition-colors [&_strong]:duration-moderate-02 [&_strong]:ease-productive-standard">
+                    Trying my hardest to heal my declining mental health,{" "}
+                    <strong className="font-normal ink-strong group-hover/blur:ink-strong group-focus/blur:ink-strong">
+                      one
+                    </strong>{" "}
+                    <del>small</del>{" "}
+                    <strong className="font-normal ink-strong group-hover/blur:ink-strong group-focus/blur:ink-strong">
+                      win at a time
+                    </strong>
+                    ,{" "}
+                    <strong className="font-normal ink-strong group-hover/blur:ink-strong group-focus/blur:ink-strong">
+                      every single day
+                    </strong>
+                    .
+                  </Blur>{" "}
+                  Figuring out how to balance all the aspects of my life without
+                  neglecting any of them.{" "}
+                  <Blur className="[&_strong]:ink-faint [&_strong]:transition-colors [&_strong]:duration-moderate-02 [&_strong]:ease-productive-standard">
+                    Instead of hyper-focusing on a single one and neglecting
+                    everything else as I usually do...
+                  </Blur>
+                </p>
+              </div>
               <p>
                 Now,{" "}
                 <strong className="font-bold ink-strong">

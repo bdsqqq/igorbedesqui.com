@@ -73,22 +73,22 @@ function HeroBand({
       <div
         className={cn(
           grid({ mode: "narrow" }),
-          "relative min-h-[round(40vh,1rem)] w-full",
+          "relative min-h-[round(40vh,2rlh)] w-full",
         )}
       >
         {visual !== null && visual !== undefined && visual !== false && (
-          <div className="absolute col-span-full col-start-2 row-start-1 my-0 -ml-4 h-full w-full md:col-start-3 lg:col-start-5 lg:col-end-16">
+          <div className="absolute col-span-full col-start-2 row-start-1 my-0 -ml-3 h-full w-full md:col-start-3 lg:col-start-5 lg:col-end-16">
             <div className="absolute h-full w-full overflow-hidden">
               {visual}
               <div className="bg-canvas absolute top-0 h-full w-full opacity-75" />
             </div>
           </div>
         )}
-        <div className="relative col-span-full row-start-1 flex min-h-[round(40vh,1rem)] items-center md:col-end-7 lg:col-start-2 lg:col-end-13">
-          {/* centered, so an odd number of 8px rows would land it between lines. */}
-          <div className="snap-h-4 mb-4 text-3xl uppercase tracking-tight md:text-4xl">
+        <div className="relative col-span-full row-start-1 flex min-h-[round(40vh,2rlh)] items-center md:col-end-7 lg:col-start-2 lg:col-end-13">
+          {/* keep both heights even in rows so centering preserves the grid. */}
+          <div className="type-stack snap-h-12 text-3xl uppercase tracking-tight md:text-4xl">
             <h1 {...headingProps}>{children}</h1>
-            {actions && <div className="mt-6">{actions}</div>}
+            {actions && <div>{actions}</div>}
           </div>
         </div>
       </div>

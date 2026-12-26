@@ -29,7 +29,7 @@ export const shadowBorderStyles = "relative ak-frame [:where(&)]:ak-frame-ring";
 
 // max-h-none!: Image caps its height inline, which would undo the snap.
 const wrapperStyles =
-  "block ak-layer ak-layer-darken-2 [:where(&)]:ak-frame-card/0 [&>img]:ak-frame [&>video]:ak-frame [&>img]:snap-h-2 [&>img]:max-h-none! [&>video]:snap-h-2 [&>video]:object-cover";
+  "block ak-layer ak-layer-darken-2 [:where(&)]:ak-frame-card/0 [&>img]:ak-frame [&>video]:ak-frame [&>img]:snap-h-6 [&>img]:max-h-none! [&>video]:snap-h-6 [&>video]:object-cover";
 
 export type BorderProps = Omit<
   React.ComponentPropsWithRef<"span">,

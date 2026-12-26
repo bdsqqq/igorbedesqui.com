@@ -20,7 +20,7 @@ export function ProjectLink({
     <UnstyledLink
       className={cn(
         contentListRow,
-        "py-8 hover:opacity-100! focus:opacity-100! md:py-6",
+        "type-stack py-6 hover:opacity-100! focus:opacity-100!",
         className,
       )}
       href={href}

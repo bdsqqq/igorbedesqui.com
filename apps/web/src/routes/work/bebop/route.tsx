@@ -69,11 +69,11 @@ function BebopWorkPage() {
           `}
         </MDX>
       </HeroBand>
-      <div className="mb-16" />
+      <div className="mb-18" />
 
       <ProjectLayout projMeta={bebopMeta} nextProjMeta={nextFromBebop}>
         <ProjectBand options={{ padding: "none" }} gridless id="update">
-          <h2 className="mb-2 text-xl font-bold uppercase ink-base">Update</h2>
+          <h2 className="text-xl font-bold uppercase ink-base">Update</h2>
           <MDX>
             {`
               On november 2nd 2021 I got a notification on my discord with the amazing news that this project had won the competition with the majority of votes. Now, I bask in the glory!! [I'll leave the screenshot of the announcement here because I'm very proud of this](https://raw.githubusercontent.com/bdsqqq/bebop-webjam/main/docs/img/winner.jpg).
@@ -132,8 +132,8 @@ function BebopWorkPage() {
               [Visit the website](https://bebop-webjam.vercel.app/). or take a peek with some screenshots:
             `}
           </MDX>
-          <div className="my-2 grid min-h-0 grid-cols-4 items-center gap-2">
-            <div className="col-start-1 col-end-2">
+          <div className="grid min-h-0 grid-cols-4 items-start gap-6 md:grid-cols-5 lg:grid-cols-11">
+            <div className="col-span-1 lg:col-span-3">
               <Border asWrapper className="relative z-31">
                 <Image
                   className="ak-frame w-full"
@@ -142,7 +142,7 @@ function BebopWorkPage() {
                 />
               </Border>
             </div>
-            <div className="col-start-2 col-end-5">
+            <div className="col-span-3 md:col-span-4 lg:col-span-8">
               <Border asWrapper className="relative z-31">
                 <Image
                   className="ak-frame w-full"

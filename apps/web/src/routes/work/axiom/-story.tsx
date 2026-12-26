@@ -384,32 +384,29 @@ function TimelineBeat({
   const beatId = `${instanceId}-${beat.id}`;
   return (
     <li
-      className="relative grid grid-cols-4 pb-20 md:grid-cols-8 lg:grid-cols-9"
+      className="relative grid grid-cols-4 pb-18 md:grid-cols-8 lg:grid-cols-9"
       id={beatId}
     >
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 top-0 flex w-16 flex-col items-center px-4 md:relative md:col-span-1 md:w-auto"
+        className="absolute bottom-0 left-0 top-0 flex w-12 flex-col items-center px-3 md:relative md:col-span-1 md:w-auto"
       >
         <span className="ak-layer ak-layer-lighten-6 ak-frame ak-frame-field/0 relative z-10 grid size-8 place-items-center text-xs tabular-nums">
           {String(index + 1).padStart(2, "0")}
         </span>
         {index < beats.length - 1 ? (
-          <span className="absolute bottom-0 left-1/2 top-8 w-px -translate-x-1/2 bg-(--ak-edge) md:-bottom-20" />
+          <span className="absolute bottom-0 left-1/2 top-8 w-px -translate-x-1/2 bg-(--ak-edge) md:-bottom-18" />
         ) : null}
       </div>
 
-      <div className="col-span-4 min-w-0 pl-16 pr-4 md:col-start-2 md:col-end-8 md:px-4 lg:col-end-9">
+      <div className="col-span-4 min-w-0 pl-12 pr-3 md:col-start-2 md:col-end-8 md:px-3 lg:col-end-9">
         <section aria-labelledby={`${beatId}-period`}>
-          <p
-            id={`${beatId}-period`}
-            className="pb-2 text-xs uppercase ink-muted"
-          >
+          <p id={`${beatId}-period`} className="text-xs/6 uppercase ink-muted">
             {beat.period}
           </p>
           <article>
             <h2 className="text-xl font-semibold">{beat.label}</h2>
-            <p className="mt-2 text-lg leading-relaxed">
+            <p className="mt-6 text-lg">
               <InlineReveal
                 interaction={interaction}
                 path={beatId}
@@ -625,7 +622,7 @@ export function AxiomCollection(
 
   return (
     <div {...props}>
-      <p className="mb-4 text-xs uppercase ink-muted">
+      <p className="mb-6 text-xs/6 uppercase ink-muted">
         attachments {interaction.receiptOrder.length}/{storyReceipts.length}
       </p>
       <div
@@ -740,7 +737,7 @@ export function AxiomStory({ beats, children, ...props }: AxiomStoryProps) {
 export function AxiomTimeline() {
   const { beats, interaction } = useAxiomStory();
   return (
-    <ol className="col-span-full lg:col-span-9">
+    <ol className="col-span-full px-0! lg:col-span-9">
       {beats.map((beat, index) => (
         <TimelineBeat
           beat={beat}
@@ -756,7 +753,7 @@ export function AxiomStoryBody() {
   return (
     <div className={cn(grid({ mode: "narrow" }), "mx-auto max-w-7xl")}>
       <AxiomTimeline />
-      <aside className="hidden self-start lg:sticky lg:top-4 lg:col-start-10 lg:col-end-17 lg:block">
+      <aside className="hidden self-start lg:sticky lg:top-6 lg:col-start-10 lg:col-end-17 lg:block">
         <AxiomCollection />
       </aside>
     </div>

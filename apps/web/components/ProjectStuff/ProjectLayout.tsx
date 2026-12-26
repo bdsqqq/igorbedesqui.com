@@ -43,22 +43,22 @@ export function ProjectLayout({
 
   return (
     <div
-      className={cn("px-4 md:px-16", grid({ mode: "narrow" }), className)}
+      className={cn("page-grid", grid({ mode: "narrow" }), className)}
       {...props}
     >
-      <div className="col-span-full flex flex-col gap-16 md:col-end-7 lg:col-end-13">
+      <div className="col-span-full flex flex-col gap-18 md:col-end-7 lg:col-end-13">
         {children}
       </div>
 
       <div className="sticky top-[1.5rem] z-aboveVignette col-span-full -my-2 h-fit max-h-[calc(100vh_-_4.5rem)] overflow-auto py-2 md:col-start-7 lg:col-start-13">
         {/* Mobile */}
-        <div className={cn(subGrid()(), "mt-20 gap-y-4 md:hidden")}>
+        <div className={cn(subGrid()(), "mt-18 gap-y-6 md:hidden")}>
           <SidebarContent projMeta={projMeta} />
           {nextProjMeta && (
             <>
-              <div className="col-span-4 mt-12">
+              <div className="type-stack col-span-4 mt-12">
                 <p className="ink-muted font-bold">Next project</p>
-                <span className="flex snap-baseline items-center gap-0.5 ink-base">
+                <span className="ink-base">
                   <StyledLink href={`/work/${nextProjMeta.urlSlug}`}>
                     {nextProjMeta.name}
                   </StyledLink>
@@ -85,11 +85,10 @@ export function ProjectLayout({
           </aside>
           {nextProjMeta && (
             <>
-              <div className="col-span-4">
-                <Separator className="mb-[calc(3rem-1px)] w-11" />
-
+              <Separator className="-mb-px w-11" />
+              <div className="type-stack">
                 <p className="ink-muted font-bold">Next project</p>
-                <span className="flex snap-baseline items-center gap-0.5 ink-base">
+                <span className="ink-base">
                   <StyledLink href={`/work/${nextProjMeta.urlSlug}`}>
                     {nextProjMeta.name}
                   </StyledLink>
@@ -106,7 +105,7 @@ export function ProjectLayout({
 export const SidebarContent = ({ projMeta }: { projMeta: Meta }) => {
   return (
     <>
-      <div className="col-span-2">
+      <div className="type-stack col-span-2 self-start">
         <p className="ink-muted font-bold">Type of work</p>
         <ul>
           {projMeta.roles.map((role, i) => {
@@ -120,12 +119,12 @@ export const SidebarContent = ({ projMeta }: { projMeta: Meta }) => {
         </ul>
       </div>
 
-      <div className="col-span-2">
+      <div className="type-stack col-span-2 self-start">
         <p className="ink-muted font-bold">Project type</p>
         <p>{projMeta.type}</p>
       </div>
 
-      <div className="col-span-2">
+      <div className="type-stack col-span-2 self-start">
         <p className="ink-muted font-bold">Tools</p>
         <ul>
           {projMeta.tools.map((tool, i) => {
@@ -138,7 +137,7 @@ export const SidebarContent = ({ projMeta }: { projMeta: Meta }) => {
           })}
         </ul>
       </div>
-      <div className="col-span-2">
+      <div className="type-stack col-span-2 self-start">
         <p className="ink-muted font-bold">Date</p>
         <p>{projMeta.date}</p>
       </div>
@@ -148,6 +147,7 @@ export const SidebarContent = ({ projMeta }: { projMeta: Meta }) => {
 
 export function ProjectBand({
   options,
+  children,
   ...props
 }: PropsWithChildren<BandProps>) {
   return (
@@ -163,7 +163,9 @@ export function ProjectBand({
         },
       }}
       {...props}
-    />
+    >
+      <div className="type-flow">{children}</div>
+    </Band>
   );
 }
 

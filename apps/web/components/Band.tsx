@@ -41,7 +41,7 @@ const sectionStyles = cva("w-full", {
   variants: {
     padding: {
       none: "p-0",
-      default: "px-4 md:px-16",
+      default: "page-grid",
     },
   },
   defaultVariants: {
@@ -68,7 +68,6 @@ function Band({
         sectionStyles({
           padding: options?.padding,
         }),
-        !gridless && !options?.subGrid ? "px-4 md:px-16" : "",
         className,
       )}
       id={bandId}
@@ -91,7 +90,7 @@ function Band({
           <>
             <div
               className={cn(
-                "z-aboveVignette col-span-4 md:col-span-1 md:-mx-4",
+                "z-aboveVignette col-span-4 md:col-span-1 md:-mx-3",
                 options?.narrow ? "md:col-start-1 lg:col-start-4" : "",
               )}
             >
@@ -128,7 +127,7 @@ export const BandHeadline = ({
   return (
     <h2
       className={cn(
-        "mb-12 grid snap-h-2 items-end pr-16 md:sticky md:top-4 md:items-start",
+        "mb-12 grid snap-h-6 items-end pr-16 md:sticky md:top-6 md:items-start",
         className,
       )}
       {...props}
@@ -136,7 +135,7 @@ export const BandHeadline = ({
       <span className="text-(--ak-text) opacity-[0.035] text-7xl font-bold leading-none [grid-area:1/1/1/1] md:[writing-mode:vertical-lr]">
         {bold}
       </span>
-      <div className="ink-muted pb-4 align-top text-lg font-bold [grid-area:1/1/1/1] md:w-min md:pb-3 md:pl-3 md:[writing-mode:vertical-lr]">
+      <div className="ink-muted pb-6 align-top text-lg font-bold [grid-area:1/1/1/1] md:w-min md:pb-3 md:pl-3 md:[writing-mode:vertical-lr]">
         {thin}
       </div>
     </h2>

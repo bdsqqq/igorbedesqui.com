@@ -23,4 +23,4 @@ export function ContentList({
  * the row's fade, so it finishes late.
  */
 export const contentListRow =
-  "ak-layer ak-layer-transparent ak-frame ak-frame-field/2 group [&_a]:transition-none pointer-events-auto block w-full py-4 transition-colors duration-fast-02 ease-productive-standard [a&]:hover:ak-state-8 hover:ink-strong [a&]:focus-within:ak-state-8 focus-within:ink-strong [a&]:active:ak-state-darken-5";
+  "ak-layer ak-layer-transparent ak-frame ak-frame-field/2 group [&_a]:transition-none pointer-events-auto w-full py-3 transition-colors duration-fast-02 ease-productive-standard [a&]:hover:ak-state-8 hover:ink-strong [a&]:focus-within:ak-state-8 focus-within:ink-strong [a&]:active:ak-state-darken-5";
