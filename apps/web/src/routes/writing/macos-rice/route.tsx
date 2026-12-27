@@ -50,7 +50,7 @@ const ScrollableCodeWithCopy = ({
     <Border className="-mx-3">
       <pre className="ak-layer ak-layer-darken-2 ak-frame ak-frame-card/0 relative text-sm">
         <ScrollArea
-          className={cn("ak-frame ak-frame-field/0 px-3 py-6", heightclassname)}
+          className={cn("ak-frame ak-frame-field/0 p-3", heightclassname)}
         >
           <code className={cn("font-mono", className)} {...passthrough}>
             {children}
@@ -159,7 +159,7 @@ You can either install them from the VSCode Extension Marketplace or use the fol
 For even more control, the [Apc Customize UI++](https://marketplace.visualstudio.com/items?itemName=drcika.apc-extension) extension enables you to apply styles to the app with no limits, if it's something the VSCode devs could do, you can do it. I use it to change the App font, making it the same as the editor, but see others do way crazier things. You can install it from the marketplace or run the following command:
 `}
       </MDX>
-      <ScrollableCodeWithCopy heightclassname="h-18">
+      <ScrollableCodeWithCopy heightclassname="h-12">
         {`sh code --install-extension drcika.apc-extension`}
       </ScrollableCodeWithCopy>
       <MDX>
@@ -318,7 +318,7 @@ You can install it with the following commands:
 
 `}
       </MDX>
-      <ScrollableCodeWithCopy heightclassname="h-18">
+      <ScrollableCodeWithCopy heightclassname="h-12">
         {`curl -fsSL https://raw.githubusercontent.com/spicetify/spicetify-cli/master/install.sh | sh`}
       </ScrollableCodeWithCopy>
       <MDX>

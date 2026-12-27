@@ -100,10 +100,7 @@ const defaultComponents = {
   ),
   pre: ({ children, className, ...passthrough }: HTMLProps<HTMLPreElement>) => (
     <pre
-      className={cn(
-        "relative -mx-3 overflow-x-auto px-3 py-6 text-sm",
-        className,
-      )}
+      className={cn("relative -mx-3 overflow-x-auto p-3 text-sm", className)}
       {...passthrough}
     >
       {children}

@@ -42,9 +42,9 @@ export function ButtonPageContent({ source }: { source: string }) {
             <ButtonContent />
           </div>
 
-          <section className="col-start-1 col-end-5 snap-h-6 pt-2 md:col-start-2 md:col-end-8 lg:col-start-3 lg:col-end-15">
+          <section className="col-start-1 col-end-5 snap-h-6 pt-3 md:col-start-2 md:col-end-8 lg:col-start-3 lg:col-end-15">
             <ButtonPermutations />
-            <div className="mt-5 grid grid-cols-2 justify-items-start gap-x-6 gap-y-4 text-base/8 md:mt-7 lg:grid-cols-4">
+            <div className="mt-5 grid grid-cols-2 justify-items-start gap-x-6 gap-y-4 text-base/8 md:mt-8 lg:grid-cols-4">
               <Button
                 loading
                 icon={{
@@ -209,7 +209,7 @@ ${source}
                     <div
                       className={cn(
                         "col-start-1 col-end-5 md:col-start-5 md:col-end-9 lg:col-start-8 lg:col-end-13",
-                        "grid place-items-start text-base/8 pt-5 pb-5 md:pb-0",
+                        "grid place-items-start text-base/8 pt-5 pb-5 md:pt-2 md:pb-0",
                       )}
                     >
                       {usage.code}
@@ -335,12 +335,12 @@ const ButtonPermutations = () => {
   return (
     <div className="grid min-w-0 items-start gap-6 md:grid-cols-2">
       <div className="-ml-3 min-w-0">
-        <pre className="ak-layer ak-layer-darken-3 ak-frame ak-frame-card overflow-x-auto px-3 py-4 text-sm">
+        <pre className="ak-layer ak-layer-darken-3 ak-frame ak-frame-card overflow-x-auto p-3 text-sm">
           {JSON.stringify(buttonPermutations, null, 2)}
         </pre>
       </div>
-      <div className="relative grid gap-6 pt-2 md:pt-4">
-        <ArrowRightIcon className="absolute -top-5 left-0 size-4 rotate-90 md:top-5 md:-left-6 md:rotate-0" />
+      <div className="relative grid gap-6 pt-3">
+        <ArrowRightIcon className="absolute -top-5 left-0 size-4 rotate-90 md:top-4 md:-left-6 md:rotate-0" />
         {buttonPermutations &&
           buttonPermutations.map((permutation) => (
             <Stage
