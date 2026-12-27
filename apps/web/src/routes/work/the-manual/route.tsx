@@ -147,7 +147,12 @@ function TheManualWorkPage() {
         </Band>
         <Band gridless id="visual">
           <div className={cn(g, "gap-y-6")}>
-            <h2 className={cn(slottedInMiddle, "block text-2xl font-bold")}>
+            <h2
+              className={cn(
+                slottedInMiddle,
+                "type-heading block text-2xl font-bold",
+              )}
+            >
               Visual design
             </h2>
             <div className={cn(slottedInMiddle)}>

@@ -156,8 +156,14 @@
   text-box: trim-both cap alphabetic;
 }
 
+/* sits a title closer to the text it introduces than to what came before.
+   the margins cancel out, so everything after it stays on the grid. */
+@utility type-heading {
+  @apply mt-3 -mb-3;
+}
+
 @utility type-stack {
-  @apply flex flex-col justify-center gap-2 snap-h-6;
+  @apply flex flex-col justify-center gap-3 snap-h-6;
 
   & > :where(h1, h2, h3, h4, h5, h6, p, span, header, figcaption, ol, ul) {
     text-box: trim-both cap alphabetic;
@@ -173,6 +179,10 @@
 
   & > :where(h1, h2, h3, h4, h5, h6, p, blockquote, ol, ul) {
     @apply type-block;
+  }
+
+  & > :where(h1, h2, h3, h4, h5, h6) {
+    @apply type-heading;
   }
 }
 
@@ -261,7 +271,7 @@
   }
 
   figure:has(> figcaption) {
-    @apply type-stack justify-start;
+    @apply type-stack justify-start gap-2;
   }
 
   /* Prose stuff */
