@@ -25,10 +25,6 @@ export const Route = createRootRoute({
         content:
           "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover",
       },
-      {
-        name: "theme-color",
-        content: "var(--color-canvas)",
-      },
       { title: "Igor Bedesqui" },
       {
         name: "description",
@@ -83,6 +79,18 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <link rel="preload" href={css} as="style" />
         <link rel="stylesheet" href={css} />
         <HeadContent />
+        {/* --color-canvas, spelled out because meta tags can't read variables.
+            not in head() because the router keeps one meta per name. */}
+        <meta
+          name="theme-color"
+          media="(prefers-color-scheme: dark)"
+          content="#0a0a0a"
+        />
+        <meta
+          name="theme-color"
+          media="(prefers-color-scheme: light)"
+          content="#fff"
+        />
       </head>
       <body className="ak-layer ak-layer-canvas ink-base font-serif leading-normal relative">
         <PortalStoreProvider>

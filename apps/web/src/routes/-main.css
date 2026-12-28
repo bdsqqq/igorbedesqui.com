@@ -196,6 +196,54 @@
   }
 }
 
+/* where the page's ends are, measured from the screen's. they stop once
+   the fade is out of sight, which is past what shows behind safari's bars. */
+@property --page-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --page-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes page-top-leaves {
+  to {
+    --page-top: calc(-6rem - var(--screen-bleed));
+  }
+}
+
+@keyframes page-bottom-arrives {
+  from {
+    --page-bottom: calc(-6rem - var(--screen-bleed));
+  }
+}
+
+/* nothing paints past the page when ios overscrolls, so fade out before it. a
+   mask on the whole page would be simpler, but that's a huge layer. */
+@utility page-edge-fade {
+  @supports (-webkit-touch-callout: none) and (animation-timeline: scroll()) {
+    --top: calc(2 * var(--screen-bleed) + var(--page-top));
+    --bottom: calc(2 * var(--screen-bleed) + var(--page-bottom));
+    mask-image: linear-gradient(
+      transparent var(--top),
+      #000 calc(var(--top) + 6rem),
+      #000 calc(100% - var(--bottom) - 6rem),
+      transparent calc(100% - var(--bottom))
+    );
+    animation:
+      page-top-leaves linear both,
+      page-bottom-arrives linear both;
+    animation-timeline: scroll(root);
+    animation-range:
+      0 calc(6rem + var(--screen-bleed)),
+      calc(100% - 6rem - var(--screen-bleed)) 100%;
+  }
+}
+
 /* rounds a content-sized height up to the spacing scale, so what follows stays
    on the grid. browsers without calc-size() keep the natural height; the check
    is needed because the var() inside hides the bad value until it has won. */

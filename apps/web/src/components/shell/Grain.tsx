@@ -71,28 +71,30 @@ export const Grain = () => {
 
   return (
     <ScreenLayer className="z-40">
-      <div
-        className={cn(
-          "absolute inset-x-0 inset-y-[calc(-2*var(--screen-bleed))] overflow-hidden",
-          besideBar && "mask-r-from-[calc(100%-6rem)]",
-        )}
-      >
+      <div className="page-edge-fade absolute inset-x-0 inset-y-[calc(-2*var(--screen-bleed))]">
         <div
-          ref={grainRef}
-          data-annotations-ignore=""
-          className="absolute inset-[-200%] h-[400%] w-[400%] bg-size-[256px] bg-top-left opacity-3"
-          /**
-           * @bdsqqq @ 2026-03-22T23:13
-           * I thought it was bad to use a static image for the grain,
-           * and while I have more control with an svg feTurbulence,
-           * it introduces annoying clipping behaviour; the browser
-           * tries to NOT render tiles outside of the viewport, but since
-           * we animate translations, we're taking tiles in and out faster
-           * than the browser can keep up with, so we end up with big squares
-           * of blank space. Can explore again later, but worth the comment
-           */
-          style={{ backgroundImage: `url(${framernoiseUrl})` }}
-        />
+          className={cn(
+            "absolute inset-0 overflow-hidden",
+            besideBar && "mask-r-from-[calc(100%-6rem)]",
+          )}
+        >
+          <div
+            ref={grainRef}
+            data-annotations-ignore=""
+            className="absolute inset-[-200%] h-[400%] w-[400%] bg-size-[256px] bg-top-left opacity-3"
+            /**
+             * @bdsqqq @ 2026-03-22T23:13
+             * I thought it was bad to use a static image for the grain,
+             * and while I have more control with an svg feTurbulence,
+             * it introduces annoying clipping behaviour; the browser
+             * tries to NOT render tiles outside of the viewport, but since
+             * we animate translations, we're taking tiles in and out faster
+             * than the browser can keep up with, so we end up with big squares
+             * of blank space. Can explore again later, but worth the comment
+             */
+            style={{ backgroundImage: `url(${framernoiseUrl})` }}
+          />
+        </div>
       </div>
     </ScreenLayer>
   );
