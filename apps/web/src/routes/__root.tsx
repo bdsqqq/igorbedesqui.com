@@ -12,7 +12,7 @@ import { AgentationBridge } from "../components/agentation/AgentationBridge";
 import { Grain } from "../components/shell/Grain";
 import { Fade } from "../components/shell/Vignette";
 import { HistoryTracker } from "../providers/breadcrumbs";
-import { Fuck_you_safari_for_taking_my_fullscreen_overlays_I_guess_Im_stuck_rendering_solids_behind_your_liquid_ass } from "../../components/force-solid-backdrop-under-safari-liquid-glass-url-and-topbar";
+import { ScreenLayer } from "../components/shell/ScreenLayer";
 import { PortalStoreProvider } from "./library/portals/-portal";
 import { Toolbox } from "../../components/toolbox";
 
@@ -87,15 +87,18 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body className="ak-layer ak-layer-canvas ink-base font-serif leading-normal relative">
         <PortalStoreProvider>
           <HistoryTracker />
-          <Fuck_you_safari_for_taking_my_fullscreen_overlays_I_guess_Im_stuck_rendering_solids_behind_your_liquid_ass />
-          <Fade
-            to="top"
-            className="top-0 h-1/6 backdrop-filter backdrop-blur-sm"
-          />
-          <Fade
-            to="bottom"
-            className="bottom-0 h-2/6 backdrop-filter backdrop-blur-sm"
-          />
+          <ScreenLayer className="z-vignette">
+            <div className="bg-canvas absolute bottom-full h-(--screen-bleed) w-full" />
+            <Fade
+              to="top"
+              className="top-0 h-1/6 backdrop-filter backdrop-blur-sm"
+            />
+            <Fade
+              to="bottom"
+              className="-bottom-(--screen-bleed) h-[calc(100%/3+var(--screen-bleed))] backdrop-filter backdrop-blur-sm"
+            />
+            <div className="bg-canvas absolute top-[calc(100%+var(--screen-bleed))] h-(--screen-bleed) w-full" />
+          </ScreenLayer>
           <Grain />
 
           {children}

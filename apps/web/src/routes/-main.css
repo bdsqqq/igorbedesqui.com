@@ -146,6 +146,52 @@
   margin-inline: auto;
 }
 
+/* covers the screen, including what ios safari shows behind its bars. see
+   ScreenLayer. */
+@utility screen-layer {
+  --screen-bleed: 0px;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+
+  /* only ios has touch-callout. */
+  @supports (-webkit-touch-callout: none) and (animation-timeline: scroll()) {
+    /* about how far the page shows past the viewport. safari won't say. */
+    --screen-bleed: 100px;
+    position: absolute;
+    overflow: clip;
+  }
+}
+
+@utility screen-layer-rider {
+  position: absolute;
+  inset: 0;
+
+  /* as tall as the page can scroll, so moving by 100% cancels the scroll. */
+  @supports (-webkit-touch-callout: none) and (animation-timeline: scroll()) {
+    inset: 0 0 auto;
+    height: calc(100% - 100dvh);
+    animation: screen-layer-ride linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@utility screen-layer-viewport {
+  position: absolute;
+  inset: 0;
+
+  @supports (-webkit-touch-callout: none) and (animation-timeline: scroll()) {
+    inset: 0 0 auto;
+    height: 100dvh;
+  }
+}
+
+@keyframes screen-layer-ride {
+  to {
+    transform: translateY(100%);
+  }
+}
+
 /* rounds a content-sized height up to the spacing scale, so what follows stays
    on the grid. browsers without calc-size() keep the natural height. */
 @utility snap-h-* {
