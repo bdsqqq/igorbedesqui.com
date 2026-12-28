@@ -1,16 +1,15 @@
-import { execFile } from "node:child_process";
 import {
   existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
-  statSync,
   writeFileSync,
 } from "node:fs";
 import { join, resolve } from "node:path";
-import { parseArgs, promisify } from "node:util";
+import { setTimeout as wait } from "node:timers/promises";
+import { parseArgs } from "node:util";
 import { build } from "esbuild";
-import { chromium, type Page } from "playwright-core";
+import { findBrowser, launch, type Page } from "./browser.ts";
 
 const usage = `usage: pnpm contact-sheet --after <url>
   --before   default https://igorbedesqui.com
@@ -19,7 +18,7 @@ const usage = `usage: pnpm contact-sheet --after <url>
   --scheme   dark (default) or light
   --plain    leave the rulers out
   --out      output folder, default a new one in /tmp
-  --browser  chromium executable`;
+  --browser  path to a chromium browser, when yours isn't found`;
 
 const { values: args } = parseArgs({
   options: {
@@ -61,7 +60,6 @@ const labels: Record<Mode, string> = {
 const shell = ".relative.min-h-screen";
 const here = import.meta.dirname;
 const app = resolve(here, "../../../apps/web");
-const run = promisify(execFile);
 
 const { before, after, scheme } = args;
 if (!after) fail("--after is required");
@@ -74,13 +72,9 @@ const widths = args.widths.split(",").map(Number);
 if (!widths.every((width) => Number.isInteger(width) && width > 0))
   fail("--widths takes whole numbers");
 const routes = findRoutes();
-
-const browserPath = [
-  args.browser,
-  "/Applications/Helium.app/Contents/MacOS/Helium",
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-].find((path) => path && existsSync(path));
-if (!browserPath) fail("no chromium browser found, pass --browser");
+const browserPath = args.browser ?? findBrowser();
+if (!browserPath)
+  fail("no chromium browser found. install one, or pass --browser");
 
 // pnpm runs this from the package folder.
 const out = args.out
@@ -144,11 +138,20 @@ async function buildRulers(): Promise<string | undefined> {
   return readFileSync(outfile, "utf8");
 }
 
+const has = (page: Page, selector: string) =>
+  page.evaluate(
+    (selector) => document.querySelector(selector) !== null,
+    selector,
+  );
+
 const toggle = (page: Page, ruler: Ruler) =>
-  page
-    .locator(`[aria-label="toggle ${ruler} overlay"]`)
-    .first()
-    .evaluate((button: HTMLElement) => button.click());
+  page.evaluate((ruler) => {
+    const button = document.querySelector<HTMLElement>(
+      `[aria-label="toggle ${ruler} overlay"]`,
+    );
+    if (!button) throw new Error(`no ${ruler} button`);
+    button.click();
+  }, ruler);
 
 const gridShows = (page: Page) =>
   page.evaluate(() => {
@@ -163,19 +166,17 @@ const pageHeight = (page: Page) =>
 
 async function shoot(job: Job, rulerScript: string | undefined): Promise<Shot> {
   const { route, width, side } = job;
-  const context = await browser.newContext({
-    viewport: { width, height: 900 },
-    deviceScaleFactor: width < 500 ? 2 : 1,
-    colorScheme: scheme === "light" ? "light" : "dark",
+  const page = await browser.open({
+    width,
+    scale: width < 500 ? 2 : 1,
+    scheme: scheme === "light" ? "light" : "dark",
   });
   try {
-    const page = await context.newPage();
     const problems: string[] = [];
-    page.on("pageerror", (error) => problems.push(error.message.slice(0, 160)));
-    const response = await page.goto(bases[side] + route, { timeout: 45_000 });
-    const status = response?.status() ?? 0;
+    page.onError((message) => problems.push(message.slice(0, 160)));
+    const status = await page.goto(bases[side] + route);
     if (status >= 400) problems.push(`http ${status}`);
-    await page.waitForTimeout(1800);
+    await wait(1800);
 
     // scroll through once so lazy images and scroll effects are in place.
     await page.evaluate(async () => {
@@ -186,7 +187,7 @@ async function shoot(job: Job, rulerScript: string | undefined): Promise<Shot> {
       }
       scrollTo(0, 0);
     });
-    await page.waitForTimeout(1200);
+    await wait(1200);
 
     // a full-page shot draws fixed layers once, in the middle of the page.
     await page.evaluate(() => {
@@ -205,35 +206,42 @@ async function shoot(job: Job, rulerScript: string | undefined): Promise<Shot> {
     if (broken) problems.push(`${broken} images didn't load`);
 
     const hasRulers =
-      Boolean(rulerScript) &&
-      status < 400 &&
-      (await page.locator(shell).count()) > 0;
+      rulerScript !== undefined && status < 400 && (await has(page, shell));
     if (
       hasRulers &&
-      !(await page.locator('[aria-label="toggle spacing overlay"]').count())
+      !(await has(page, '[aria-label="toggle spacing overlay"]'))
     ) {
-      await page.addStyleTag({ path: join(here, "overlays/overlays.css") });
-      await page.addScriptTag({ content: rulerScript, type: "module" });
-      await page.waitForTimeout(300);
+      await page.evaluate(
+        ({ css, js }) => {
+          const style = document.createElement("style");
+          style.textContent = css;
+          const script = document.createElement("script");
+          script.type = "module";
+          script.textContent = js;
+          document.head.append(style, script);
+        },
+        {
+          css: readFileSync(join(here, "overlays/overlays.css"), "utf8"),
+          js: rulerScript,
+        },
+      );
+      await wait(300);
     }
 
     const height = await pageHeight(page);
     const images: Shot["images"] = {};
     const snap = async (mode: Mode) => {
       const name = `${route.replaceAll("/", "_")}-${width}-${side}-${mode}`;
-      const full = join(out, "full", `${name}.jpg`);
-      await page.screenshot({
-        path: full,
-        type: "jpeg",
-        quality: 88,
-        fullPage: true,
-      });
+      writeFileSync(
+        join(out, "full", `${name}.jpg`),
+        await page.screenshot(88),
+      );
       images[mode] = name;
     };
     await snap("off");
     for (const ruler of hasRulers ? rulers : []) {
       await toggle(page, ruler);
-      await page.waitForTimeout(700);
+      await wait(700);
       // the grid shows on every page. the others can have nothing to measure.
       if (ruler === "grid" && !(await gridShows(page)))
         problems.push("the grid didn't show");
@@ -241,11 +249,11 @@ async function shoot(job: Job, rulerScript: string | undefined): Promise<Shot> {
         problems.push(`${ruler} rulers moved the page`);
       await snap(ruler);
       await toggle(page, ruler);
-      await page.waitForTimeout(300);
+      await wait(300);
     }
     return { ...job, status, height, images, problems };
   } finally {
-    await context.close();
+    await page.close();
   }
 }
 
@@ -271,35 +279,34 @@ async function shrink(shots: Shot[]): Promise<number> {
       width: shot.width < 500 ? 440 : 900,
     })),
   );
+  const pages = await Promise.all(
+    Array.from({ length: 5 }, () => browser.open()),
+  );
   let size = 0;
   for (const [quality, scale] of [
-    [40, 1],
-    [26, 1],
-    [16, 1],
-    [16, 0.75],
-    [10, 0.6],
+    [0.4, 1],
+    [0.26, 1],
+    [0.16, 1],
+    [0.16, 0.75],
+    [0.1, 0.6],
   ] as const) {
     size = 0;
-    await pool(names, 8, async ({ name, width }) => {
-      const target = join(out, "small", `${name}.webp`);
-      // webp stops at 16383px, and the longest pages pass it.
-      const fit = `scale='min(iw,${Math.round(width * scale)})':'min(ih,16000)':force_original_aspect_ratio=decrease`;
-      await run("ffmpeg", [
-        "-v",
-        "error",
-        "-y",
-        "-i",
-        join(out, "full", `${name}.jpg`),
-        "-vf",
-        fit,
-        "-c:v",
-        "libwebp",
-        "-quality",
-        String(quality),
-        target,
-      ]);
-      size += statSync(target).size;
-    });
+    const queue = [...names];
+    await Promise.all(
+      pages.map(async (page) => {
+        for (let item = queue.shift(); item; item = queue.shift()) {
+          const full = readFileSync(join(out, "full", `${item.name}.jpg`));
+          const small = await page.evaluate(toWebp, {
+            jpeg: full.toString("base64"),
+            width: Math.round(item.width * scale),
+            quality,
+          });
+          const data = Buffer.from(small, "base64");
+          writeFileSync(join(out, "small", `${item.name}.webp`), data);
+          size += data.length;
+        }
+      }),
+    );
     // inlining as base64 adds a third.
     if ((size * 4) / 3 < 23 * 1024 * 1024) return size;
   }
@@ -307,6 +314,29 @@ async function shrink(shots: Shot[]): Promise<number> {
     "! too big for html_render even at the lowest quality. use fewer --routes or --widths",
   );
   return size;
+}
+
+/** Runs in the browser, which can already resize and encode images. */
+async function toWebp(shot: { jpeg: string; width: number; quality: number }) {
+  const image = new Image();
+  image.src = `data:image/jpeg;base64,${shot.jpeg}`;
+  await image.decode();
+  // webp stops at 16383px, and the longest pages pass it.
+  const scale = Math.min(
+    1,
+    shot.width / image.naturalWidth,
+    16000 / image.naturalHeight,
+  );
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(image.naturalWidth * scale);
+  canvas.height = Math.round(image.naturalHeight * scale);
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("no canvas");
+  context.imageSmoothingQuality = "high";
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  const url = canvas.toDataURL("image/webp", shot.quality);
+  if (!url.startsWith("data:image/webp")) throw new Error("webp failed");
+  return url.slice(url.indexOf(",") + 1);
 }
 
 const escape = (text: string) =>
@@ -403,10 +433,9 @@ big.scrollTop=0});
 }
 
 const rulerScript = await buildRulers();
-const browser = await chromium.launch({
-  executablePath: browserPath,
-  headless: true,
-});
+const browser = await launch(browserPath).catch((error: unknown) =>
+  fail(`${browserPath} didn't start: ${String(error)}`),
+);
 const jobs = routes.flatMap((route) =>
   widths.flatMap((width) => sides.map((side) => ({ route, width, side }))),
 );
@@ -423,13 +452,14 @@ await pool(jobs, 5, async (job) => {
     );
   }
 });
-await browser.close();
 if (!shots.length) {
+  browser.close();
   console.error(failures.join("\n"));
   process.exit(1);
 }
 
 const size = await shrink(shots);
+browser.close();
 const sheet = join(out, "sheet.html");
 writeFileSync(sheet, renderPage(shots));
 
