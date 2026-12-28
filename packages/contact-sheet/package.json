@@ -1,0 +1,17 @@
+{
+  "name": "@igorbedesqui/contact-sheet",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.1",
+    "playwright-core": "^1.66.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.12",
+    "typescript": "^5.9.3"
+  }
+}

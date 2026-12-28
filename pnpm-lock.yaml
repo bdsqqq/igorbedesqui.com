@@ -162,6 +162,22 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  packages/contact-sheet:
+    dependencies:
+      esbuild:
+        specifier: ^0.28.1
+        version: 0.28.1
+      playwright-core:
+        specifier: ^1.66.1
+        version: 1.66.1
+    devDependencies:
+      '@types/node':
+        specifier: ^24.10.12
+        version: 24.10.12
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/pattern-language: {}
 
 packages:
@@ -2638,6 +2654,11 @@ packages:
 
   pkg-types@1.3.1:
     resolution: {integrity: sha512-/Jm5M4RvtBFVkKWRu2BLUTNP8/M2a+UwuAX+ae4770q1qVGtfjG+WTCupoZixokjmHiry8uI+dlY8KXYV5HVVQ==}
+
+  playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   points-on-curve@0.2.0:
     resolution: {integrity: sha512-0mYKnYYe9ZcqMCWhUjItv/oHjvgEsfKvnUTg8sAtnHr3GVy7rGkXCb6d5cSyqrWqL4k81b9CPg3urd+T7aop3A==}
@@ -5899,6 +5920,8 @@ snapshots:
       confbox: 0.1.8
       mlly: 1.8.2
       pathe: 2.0.3
+
+  playwright-core@1.66.1: {}
 
   points-on-curve@0.2.0: {}
 
