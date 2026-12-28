@@ -218,6 +218,8 @@ async function settle(isApp: boolean): Promise<boolean> {
       Number.isFinite(animation.effect?.getComputedTiming().endTime);
     while (
       document.getAnimations().some(isPlaying) ||
+      // some images are only added once the page is running.
+      [...document.images].some((image) => !image.complete) ||
       performance.now() - lastChange < 100
     )
       await frame();
