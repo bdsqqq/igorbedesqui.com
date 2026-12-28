@@ -153,7 +153,7 @@ function FarAwaySlots_PretendSubTab({ id }: { id: string }) {
 
 export const PortalShowcase_FarAwaySlots = () => {
   return (
-    <div className="ak-layer ak-layer-lighten-3 ak-frame ak-frame-card/2 ak-frame-ring ak-edge-10 -mx-3 flex min-w-0 flex-col gap-6">
+    <div className="ak-layer ak-layer-lighten-3 ak-frame ak-frame-card/2 ak-frame-ring ak-edge-10 lg:-mx-3 flex min-w-0 flex-col gap-6">
       <FarAwaySlots_PretendNavBar />
       <FarAwaySlots_PretendMain />
     </div>

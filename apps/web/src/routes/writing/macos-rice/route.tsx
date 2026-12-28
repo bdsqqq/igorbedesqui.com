@@ -47,7 +47,7 @@ const ScrollableCodeWithCopy = ({
   ...passthrough
 }: ComponentProps<"code"> & { heightclassname: string }) => {
   return (
-    <Border className="-mx-3">
+    <Border className="lg:-mx-3">
       <pre className="ak-layer ak-layer-5 ak-frame ak-frame-card/0 relative text-sm">
         <ScrollArea
           className={cn("ak-frame ak-frame-field/0 p-3", heightclassname)}
@@ -106,13 +106,13 @@ Fine! First off, this is how my setup looks right now:
       </MDX>
 
       <LightBox
-        className="-mx-3 [--media-width:calc(100%+--spacing(6))]"
+        className="lg:-mx-3 lg:[--media-width:calc(100%+--spacing(6))]"
         alt="Screenshot of customized MacOS Desktop. The colors in VSCode, Obsidian, and the btop system monitor running in a terminal match the Vesper color palette"
         src={setup_1}
       />
 
       <LightBox
-        className="-mx-3 [--media-width:calc(100%+--spacing(6))]"
+        className="lg:-mx-3 lg:[--media-width:calc(100%+--spacing(6))]"
         alt="Screenshot of customized MacOS Desktop. The colors in Linear, Spotify, Raycast, Discord, and VSCode match the Vesper color palette."
         src={setup_2}
       />
@@ -131,7 +131,7 @@ The bulk of my rice consists of setting colors, but the most important part of m
 and you're pretty much done, the Window Management Extension has everything I use, and if you want my exact keybindings (and the _aesthetic_ gap between windows), you can copy the following settings:`}
       </MDX>
       <LightBox
-        className="-mx-3 [--media-width:calc(100%+--spacing(6))]"
+        className="lg:-mx-3 lg:[--media-width:calc(100%+--spacing(6))]"
         alt="Screenshot of Raycast settings for Window Manager extension. The hotkeys are as follows: Almost maximize = control + option + command + arrow up; Bottom Left Quarter = control + option + command + h; Bottom Left Sixth = control + option + Shift + command + h; Bottom Right Quarter = control + option + command + j; Bottom Right Sixth = control + option + Shift + command + j; Left Half = control + option + command + arrow left; Make Larger = control + option + Shift + command + arrow up; Make Smaller = control + option + Shift + command + arrow down; Reasonable Size = control + option + command + arrow down; Right Half = control + option + command + arrow right; Top Left Quarter = control + option + command + y; Top Left Sixth = control + option + Shift + command + Y; Top Right Quarter = control + option + command + u; Top Right Sixth = control + option + Shift + command + u. Window Management settings are: Gap = Tiny(8px); Cycling: Cycle ½, ⅔, ⅓; Advanced, Respect Stage Manager: off."
         src={raycast_wm}
       />
@@ -418,7 +418,7 @@ Ah, and the Vesper mania wouldn't be complete if I didn't make the LEDs in my ke
       </MDX>
 
       <LightBox
-        className="-mx-3 [--media-width:calc(100%+--spacing(6))]"
+        className="lg:-mx-3 lg:[--media-width:calc(100%+--spacing(6))]"
         alt="Keyboard and mouse in the dark, both with LED lights shining in an orange color that matches the Vesper theme's orange"
         src={keyboard}
       />

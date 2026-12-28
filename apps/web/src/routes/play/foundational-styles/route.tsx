@@ -12,6 +12,8 @@ import { cn } from "@/lib/styling";
 const foundationGrid = grid();
 const showcaseColumns =
   "col-start-1 col-end-5 md:col-start-2 md:col-end-8 lg:col-start-3 lg:col-end-15";
+/* a card's edge is visible, so it lines up with the text around it. */
+const cardColumns = cn(showcaseColumns, "max-md:mx-3");
 const patternGrid = subGrid({ sm: 4, md: 6, lg: 12 })();
 
 const relativeLayers = [
@@ -137,7 +139,7 @@ function FoundationalStylesPage() {
               Foundations / 01
             </p>
             <div className="col-span-full md:col-start-3 md:col-end-9 lg:col-start-5 lg:col-end-17">
-              <h1 className="max-w-2xl text-2xl font-semibold tracking-tight md:text-4xl">
+              <h1 className="max-w-2xl snap-h-6 text-2xl font-semibold tracking-tight md:text-4xl">
                 The quiet system beneath the site.
               </h1>
               <p className="mt-6 max-w-xl ink-muted">
@@ -156,7 +158,7 @@ function FoundationalStylesPage() {
 
             <div
               className={cn(
-                showcaseColumns,
+                cardColumns,
                 "grid [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-force ak-frame-rounded-none ak-frame-ring bg-(--ak-edge) md:grid-cols-2",
               )}
             >
@@ -206,7 +208,7 @@ function FoundationalStylesPage() {
 
             <div
               className={cn(
-                showcaseColumns,
+                cardColumns,
                 "overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring",
               )}
             >
@@ -285,7 +287,7 @@ function FoundationalStylesPage() {
 
             <div
               className={cn(
-                showcaseColumns,
+                cardColumns,
                 "grid [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-force ak-frame-rounded-none ak-frame-ring bg-(--ak-edge) md:grid-cols-3",
               )}
             >
@@ -318,7 +320,7 @@ function FoundationalStylesPage() {
 
             <div
               className={cn(
-                showcaseColumns,
+                cardColumns,
                 "overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring",
               )}
             >
@@ -382,7 +384,7 @@ function SiteLanguageSection() {
     <section className={cn(foundationGrid, "gap-y-18 [&>*]:snap-h-6")}>
       <aside
         className={cn(
-          showcaseColumns,
+          cardColumns,
           "ak-layer ak-layer-3 ak-frame ak-frame-card/6 ak-frame-ring ak-edge-15 md:ak-frame-p-12",
         )}
       >

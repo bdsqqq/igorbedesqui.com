@@ -138,7 +138,7 @@ function TheManualWorkPage() {
               </Border>
             </div>
             <div className="col-span-3 -col-end-1 flex items-end md:col-end-9 lg:col-start-14 lg:col-end-17">
-              <div className="ak-layer ak-frame ak-frame-card/card ak-frame-border ak-edge-5 edge-lit [--lit-from:8%] [--lit-to:4%] -mx-3 h-fit px-[calc(--spacing(3)-1px)] py-[calc(--spacing(6)-1px)] ink-muted">
+              <div className="ak-layer ak-frame ak-frame-card/card ak-frame-border ak-edge-5 edge-lit [--lit-from:8%] [--lit-to:4%] lg:-mx-3 h-fit px-[calc(--spacing(3)-1px)] py-[calc(--spacing(6)-1px)] ink-muted">
                 <MDX>
                   {`
                       *The recent dark theme update follows the same “show, don’t tell” pattern by choosing a theme based purely on system preferences, and a “highlights” feature is planned in the [public roadmap](https://psykip-git-next-bdsq.vercel.app/roadmap).*
