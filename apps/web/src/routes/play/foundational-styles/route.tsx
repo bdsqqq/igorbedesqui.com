@@ -157,7 +157,7 @@ function FoundationalStylesPage() {
             <div
               className={cn(
                 showcaseColumns,
-                "grid [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring bg-(--ak-edge) md:grid-cols-2",
+                "grid [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-force ak-frame-rounded-none ak-frame-ring bg-(--ak-edge) md:grid-cols-2",
               )}
             >
               <article className="flex min-h-72 flex-col ak-layer p-6 ">
@@ -286,21 +286,21 @@ function FoundationalStylesPage() {
             <div
               className={cn(
                 showcaseColumns,
-                "grid [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring bg-(--ak-edge) md:grid-cols-3",
+                "grid [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-force ak-frame-rounded-none ak-frame-ring bg-(--ak-edge) md:grid-cols-3",
               )}
             >
               <div className="flex min-h-48 flex-col ak-layer p-6">
-                <div className="h-12 w-12 shrink-0 ak-frame ak-frame-badge/0 ink-strong bg-current" />
+                <div className="h-12 w-12 shrink-0 ak-frame ak-frame-force ak-frame-badge/0 ink-strong bg-current" />
                 <p className="mt-auto pt-6 font-semibold">High emphasis</p>
                 <p className="font-mono text-xs/6 ink-muted">ink-strong</p>
               </div>
               <div className="flex min-h-48 flex-col ak-layer p-6">
-                <div className="h-12 w-12 shrink-0 ak-frame ak-frame-badge/0 ink-muted bg-current" />
+                <div className="h-12 w-12 shrink-0 ak-frame ak-frame-force ak-frame-badge/0 ink-muted bg-current" />
                 <p className="mt-auto pt-6 ink-muted">Secondary content</p>
                 <p className="font-mono text-xs/6 ink-muted">ink-muted</p>
               </div>
               <div className="flex min-h-48 flex-col ak-layer p-6">
-                <div className="h-12 w-12 shrink-0 ak-layer ak-layer-lighten-2 ak-frame ak-frame-badge/0 ak-frame-ring ak-edge-15" />
+                <div className="h-12 w-12 shrink-0 ak-layer ak-layer-lighten-2 ak-frame ak-frame-force ak-frame-badge/0 ak-frame-ring ak-edge-15" />
                 <p className="mt-auto pt-6">Subtle surface</p>
                 <p className="font-mono text-xs/6 ink-muted">
                   ak-layer-lighten-2 + ak-edge-15
@@ -332,7 +332,7 @@ function FoundationalStylesPage() {
                   </p>
                   <div className="flex min-h-4 items-center">
                     <div
-                      className="h-4 max-w-full ak-layer ak-layer-contrast ak-frame ak-frame-[1px]/0"
+                      className="h-4 max-w-full ak-layer ak-layer-contrast"
                       style={{ width: space.value }}
                     />
                   </div>
@@ -357,9 +357,9 @@ function FoundationalStylesPage() {
                     className="flex min-h-48 flex-col justify-center"
                     style={{ gap: example.gap }}
                   >
-                    <div className="ak-layer ak-layer-6 ak-frame ak-frame-field/0 h-8 shrink-0" />
-                    <div className="ak-layer ak-layer-6 ak-frame ak-frame-field/0 h-8 shrink-0" />
-                    <div className="ak-layer ak-layer-6 ak-frame ak-frame-field/0 h-8 shrink-0" />
+                    <div className="ak-layer ak-layer-6 h-8 shrink-0" />
+                    <div className="ak-layer ak-layer-6 h-8 shrink-0" />
+                    <div className="ak-layer ak-layer-6 h-8 shrink-0" />
                   </div>
                   <div className="mt-auto flex items-center justify-between pt-6">
                     <p className="font-semibold">{example.label}</p>
@@ -580,10 +580,7 @@ function SiteLanguageSection() {
         <div className="overflow-hidden ak-layer ak-frame ak-frame-card/4 ak-frame-ring">
           <div className={cn(foundationGrid, "min-h-48 gap-y-2")}>
             {Array.from({ length: 16 }, (_, index) => (
-              <div
-                key={index}
-                className="min-h-48 ak-layer ak-layer-4 ak-frame ak-frame-[1px]/0"
-              />
+              <div key={index} className="min-h-48 ak-layer ak-layer-4" />
             ))}
           </div>
           <p className="mt-3 font-mono text-xs/6 ink-muted">
