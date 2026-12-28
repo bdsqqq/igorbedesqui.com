@@ -11,6 +11,7 @@ import Tooltip from "@/components/ui/Tooltip";
 import type { Meta } from "@/components/ProjectStuff/Projects";
 import { MDX } from "@/components/MDX";
 import { Border } from "@/components/ui/Border";
+import { mediaRatio } from "@/lib/media-ratio";
 import { Image } from "@/components/ui/Image";
 
 import space_webm from "./-space.webm";
@@ -118,8 +119,11 @@ function IssWorkPage() {
             `}
           </MDX>
           <div className="grid grid-cols-2 gap-6 md:grid-cols-5 lg:grid-cols-11">
-            <figure className="md:col-span-2 lg:col-span-5">
-              <Border asWrapper media={iss_blur} className="relative z-31">
+            <figure
+              style={mediaRatio(iss_blur)}
+              className="md:col-span-2 lg:col-span-5"
+            >
+              <Border asWrapper className="relative z-31">
                 <Image className="ak-frame w-full" src={iss_blur} alt="" />
               </Border>
               <figcaption className="text-center text-sm/5 italic tracking-wide ink-muted">
@@ -128,8 +132,11 @@ function IssWorkPage() {
                 </MDX>
               </figcaption>
             </figure>
-            <figure className="md:col-span-3 lg:col-span-6">
-              <Border asWrapper media={iss_no_blur} className="relative z-31">
+            <figure
+              style={mediaRatio(iss_no_blur)}
+              className="md:col-span-3 lg:col-span-6"
+            >
+              <Border asWrapper className="relative z-31">
                 <Image className="ak-frame w-full" src={iss_no_blur} alt="" />
               </Border>
 

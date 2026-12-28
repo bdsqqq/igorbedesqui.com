@@ -5,6 +5,7 @@ import { renderServerComponent } from "@tanstack/react-start/rsc";
 import { MDX } from "@/components/MDX";
 import { Blur } from "@/components/ui/Blur";
 import { Border } from "@/components/ui/Border";
+import { mediaRatio } from "@/lib/media-ratio";
 import Tooltip from "@/components/ui/Tooltip";
 
 import pedro_thumb from "./-pedro.jpg";
@@ -100,8 +101,8 @@ function SchrodingerMinimalismContent() {
             `}
       </MDX>
 
-      <figure>
-        <Border asWrapper media={{ w: 3274, h: 2058 }}>
+      <figure style={mediaRatio({ w: 3274, h: 2058 })}>
+        <Border asWrapper>
           <video
             width={3274}
             height={2058}
@@ -121,8 +122,8 @@ function SchrodingerMinimalismContent() {
         </figcaption>
       </figure>
 
-      <figure>
-        <Border asWrapper media={{ w: 3274, h: 2058 }}>
+      <figure style={mediaRatio({ w: 3274, h: 2058 })}>
+        <Border asWrapper>
           <video
             width={3274}
             height={2058}

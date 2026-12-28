@@ -1,7 +1,8 @@
 "use client";
 
+import { mediaRatio, type MediaSize } from "@/lib/media-ratio";
 import { cn } from "@/lib/styling";
-import { Children, isValidElement, type CSSProperties, type Ref } from "react";
+import { Children, isValidElement, type Ref } from "react";
 import { Role } from "@ariakit/react";
 
 /**
@@ -27,9 +28,8 @@ const MANUALLY_ADDED_ELEMENTS_THAT_BEHAVE_LIKE_VOID = ["video"];
 
 export const shadowBorderStyles = "relative ak-frame [:where(&)]:ak-frame-ring";
 
-// max-h-none!: Image caps its height inline, which would undo the snap.
 const wrapperStyles =
-  "block ak-layer ak-layer-darken-2 [:where(&)]:ak-frame-card/0 [&>img]:ak-frame [&>video]:ak-frame [&>img]:snap-h-6 [&>img]:max-h-none! [&>video]:snap-h-6 [&>video]:object-cover";
+  "block ak-layer ak-layer-darken-2 [:where(&)]:ak-frame-card/0 [&>img]:ak-frame [&>video]:ak-frame [&>img]:h-auto [&>video]:h-auto";
 
 export type BorderProps = Omit<
   React.ComponentPropsWithRef<"span">,
@@ -40,8 +40,9 @@ export type BorderProps = Omit<
     | {
         asWrapper: true;
         children: React.ReactNode;
-        /** size of the full-width image or video inside; see snap-media. */
-        media?: { w: number; h: number };
+        /** size of the full-width image or video inside; see snap-media.
+         *  with a caption, put mediaRatio() on the figure instead. */
+        media?: MediaSize;
       }
     | { asWrapper?: false; children: React.ReactElement; media?: never }
   );
@@ -67,10 +68,6 @@ export function Border({
   ...rest
 }: BorderProps) {
   if (asWrapper) {
-    const wrapperStyle: CSSProperties & { "--media-ratio"?: number } = {
-      ...style,
-      "--media-ratio": media && media.w / media.h,
-    };
     return (
       <span
         className={cn(
@@ -79,7 +76,7 @@ export function Border({
           media && "snap-media",
           className,
         )}
-        style={wrapperStyle}
+        style={media ? { ...style, ...mediaRatio(media) } : style}
         ref={ref}
         {...rest}
       >

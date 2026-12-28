@@ -19,6 +19,7 @@ import { SidebarContent } from "@/components/ProjectStuff/ProjectLayout";
 import { Separator } from "@/ui/Separator";
 import { cn } from "@/lib/styling";
 import { Border } from "@/components/ui/Border";
+import { mediaRatio } from "@/lib/media-ratio";
 
 import { QuestionMarkCircledIcon } from "@radix-ui/react-icons";
 
@@ -192,8 +193,8 @@ function TheManualWorkPage() {
             <div
               className={cn("col-span-4 flex flex-col gap-y-6 lg:col-span-8")}
             >
-              <figure>
-                <Border asWrapper media={manual_1}>
+              <figure style={mediaRatio(manual_1)}>
+                <Border asWrapper>
                   <Image className="ak-frame w-full" alt="" src={manual_1} />
                 </Border>
                 <figcaption className="text-sm/5 italic tracking-wide ink-muted">
@@ -201,8 +202,8 @@ function TheManualWorkPage() {
                 </figcaption>
               </figure>
 
-              <figure>
-                <Border asWrapper media={manual_2}>
+              <figure style={mediaRatio(manual_2)}>
+                <Border asWrapper>
                   <Image className="ak-frame w-full" alt="" src={manual_2} />
                 </Border>
                 <figcaption className="text-sm/5 italic tracking-wide ink-muted">
@@ -215,8 +216,8 @@ function TheManualWorkPage() {
             <div
               className={cn("col-span-4 flex flex-col gap-y-6 lg:col-span-8")}
             >
-              <figure>
-                <Border asWrapper media={manual_5}>
+              <figure style={mediaRatio(manual_5)}>
+                <Border asWrapper>
                   <Image className="w-full " alt="" src={manual_5} />
                 </Border>
                 <figcaption className="text-sm/5 italic tracking-wide ink-muted">
@@ -227,12 +228,12 @@ function TheManualWorkPage() {
                 </figcaption>
               </figure>
 
-              <figure>
+              <figure style={mediaRatio(manual_4)}>
                 <div className="flex flex-col gap-6">
                   <Border asWrapper media={manual_3}>
                     <Image className="w-full" alt="" src={manual_3} />
                   </Border>
-                  <Border asWrapper media={manual_4}>
+                  <Border asWrapper>
                     <Image className="w-full" alt="" src={manual_4} />
                   </Border>
                 </div>

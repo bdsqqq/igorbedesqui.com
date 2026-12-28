@@ -253,16 +253,13 @@
   }
 }
 
-/* the same rounding where calc-size() is missing, for a frame around a
-   full-width image or video. Border sets --media-ratio. */
+/* media keeps its proportions, so the space that completes its last row goes
+   below it. --media-width is for media wider than its parent. */
 @utility snap-media {
-  @supports not (height: calc-size(auto, size)) {
-    container-type: inline-size;
-
-    & > :where(img, video) {
-      height: round(up, 100cqw / var(--media-ratio), --spacing(6));
-    }
-  }
+  --media-height: calc(var(--media-width, 100%) / var(--media-ratio));
+  margin-bottom: calc(
+    round(up, var(--media-height), --spacing(6)) - var(--media-height)
+  );
 }
 
 @utility type-block {
@@ -404,7 +401,7 @@
        above them stands in for the gap. */
     @supports not (height: calc-size(auto, size)) {
       & > figcaption {
-        @apply leading-6!;
+        @apply snap-media leading-6!;
       }
     }
   }
