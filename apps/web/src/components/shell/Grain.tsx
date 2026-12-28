@@ -1,10 +1,26 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
+import { cn } from "@/lib/styling";
 import { ScreenLayer } from "./ScreenLayer";
 import framernoiseUrl from "./-framernoise.png";
 
 export const Grain = () => {
   const grainRef = useRef<HTMLDivElement>(null);
+  const [besideBar, setBesideBar] = useState(false);
+
+  /**
+   * on the iphone duo, safari's buttons get a column to the right of the page.
+   * nothing of ours paints there, so the grain fades out instead of being cut.
+   */
+  useEffect(() => {
+    if (!CSS.supports("-webkit-touch-callout", "none")) return;
+
+    const update = () =>
+      setBesideBar(window.outerWidth > document.documentElement.clientWidth);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
 
   useEffect(() => {
     const grain = grainRef.current;
@@ -55,7 +71,12 @@ export const Grain = () => {
 
   return (
     <ScreenLayer className="z-40">
-      <div className="absolute inset-x-0 inset-y-[calc(-2*var(--screen-bleed))] overflow-hidden">
+      <div
+        className={cn(
+          "absolute inset-x-0 inset-y-[calc(-2*var(--screen-bleed))] overflow-hidden",
+          besideBar && "mask-r-from-[calc(100%-6rem)]",
+        )}
+      >
         <div
           ref={grainRef}
           data-annotations-ignore=""

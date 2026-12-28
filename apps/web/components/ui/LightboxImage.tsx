@@ -10,7 +10,7 @@ import {
 import { cn } from "@/lib/styling";
 import { isStaticImageData } from "@/lib/static-image";
 import { Cross2Icon, EnterFullScreenIcon } from "@radix-ui/react-icons";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, type MotionStyle } from "motion/react";
 import { Image } from "@/components/ui/Image";
 import { ComponentProps, useId, useState } from "react";
 import { assertOpenOwnership, type OpenStateProps } from "./ownership";
@@ -49,6 +49,13 @@ export const LightBox = ({
     ease: [0.32, 0.72, 0, 1] as const,
   };
 
+  // read by snap-media. on the frame because unpic mangles custom properties.
+  const frameStyle: MotionStyle & { "--image-ratio"?: number } = {
+    "--image-ratio": isStaticImageData(props.src)
+      ? props.src.w / props.src.h
+      : undefined,
+  };
+
   return (
     <Dialog
       open={open}
@@ -60,7 +67,12 @@ export const LightBox = ({
         layoutId={layoutId}
         transition={transition}
         asWrapper
-        className={cn("relative", open && "overflow-visible", className)}
+        className={cn(
+          "relative snap-media",
+          open && "overflow-visible",
+          className,
+        )}
+        style={frameStyle}
       >
         <>
           <MotionImage className="ak-frame w-full" {...props} ref={ref} />

@@ -197,9 +197,24 @@
 }
 
 /* rounds a content-sized height up to the spacing scale, so what follows stays
-   on the grid. browsers without calc-size() keep the natural height. */
+   on the grid. browsers without calc-size() keep the natural height; the check
+   is needed because the var() inside hides the bad value until it has won. */
 @utility snap-h-* {
-  height: calc-size(auto, round(up, size, --spacing(--value(integer))));
+  @supports (height: calc-size(auto, size)) {
+    height: calc-size(auto, round(up, size, --spacing(--value(integer))));
+  }
+}
+
+/* the same rounding where calc-size() is missing, for a frame around a
+   full-width image. the frame has to set --image-ratio. */
+@utility snap-media {
+  @supports not (height: calc-size(auto, size)) {
+    container-type: inline-size;
+
+    & > img {
+      height: round(up, 100cqw / var(--image-ratio), --spacing(6));
+    }
+  }
 }
 
 @utility type-block {
