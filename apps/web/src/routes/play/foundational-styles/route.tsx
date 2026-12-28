@@ -213,7 +213,7 @@ function FoundationalStylesPage() {
               {typeScale.map((type) => (
                 <div
                   key={type.name}
-                  className="grid snap-h-6 items-start gap-6 px-4 py-6 md:grid-cols-3 md:px-6"
+                  className="grid snap-h-6 items-start gap-3 px-4 py-3 md:grid-cols-3 md:gap-6 md:px-6 md:py-6"
                 >
                   <p className="font-mono text-xs/6 ink-muted">
                     text-{type.name} · {type.size} / {type.lineHeight}
@@ -325,7 +325,7 @@ function FoundationalStylesPage() {
               {spacing.map((space) => (
                 <div
                   key={space.name}
-                  className="grid grid-cols-[5rem_1fr_3rem] items-center gap-3 px-3 py-6 md:grid-cols-[8rem_1fr_5rem] md:px-6"
+                  className="grid grid-cols-[5rem_1fr_3rem] items-center gap-3 px-3 py-3 md:grid-cols-[8rem_1fr_5rem] md:px-6 md:py-6"
                 >
                   <p className="font-mono text-xs/6 ink-muted">
                     space-{space.name}

@@ -70,7 +70,7 @@ function IssWorkPage() {
           (In space, probably, don’t tell anyone)
         </p>
       </HeroBand>
-      <div className="mb-18" />
+      <div className="mb-12 md:mb-18" />
 
       <ProjectLayout projMeta={issMeta} nextProjMeta={nextFromIss}>
         <ProjectBand headline={{ bold: "01", thin: "Why?" }}>

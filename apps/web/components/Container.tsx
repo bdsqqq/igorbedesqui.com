@@ -46,7 +46,7 @@ function Container({
           <GridOverlay />
           <SpacingOverlay />
           <CornerOverlay />
-          <div className="relative flex min-h-[calc(round(down,100vh,1rlh)_-_96px)] w-full flex-col justify-between gap-18">
+          <div className="relative flex min-h-[calc(round(down,100vh,1rlh)_-_96px)] w-full flex-col justify-between gap-12 md:gap-18">
             <main
               {...mainProps}
               className={cn(

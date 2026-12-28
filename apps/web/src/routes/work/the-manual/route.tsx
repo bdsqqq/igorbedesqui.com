@@ -81,10 +81,10 @@ function TheManualWorkPage() {
         </span>
       </HeroBand>
 
-      <div className="flex flex-col gap-18">
+      <div className="flex flex-col gap-12 md:gap-18">
         <Band gridless id="why">
           <div className={cn(g)}>
-            <div className="prose col-span-4 mb-6 mt-18 type-flow lg:col-span-8 lg:col-start-2">
+            <div className="prose col-span-4 mb-6 mt-12 md:mt-18 type-flow lg:col-span-8 lg:col-start-2">
               <MDX
                 components={{
                   strong: (props) => <span className="ink-strong" {...props} />,

@@ -127,7 +127,7 @@ export const BandHeadline = ({
   return (
     <h2
       className={cn(
-        "mb-12 grid snap-h-6 items-end pr-16 md:sticky md:top-6 md:items-start",
+        "mb-6 grid snap-h-6 items-end pr-16 md:sticky md:top-6 md:mb-12 md:items-start",
         className,
       )}
       {...props}

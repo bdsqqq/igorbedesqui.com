@@ -139,7 +139,7 @@ function PlayIndexPage() {
 
   return (
     <Container>
-      <div className="flex flex-col gap-18">
+      <div className="flex flex-col gap-12 md:gap-18">
         <Band headline={{ bold: "01", thin: "Permutations" }}>
           <Permutations />
         </Band>

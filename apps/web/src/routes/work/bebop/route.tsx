@@ -69,7 +69,7 @@ function BebopWorkPage() {
           `}
         </MDX>
       </HeroBand>
-      <div className="mb-18" />
+      <div className="mb-12 md:mb-18" />
 
       <ProjectLayout projMeta={bebopMeta} nextProjMeta={nextFromBebop}>
         <ProjectBand options={{ padding: "none" }} gridless id="update">

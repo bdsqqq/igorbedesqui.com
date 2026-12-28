@@ -29,7 +29,7 @@ function Home() {
   const work = useWorkEntries().slice(0, 4);
   return (
     <Container key="index">
-      <div className="flex flex-col gap-18">
+      <div className="flex flex-col gap-12 md:gap-18">
         <Band gridless id="">
           <div className={cn(grid({ mode: "narrow" }), "mt-36")}>
             <div className="type-stack col-span-full md:col-start-2 md:col-end-7 lg:col-start-5 lg:col-end-12">

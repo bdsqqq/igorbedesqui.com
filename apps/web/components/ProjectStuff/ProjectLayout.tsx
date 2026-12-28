@@ -46,17 +46,17 @@ export function ProjectLayout({
       className={cn("page-grid", grid({ mode: "narrow" }), className)}
       {...props}
     >
-      <div className="col-span-full flex flex-col gap-18 md:col-end-7 lg:col-end-13">
+      <div className="col-span-full flex flex-col gap-12 md:gap-18 md:col-end-7 lg:col-end-13">
         {children}
       </div>
 
       <div className="sticky top-[1.5rem] z-aboveVignette col-span-full -my-2 h-fit max-h-[calc(100vh_-_4.5rem)] overflow-auto py-2 md:col-start-7 lg:col-start-13">
         {/* Mobile */}
-        <div className={cn(subGrid()(), "mt-18 gap-y-6 md:hidden")}>
+        <div className={cn(subGrid()(), "mt-12 gap-y-6 md:hidden")}>
           <SidebarContent projMeta={projMeta} />
           {nextProjMeta && (
             <>
-              <div className="type-stack col-span-4 mt-12">
+              <div className="type-stack col-span-4 mt-6">
                 <p className="ink-muted font-bold">Next project</p>
                 <span className="ink-base">
                   <StyledLink href={`/work/${nextProjMeta.urlSlug}`}>

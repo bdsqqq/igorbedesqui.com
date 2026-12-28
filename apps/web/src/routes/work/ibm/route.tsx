@@ -30,9 +30,9 @@ function IbmWorkPage() {
       <HeroBand heroVideo={{ webm: tapes_webm, mp4: tapes_mp4 }}>
         Creating web experiences for the enterprise of enterprises.
       </HeroBand>
-      <div className="mb-18" />
+      <div className="mb-12 md:mb-18" />
 
-      <div className="flex flex-col gap-18">
+      <div className="flex flex-col gap-12 md:gap-18">
         <Band gridless id="context">
           <div className={cn(grid({ mode: "narrow" }))}>
             <div className="type-block col-span-full text-xl md:col-span-5 lg:col-span-9">
