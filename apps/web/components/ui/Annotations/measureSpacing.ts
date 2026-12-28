@@ -23,6 +23,8 @@ export type Gap = {
   isLoose: boolean;
   /** the things on either side, unless they are images themselves. */
   subjects: Box[];
+  /** the ones whose edges can't be seen on the page. */
+  outlines: Box[];
 };
 
 const AXES = {
@@ -146,6 +148,17 @@ function collectItems(root: Element): Item[] {
 
   return [...items.values()].filter(
     (item) => item.bottom > item.top && item.right > item.left,
+  );
+}
+
+/** text never shows the box it is measured by, even inside a filled one. */
+function hasVisibleEdge({ element, isSolid }: Item) {
+  if (!isSolid) return false;
+  if (element.matches(IMAGES)) return true;
+  const style = getComputedStyle(element);
+  return (
+    !isTransparent(style.backgroundColor) ||
+    (px(style.borderTopWidth) > 0 && !isTransparent(style.borderTopColor))
   );
 }
 
@@ -307,6 +320,12 @@ function measureAxis(items: Item[], axis: Axis, origin: DOMRect): Gap[] {
     const size = pair.end - pair.start;
     const parts = findParts(pair, parent, axis);
     const previous = pairs.find((candidate) => candidate.after === before);
+    const toLayer = ({ top, bottom, left, right }: Box): Box => ({
+      top: top - origin.top,
+      bottom: bottom - origin.top,
+      left: left - origin.left,
+      right: right - origin.left,
+    });
     return [
       {
         axis,
@@ -331,12 +350,10 @@ function measureAxis(items: Item[], axis: Axis, origin: DOMRect): Gap[] {
           size > previous.end - previous.start - 1,
         subjects: [before, after]
           .filter(({ element }) => !element.matches(IMAGES))
-          .map(({ top, bottom, left, right }) => ({
-            top: top - origin.top,
-            bottom: bottom - origin.top,
-            left: left - origin.left,
-            right: right - origin.left,
-          })),
+          .map(toLayer),
+        outlines: [before, after]
+          .filter((item) => !hasVisibleEdge(item))
+          .map(toLayer),
       },
     ];
   });

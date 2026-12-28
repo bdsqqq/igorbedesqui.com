@@ -45,10 +45,18 @@ function Ruler({
 
 /** Rulers between things. When a gap is really several added together, each one
  * gets its own hatched block beside the total. A circled number means a title
- * sits no closer to its own text than to what came before it. */
+ * sits no closer to its own text than to what came before it. Things without a
+ * visible edge get a dashed outline of the box they are measured by. */
 export const SpacingOverlay = () => {
   const { annotations, layerRef, toggle, visible } =
     useAnnotations(placeSpacing);
+
+  // one thing can sit beside several gaps.
+  const outlines = new Map(
+    annotations
+      .flatMap((drawing) => drawing.outlines)
+      .map((box) => [Object.values(box).map(Math.round).join(":"), box]),
+  );
 
   return (
     <AnnotationLayer
@@ -58,6 +66,15 @@ export const SpacingOverlay = () => {
       onToggle={toggle}
       layerRef={layerRef}
     >
+      {/* no data-mark, or other overlays would keep their labels out of the
+          whole box. */}
+      {[...outlines].map(([key, box]) => (
+        <div
+          key={key}
+          className="absolute outline outline-dashed outline-current/50"
+          style={toStyle(box)}
+        />
+      ))}
       {annotations.map(({ axis, ruler, hole, blocks, labels, leader }) => (
         <div key={`${axis}:${ruler.top}:${ruler.left}`}>
           <Ruler axis={axis} ruler={ruler} hole={hole} />

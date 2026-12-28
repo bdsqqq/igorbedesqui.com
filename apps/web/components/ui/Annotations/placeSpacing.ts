@@ -19,6 +19,7 @@ export type Drawing = {
   blocks: Box[];
   labels: Label[];
   leader: Leader | null;
+  outlines: Box[];
 };
 type Detail = "full" | "blocks" | "bare" | "line";
 
@@ -77,6 +78,7 @@ function draw(
     blocks: [],
     labels: [],
     leader: null,
+    outlines: gap.outlines,
   };
   if (detail === "line") return drawing;
 
