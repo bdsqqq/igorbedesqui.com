@@ -202,18 +202,13 @@
   height: calc-size(auto, round(up, size, --spacing(--value(integer))));
 }
 
-/* safari trims text but has no calc-size(), so the trimmed part goes back as
-   padding. */
-@utility type-untrim {
-  @supports (text-box: trim-both cap alphabetic) and
-    (not (height: calc-size(auto, size))) {
-    padding-block: calc((1lh - 1cap) / 2);
-  }
-}
-
 @utility type-block {
-  @apply snap-h-6 type-untrim content-center;
-  text-box: trim-both cap alphabetic;
+  @apply snap-h-6 content-center;
+
+  /* trimmed text needs the rounding. untrimmed lines are whole rows already. */
+  @supports (height: calc-size(auto, size)) {
+    text-box: trim-both cap alphabetic;
+  }
 }
 
 /* sits a title closer to the text it introduces than to what came before.
@@ -223,10 +218,15 @@
 }
 
 @utility type-stack {
-  @apply flex flex-col justify-center gap-3 snap-h-6 type-untrim;
+  @apply flex flex-col justify-center snap-h-6;
 
-  & > :where(h1, h2, h3, h4, h5, h6, p, span, header, figcaption, ol, ul) {
-    text-box: trim-both cap alphabetic;
+  /* untrimmed lines already sit about this far apart. */
+  @supports (height: calc-size(auto, size)) {
+    @apply gap-3;
+
+    & > :where(h1, h2, h3, h4, h5, h6, p, span, header, figcaption, ol, ul) {
+      text-box: trim-both cap alphabetic;
+    }
   }
 }
 
@@ -332,7 +332,6 @@
 
   figure:has(> figcaption) {
     @apply type-stack justify-start gap-2;
-    padding-block: 0;
   }
 
   /* Prose stuff */

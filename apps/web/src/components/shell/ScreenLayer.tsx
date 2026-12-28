@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/styling";
 
 /**
@@ -53,9 +53,36 @@ export function ScreenLayer({
   className?: string;
   children: ReactNode;
 }) {
+  const riderRef = useRef<HTMLDivElement>(null);
+
+  /**
+   * when the page's height changes, safari keeps painting the ride with the
+   * old distance, while reporting the right position. restarting it helps,
+   * but blinks if done on every frame of the url bar resizing, so wait.
+   */
+  useEffect(() => {
+    const rider = riderRef.current;
+    if (!rider || !CSS.supports("-webkit-touch-callout", "none")) return;
+
+    let settled: ReturnType<typeof setTimeout> | undefined;
+    const observer = new ResizeObserver(() => {
+      clearTimeout(settled);
+      settled = setTimeout(() => {
+        rider.style.animationName = "none";
+        void rider.offsetHeight;
+        rider.style.animationName = "";
+      }, 200);
+    });
+    observer.observe(rider);
+    return () => {
+      clearTimeout(settled);
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <div className={cn("screen-layer", className)}>
-      <div className="screen-layer-rider">
+      <div ref={riderRef} className="screen-layer-rider">
         <div className="screen-layer-viewport">{children}</div>
       </div>
     </div>
