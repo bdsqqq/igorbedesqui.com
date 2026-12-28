@@ -122,7 +122,7 @@ function PopoverContent({
 export { Popover, PopoverTrigger, PopoverContent, StyledPopoverTrigger };
 
 const tooltipVariants = cva(
-  "surface-popover ak-layer ak-frame ak-frame-card ak-frame-border ak-edge-15 shadow-md outline-none z-10",
+  "surface-popover ak-layer ak-frame ak-frame-card ak-frame-border ak-edge-15 shadow-md outline-none z-aboveVignette",
   {
     variants: {
       bg: { standard: "ak-layer-lighten-6", subtle: "" },

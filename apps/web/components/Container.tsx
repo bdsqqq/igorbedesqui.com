@@ -28,7 +28,7 @@ function Container({
 }: ContainerProps) {
   return (
     <>
-      <div className="bg-canvas pointer-events-none absolute inset-0 z-30 opacity-0 motion-safe:animate-fadeOut" />
+      <div className="bg-canvas pointer-events-none absolute inset-0 z-38 opacity-0 motion-safe:animate-fadeOut" />
 
       <div className={cn("relative mx-auto max-w-7xl", className)} {...props}>
         <div className="relative min-h-screen">

@@ -120,8 +120,9 @@
     inset 0px 0px 0px 1px var(--tw-shadow-color),
     inset 0px 1px 0px var(--tw-shadow-color);
 
-  --z-vignette: 10;
-  --z-aboveVignette: 11;
+  /* over the page and its annotations (35), under the grain (40). */
+  --z-index-vignette: 36;
+  --z-index-aboveVignette: 37;
 }
 
 /* ak-layer re-derives its own text color, so rows ignored their list's dimmed

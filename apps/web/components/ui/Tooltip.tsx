@@ -128,7 +128,7 @@ export default function Tooltip({
 }
 
 const tooltipVariants = cva(
-  "surface-tooltip ak-layer ak-frame ak-frame-field ak-frame-border ak-edge-20 shadow-sm",
+  "surface-tooltip ak-layer ak-frame ak-frame-field ak-frame-border ak-edge-20 z-aboveVignette shadow-sm",
   {
     variants: {
       bg: { standard: "ak-layer-lighten-6", subtle: "" },

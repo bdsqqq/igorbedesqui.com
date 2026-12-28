@@ -188,7 +188,7 @@ export function ScalesInputs() {
                 sameWidth={false}
                 fitViewport
                 className={cn(
-                  "surface-popover ak-layer ak-layer-lighten-6 ak-frame ak-frame-card/1 ak-frame-border z-10 shadow-sm",
+                  "surface-popover ak-layer ak-layer-lighten-6 ak-frame ak-frame-card/1 ak-frame-border z-aboveVignette shadow-sm",
                 )}
               >
                 {filteredPreDefinedScales.map((scale) => (
