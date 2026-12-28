@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/styling";
-import { Children, isValidElement, type Ref } from "react";
+import { Children, isValidElement, type CSSProperties, type Ref } from "react";
 import { Role } from "@ariakit/react";
 
 /**
@@ -37,8 +37,13 @@ export type BorderProps = Omit<
 > & {
   ref?: Ref<HTMLElement>;
 } & (
-    | { asWrapper: true; children: React.ReactNode }
-    | { asWrapper?: false; children: React.ReactElement }
+    | {
+        asWrapper: true;
+        children: React.ReactNode;
+        /** size of the full-width image or video inside; see snap-media. */
+        media?: { w: number; h: number };
+      }
+    | { asWrapper?: false; children: React.ReactElement; media?: never }
   );
 
 /**
@@ -55,14 +60,26 @@ export type BorderProps = Omit<
 export function Border({
   children,
   asWrapper,
+  media,
   className,
+  style,
   ref,
   ...rest
 }: BorderProps) {
   if (asWrapper) {
+    const wrapperStyle: CSSProperties & { "--media-ratio"?: number } = {
+      ...style,
+      "--media-ratio": media && media.w / media.h,
+    };
     return (
       <span
-        className={cn(shadowBorderStyles, wrapperStyles, className)}
+        className={cn(
+          shadowBorderStyles,
+          wrapperStyles,
+          media && "snap-media",
+          className,
+        )}
+        style={wrapperStyle}
         ref={ref}
         {...rest}
       >
@@ -110,6 +127,7 @@ export function Border({
       return (
         <span
           className={cn(shadowBorderStyles, wrapperStyles, className)}
+          style={style}
           ref={ref}
           {...rest}
         >
@@ -122,6 +140,7 @@ export function Border({
   return (
     <Role.span
       className={cn(shadowBorderStyles, className)}
+      style={style}
       ref={ref}
       {...rest}
       render={child}

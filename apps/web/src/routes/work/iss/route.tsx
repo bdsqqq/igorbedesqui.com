@@ -119,7 +119,7 @@ function IssWorkPage() {
           </MDX>
           <div className="grid grid-cols-2 gap-6 md:grid-cols-5 lg:grid-cols-11">
             <figure className="md:col-span-2 lg:col-span-5">
-              <Border asWrapper className="relative z-31">
+              <Border asWrapper media={iss_blur} className="relative z-31">
                 <Image className="ak-frame w-full" src={iss_blur} alt="" />
               </Border>
               <figcaption className="text-center text-sm/5 italic tracking-wide ink-muted">
@@ -129,7 +129,7 @@ function IssWorkPage() {
               </figcaption>
             </figure>
             <figure className="md:col-span-3 lg:col-span-6">
-              <Border asWrapper className="relative z-31">
+              <Border asWrapper media={iss_no_blur} className="relative z-31">
                 <Image className="ak-frame w-full" src={iss_no_blur} alt="" />
               </Border>
 
@@ -146,7 +146,7 @@ function IssWorkPage() {
         </ProjectBand>
         <ProjectBand headline={{ bold: "03", thin: "Result" }}>
           <figure>
-            <Border asWrapper className="relative z-31">
+            <Border asWrapper media={iss_full} className="relative z-31">
               <Image
                 className="ak-frame w-full"
                 src={iss_full}

@@ -254,13 +254,13 @@
 }
 
 /* the same rounding where calc-size() is missing, for a frame around a
-   full-width image. the frame has to set --image-ratio. */
+   full-width image or video. Border sets --media-ratio. */
 @utility snap-media {
   @supports not (height: calc-size(auto, size)) {
     container-type: inline-size;
 
-    & > img {
-      height: round(up, 100cqw / var(--image-ratio), --spacing(6));
+    & > :where(img, video) {
+      height: round(up, 100cqw / var(--media-ratio), --spacing(6));
     }
   }
 }
@@ -394,7 +394,19 @@
   }
 
   figure:has(> figcaption) {
-    @apply type-stack justify-start gap-2;
+    @apply type-stack justify-start;
+
+    @supports (height: calc-size(auto, size)) {
+      @apply gap-2;
+    }
+
+    /* whole-row lines where the figure's height can't be rounded; the space
+       above them stands in for the gap. */
+    @supports not (height: calc-size(auto, size)) {
+      & > figcaption {
+        @apply leading-6!;
+      }
+    }
   }
 
   /* Prose stuff */

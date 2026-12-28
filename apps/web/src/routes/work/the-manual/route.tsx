@@ -121,8 +121,10 @@ function TheManualWorkPage() {
               </MDX>
             </div>
             <div className="relative col-span-full lg:col-start-1 lg:col-end-14">
-              <Border asWrapper>
+              <Border asWrapper media={{ w: 1920, h: 1080 }}>
                 <video
+                  width={1920}
+                  height={1080}
                   className="ak-frame w-full"
                   autoPlay={false}
                   controls={true}
@@ -191,7 +193,7 @@ function TheManualWorkPage() {
               className={cn("col-span-4 flex flex-col gap-y-6 lg:col-span-8")}
             >
               <figure>
-                <Border asWrapper>
+                <Border asWrapper media={manual_1}>
                   <Image className="ak-frame w-full" alt="" src={manual_1} />
                 </Border>
                 <figcaption className="text-sm/5 italic tracking-wide ink-muted">
@@ -200,7 +202,7 @@ function TheManualWorkPage() {
               </figure>
 
               <figure>
-                <Border asWrapper>
+                <Border asWrapper media={manual_2}>
                   <Image className="ak-frame w-full" alt="" src={manual_2} />
                 </Border>
                 <figcaption className="text-sm/5 italic tracking-wide ink-muted">
@@ -214,7 +216,7 @@ function TheManualWorkPage() {
               className={cn("col-span-4 flex flex-col gap-y-6 lg:col-span-8")}
             >
               <figure>
-                <Border asWrapper>
+                <Border asWrapper media={manual_5}>
                   <Image className="w-full " alt="" src={manual_5} />
                 </Border>
                 <figcaption className="text-sm/5 italic tracking-wide ink-muted">
@@ -227,10 +229,10 @@ function TheManualWorkPage() {
 
               <figure>
                 <div className="flex flex-col gap-6">
-                  <Border asWrapper>
+                  <Border asWrapper media={manual_3}>
                     <Image className="w-full" alt="" src={manual_3} />
                   </Border>
-                  <Border asWrapper>
+                  <Border asWrapper media={manual_4}>
                     <Image className="w-full" alt="" src={manual_4} />
                   </Border>
                 </div>

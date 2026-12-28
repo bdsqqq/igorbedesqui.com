@@ -106,8 +106,10 @@ function BorderExamples() {
       <Border>
         <div className="ak-layer ak-layer-8 ak-frame ak-frame-card/0 h-44 md:col-span-2 lg:col-span-3 bg-gradient-to-l from-(--ak-edge) to-(--ak-layer)" />
       </Border>
-      <Border asWrapper className="md:col-span-5">
+      <Border asWrapper media={{ w: 1920, h: 1080 }} className="md:col-span-5">
         <video
+          width={1920}
+          height={1080}
           className="ak-frame ak-frame-cover ak-frame-start ak-frame-end w-full"
           autoPlay={false}
           controls={true}
@@ -118,7 +120,7 @@ function BorderExamples() {
           <source src={reading_progress_mp4} type="video/mp4" />
         </video>
       </Border>
-      <Border asWrapper className="md:col-span-7">
+      <Border asWrapper media={manual_2} className="md:col-span-7">
         <Image
           className="ak-frame ak-frame-cover ak-frame-start ak-frame-end w-full"
           alt=""

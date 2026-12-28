@@ -101,8 +101,11 @@ function SchrodingerMinimalismContent() {
       </MDX>
 
       <figure>
-        <Border asWrapper>
+        <Border asWrapper media={{ w: 3274, h: 2058 }}>
           <video
+            width={3274}
+            height={2058}
+            className="w-full"
             poster={pedro_thumb}
             autoPlay={true}
             controls={false}
@@ -119,8 +122,11 @@ function SchrodingerMinimalismContent() {
       </figure>
 
       <figure>
-        <Border asWrapper>
+        <Border asWrapper media={{ w: 3274, h: 2058 }}>
           <video
+            width={3274}
+            height={2058}
+            className="w-full"
             poster={los_feliz_thumb}
             autoPlay={true}
             controls={false}

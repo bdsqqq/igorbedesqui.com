@@ -134,7 +134,11 @@ function BebopWorkPage() {
           </MDX>
           <div className="grid min-h-0 grid-cols-4 items-start gap-6 md:grid-cols-5 lg:grid-cols-11">
             <div className="col-span-1 lg:col-span-3">
-              <Border asWrapper className="relative z-31">
+              <Border
+                asWrapper
+                media={smartphoneScreenshot}
+                className="relative z-31"
+              >
                 <Image
                   className="ak-frame w-full"
                   src={smartphoneScreenshot}
@@ -143,7 +147,11 @@ function BebopWorkPage() {
               </Border>
             </div>
             <div className="col-span-3 md:col-span-4 lg:col-span-8">
-              <Border asWrapper className="relative z-31">
+              <Border
+                asWrapper
+                media={desktopScreenshot}
+                className="relative z-31"
+              >
                 <Image
                   className="ak-frame w-full"
                   src={desktopScreenshot}
