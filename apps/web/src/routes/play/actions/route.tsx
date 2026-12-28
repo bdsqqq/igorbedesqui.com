@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/route-catalog";
 import * as Ariakit from "@ariakit/react";
-import { Button } from "~/routes/library/button/-button";
 
 const menuItemClass =
   "ak-layer ak-layer-transparent ak-frame ak-frame-field/1.5 px-3 hover:ak-state-8 data-active-item:ak-state-8 disabled:ink-muted cursor-default";
@@ -11,7 +10,7 @@ function Example() {
   const placement = Ariakit.useStoreState(menu, "currentPlacement");
   return (
     <Ariakit.MenuProvider store={menu}>
-      <Ariakit.MenuButton render={<Button />}>
+      <Ariakit.MenuButton>
         Actions
         <Ariakit.MenuButtonArrow />
       </Ariakit.MenuButton>
