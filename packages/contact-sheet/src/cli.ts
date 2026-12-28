@@ -6,10 +6,9 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join, resolve } from "node:path";
-import { setTimeout as wait } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import { build } from "esbuild";
-import { findBrowser, launch, type Page } from "./browser.ts";
+import { type Browser, findBrowser, launch, type Page } from "./browser.ts";
 
 const usage = `usage: pnpm contact-sheet --after <url>
   --before   default https://igorbedesqui.com
@@ -58,6 +57,9 @@ const labels: Record<Mode, string> = {
   corner: "corners",
 };
 const shell = ".relative.min-h-screen";
+// one browser is slower. past this the gpu is the limit, and more is no faster.
+const BROWSERS = 3;
+const TABS = 4;
 const here = import.meta.dirname;
 const app = resolve(here, "../../../apps/web");
 
@@ -80,8 +82,7 @@ if (!browserPath)
 const out = args.out
   ? resolve(process.env.INIT_CWD ?? ".", args.out)
   : mkdtempSync("/tmp/contact-sheet-");
-mkdirSync(join(out, "full"), { recursive: true });
-mkdirSync(join(out, "small"), { recursive: true });
+mkdirSync(join(out, "images"), { recursive: true });
 
 function findRoutes(): string[] {
   if (args.routes)
@@ -164,7 +165,90 @@ const gridShows = (page: Page) =>
 const pageHeight = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollHeight);
 
-async function shoot(job: Job, rulerScript: string | undefined): Promise<Shot> {
+/** Runs in the page. Resolves once it is hydrated, everything in it has loaded,
+ * and its intro animations are over. */
+async function settle(isApp: boolean): Promise<boolean> {
+  const frame = () => new Promise(requestAnimationFrame);
+  const isFixed = (node: Node | null): boolean => {
+    for (let at = node; at instanceof Element; at = at.parentElement)
+      if (getComputedStyle(at).position === "fixed") return true;
+    return false;
+  };
+
+  const work = async () => {
+    let lastChange = performance.now();
+    // the grain never stops moving, but it's in a fixed layer.
+    new MutationObserver((records) => {
+      if (records.some(({ target }) => !isFixed(target)))
+        lastChange = performance.now();
+    }).observe(document.body, {
+      attributes: true,
+      characterData: true,
+      childList: true,
+      subtree: true,
+    });
+
+    const isHydrated = () => {
+      const content = document.querySelector("main *, body > *");
+      return (
+        content !== null &&
+        Object.keys(content).some((key) => key.startsWith("__reactFiber"))
+      );
+    };
+    while (isApp && !isHydrated()) await frame();
+
+    for (const image of document.images) image.loading = "eager";
+    await Promise.all([
+      document.fonts.ready,
+      ...[...document.images].map((image) => image.decode().catch(() => {})),
+      ...[...document.querySelectorAll("video")].map(async (video) => {
+        if (!video.autoplay) return;
+        while (video.readyState < 2 && !video.error) await frame();
+        // the same frame every time, so two versions can be compared.
+        video.pause();
+        video.currentTime = 0;
+        while (video.seeking) await frame();
+      }),
+    ]);
+
+    // spinners never end, and scroll timelines don't run on their own.
+    const isPlaying = (animation: Animation) =>
+      animation.playState === "running" &&
+      animation.timeline instanceof DocumentTimeline &&
+      Number.isFinite(animation.effect?.getComputedTiming().endTime);
+    while (
+      document.getAnimations().some(isPlaying) ||
+      performance.now() - lastChange < 100
+    )
+      await frame();
+
+    // a full-page shot draws fixed layers once, in the middle of the page.
+    for (const element of document.querySelectorAll<HTMLElement>("body *"))
+      if (getComputedStyle(element).position === "fixed")
+        element.style.setProperty("visibility", "hidden", "important");
+    return true;
+  };
+  return Promise.race([
+    work(),
+    new Promise<boolean>((done) => setTimeout(() => done(false), 10_000)),
+  ]);
+}
+
+/** Runs in the page. Long enough for rulers to be measured and drawn. */
+async function nextFrames() {
+  for (let count = 0; count < 3; count += 1)
+    await new Promise(requestAnimationFrame);
+  for (const animation of document.getAnimations())
+    if (Number.isFinite(animation.effect?.getComputedTiming().endTime))
+      animation.finish();
+  await new Promise(requestAnimationFrame);
+}
+
+async function shoot(
+  browser: Browser,
+  job: Job,
+  rulerScript: string | undefined,
+): Promise<Shot> {
   const { route, width, side } = job;
   const page = await browser.open({
     width,
@@ -176,27 +260,8 @@ async function shoot(job: Job, rulerScript: string | undefined): Promise<Shot> {
     page.onError((message) => problems.push(message.slice(0, 160)));
     const status = await page.goto(bases[side] + route);
     if (status >= 400) problems.push(`http ${status}`);
-    await wait(1800);
-
-    // scroll through once so lazy images and scroll effects are in place.
-    await page.evaluate(async () => {
-      for (const image of document.images) image.loading = "eager";
-      for (let y = 0; y < document.documentElement.scrollHeight; y += 500) {
-        scrollTo(0, y);
-        await new Promise((done) => setTimeout(done, 60));
-      }
-      scrollTo(0, 0);
-    });
-    await wait(1200);
-
-    // a full-page shot draws fixed layers once, in the middle of the page.
-    await page.evaluate(() => {
-      for (const element of document.querySelectorAll<HTMLElement>("body *")) {
-        if (getComputedStyle(element).position === "fixed") {
-          element.style.setProperty("visibility", "hidden", "important");
-        }
-      }
-    });
+    if (!(await page.evaluate(settle, status < 400)))
+      problems.push("still changing after 10s");
     const broken = await page.evaluate(
       () =>
         [...document.images].filter(
@@ -225,118 +290,36 @@ async function shoot(job: Job, rulerScript: string | undefined): Promise<Shot> {
           js: rulerScript,
         },
       );
-      await wait(300);
+      await page.evaluate(nextFrames);
     }
 
     const height = await pageHeight(page);
     const images: Shot["images"] = {};
     const snap = async (mode: Mode) => {
       const name = `${route.replaceAll("/", "_")}-${width}-${side}-${mode}`;
-      writeFileSync(
-        join(out, "full", `${name}.jpg`),
-        await page.screenshot(88),
-      );
+      const image = await page.screenshot(width < 500 ? 440 : 900, 60);
+      writeFileSync(join(out, "images", `${name}.webp`), image);
+      bytes[width] = (bytes[width] ?? 0) + image.length;
       images[mode] = name;
     };
     await snap("off");
+    let shown: Ruler | undefined;
     for (const ruler of hasRulers ? rulers : []) {
+      if (shown) await toggle(page, shown);
       await toggle(page, ruler);
-      await wait(700);
+      shown = ruler;
+      await page.evaluate(nextFrames);
       // the grid shows on every page. the others can have nothing to measure.
       if (ruler === "grid" && !(await gridShows(page)))
         problems.push("the grid didn't show");
       if ((await pageHeight(page)) !== height)
         problems.push(`${ruler} rulers moved the page`);
       await snap(ruler);
-      await toggle(page, ruler);
-      await wait(300);
     }
     return { ...job, status, height, images, problems };
   } finally {
     await page.close();
   }
-}
-
-async function pool<T>(
-  items: T[],
-  size: number,
-  work: (item: T) => Promise<void>,
-) {
-  const queue = [...items];
-  await Promise.all(
-    Array.from({ length: size }, async () => {
-      for (let item = queue.shift(); item !== undefined; item = queue.shift())
-        await work(item);
-    }),
-  );
-}
-
-/** Shrinks the shots until the page fits html_render's 25 MiB limit once inlined. */
-async function shrink(shots: Shot[]): Promise<number> {
-  const names = shots.flatMap((shot) =>
-    Object.values(shot.images).map((name) => ({
-      name,
-      width: shot.width < 500 ? 440 : 900,
-    })),
-  );
-  const pages = await Promise.all(
-    Array.from({ length: 5 }, () => browser.open()),
-  );
-  let size = 0;
-  for (const [quality, scale] of [
-    [0.4, 1],
-    [0.26, 1],
-    [0.16, 1],
-    [0.16, 0.75],
-    [0.1, 0.6],
-  ] as const) {
-    size = 0;
-    const queue = [...names];
-    await Promise.all(
-      pages.map(async (page) => {
-        for (let item = queue.shift(); item; item = queue.shift()) {
-          const full = readFileSync(join(out, "full", `${item.name}.jpg`));
-          const small = await page.evaluate(toWebp, {
-            jpeg: full.toString("base64"),
-            width: Math.round(item.width * scale),
-            quality,
-          });
-          const data = Buffer.from(small, "base64");
-          writeFileSync(join(out, "small", `${item.name}.webp`), data);
-          size += data.length;
-        }
-      }),
-    );
-    // inlining as base64 adds a third.
-    if ((size * 4) / 3 < 23 * 1024 * 1024) return size;
-  }
-  console.warn(
-    "! too big for html_render even at the lowest quality. use fewer --routes or --widths",
-  );
-  return size;
-}
-
-/** Runs in the browser, which can already resize and encode images. */
-async function toWebp(shot: { jpeg: string; width: number; quality: number }) {
-  const image = new Image();
-  image.src = `data:image/jpeg;base64,${shot.jpeg}`;
-  await image.decode();
-  // webp stops at 16383px, and the longest pages pass it.
-  const scale = Math.min(
-    1,
-    shot.width / image.naturalWidth,
-    16000 / image.naturalHeight,
-  );
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(image.naturalWidth * scale);
-  canvas.height = Math.round(image.naturalHeight * scale);
-  const context = canvas.getContext("2d");
-  if (!context) throw new Error("no canvas");
-  context.imageSmoothingQuality = "high";
-  context.drawImage(image, 0, 0, canvas.width, canvas.height);
-  const url = canvas.toDataURL("image/webp", shot.quality);
-  if (!url.startsWith("data:image/webp")) throw new Error("webp failed");
-  return url.slice(url.indexOf(",") + 1);
 }
 
 const escape = (text: string) =>
@@ -346,7 +329,7 @@ const escape = (text: string) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char] ?? char,
   );
 
-function renderPage(shots: Shot[]): string {
+function renderPage(shots: Shot[], widths: number[]): string {
   const find = (route: string, width: number, side: Side) =>
     shots.find(
       (shot) =>
@@ -361,7 +344,7 @@ function renderPage(shots: Shot[]): string {
     const name = shot.images[mode];
     if (!name) return "";
     const title = `${shot.route} ${shot.side}, ${labels[mode]}`;
-    return `<button class="t" data-m="${mode}" aria-expanded="false" aria-label="${escape(title)}: open full page"><img loading="lazy" data-k="${shot.side}" alt="${escape(title)}" src="${escape(join(out, "small", `${name}.webp`))}"></button>`;
+    return `<button class="t" data-m="${mode}" aria-expanded="false" aria-label="${escape(title)}: open full page"><img loading="lazy" data-k="${shot.side}" alt="${escape(title)}" src="${escape(join(out, "images", `${name}.webp`))}"></button>`;
   };
 
   const section = (route: string, width: number) => {
@@ -432,39 +415,65 @@ big.scrollTop=0});
 </script></body></html>`;
 }
 
-const rulerScript = await buildRulers();
-const browser = await launch(browserPath).catch((error: unknown) =>
-  fail(`${browserPath} didn't start: ${String(error)}`),
-);
+const bytes: Record<number, number> = {};
+const [rulerScript, ...browsers] = await Promise.all([
+  buildRulers(),
+  ...Array.from({ length: BROWSERS }, () => launch(browserPath)),
+]).catch((error: unknown) => fail(String(error)));
 const jobs = routes.flatMap((route) =>
   widths.flatMap((width) => sides.map((side) => ({ route, width, side }))),
 );
+const queue = [...jobs];
 const shots: Shot[] = [];
 const failures: string[] = [];
-await pool(jobs, 5, async (job) => {
-  const attempt = () => shoot(job, rulerScript);
-  try {
-    // dev servers reload while they compile a route for the first time.
-    shots.push(await attempt().catch(attempt));
-  } catch (error) {
-    failures.push(
-      `${job.route} ${job.width} ${job.side}: ${String(error).split("\n")[0]}`,
-    );
+const work = async (browser: Browser) => {
+  for (let job = queue.shift(); job; job = queue.shift()) {
+    const attempt = () => shoot(browser, job, rulerScript);
+    try {
+      // dev servers reload while they compile a route for the first time.
+      shots.push(await attempt().catch(attempt));
+    } catch (error) {
+      failures.push(
+        `${job.route} ${job.width} ${job.side}: ${String(error).split("\n")[0]}`,
+      );
+    }
   }
-});
+};
+await Promise.all(
+  browsers.flatMap((browser) =>
+    Array.from({ length: TABS }, () => work(browser)),
+  ),
+);
+for (const browser of browsers) browser.close();
 if (!shots.length) {
-  browser.close();
   console.error(failures.join("\n"));
   process.exit(1);
 }
 
-const size = await shrink(shots);
-browser.close();
-const sheet = join(out, "sheet.html");
-writeFileSync(sheet, renderPage(shots));
+// they finish in any order.
+const place = (shot: Shot) =>
+  jobs.findIndex(
+    ({ route, width, side }) =>
+      route === shot.route && width === shot.width && side === shot.side,
+  );
+shots.sort((a, b) => place(a) - place(b));
+
+// html_render takes 25 MiB, and inlining the images as base64 adds a third.
+const isTooBig = (some: number[]) =>
+  some.reduce((sum, width) => sum + (bytes[width] ?? 0), 0) * (4 / 3) >
+  24 * 1024 * 1024;
+const sheets = isTooBig(widths) ? widths.map((width) => [width]) : [widths];
+for (const some of sheets) {
+  const name =
+    sheets.length > 1 ? `sheet-${some.join("-")}.html` : "sheet.html";
+  writeFileSync(join(out, name), renderPage(shots, some));
+  console.log(join(out, name));
+  if (isTooBig(some))
+    console.log("! too big for html_render. use fewer --routes");
+}
 
 console.log(
-  `${sheet}\n${routes.length} routes, ${shots.length}/${jobs.length} pages captured, ${(size / 1e6).toFixed(1)} MB`,
+  `${routes.length} routes, ${shots.length}/${jobs.length} pages captured`,
 );
 for (const shot of shots) {
   for (const problem of new Set(shot.problems))

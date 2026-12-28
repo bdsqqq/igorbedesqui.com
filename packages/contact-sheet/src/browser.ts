@@ -7,9 +7,9 @@ import { delimiter, join } from "node:path";
  * https://chromedevtools.github.io/devtools-protocol */
 type Commands = {
   "Target.createBrowserContext": [object, { browserContextId: string }];
-  "Target.disposeBrowserContext": [{ browserContextId: string }, object];
+  "Target.closeTarget": [{ targetId: string }, object];
   "Target.createTarget": [
-    { url: string; browserContextId: string },
+    { url: string; browserContextId: string; newWindow: boolean },
     { targetId: string },
   ];
   "Target.attachToTarget": [
@@ -36,9 +36,10 @@ type Commands = {
   "Page.navigate": [{ url: string }, { errorText?: string }];
   "Page.captureScreenshot": [
     {
-      format: "jpeg";
+      format: "webp";
       quality: number;
       captureBeyondViewport: boolean;
+      optimizeForSpeed: boolean;
       clip: {
         x: number;
         y: number;
@@ -188,6 +189,9 @@ export async function launch(executable: string) {
       socket.send(JSON.stringify({ id, method, params, sessionId }));
     });
 
+  // shared, so pages reuse each other's downloads.
+  const context = await send("Target.createBrowserContext", {});
+
   const open = async ({
     width = 1280,
     height = 900,
@@ -199,9 +203,10 @@ export async function launch(executable: string) {
     scale?: number;
     scheme?: "dark" | "light";
   } = {}) => {
-    const context = await send("Target.createBrowserContext", {});
     const { targetId } = await send("Target.createTarget", {
       url: "about:blank",
+      // a tab behind another one stops drawing.
+      newWindow: true,
       ...context,
     });
     const { sessionId } = await send("Target.attachToTarget", {
@@ -293,23 +298,31 @@ export async function launch(executable: string) {
           for (const off of offs) off();
         }
       },
-      /** The whole page, not only the part in view. */
-      screenshot: async (quality: number) => {
+      /** The whole page, not only the part in view, drawn `width` pixels wide. */
+      screenshot: async (width: number, quality: number) => {
         const size = await evaluate(() => ({
           width: document.documentElement.scrollWidth,
           height: document.documentElement.scrollHeight,
+          density: devicePixelRatio,
         }));
+        const scale = Math.min(
+          1,
+          width / (size.width * size.density),
+          // webp stops at 16383px, and the longest pages pass it.
+          16000 / (size.height * size.density),
+        );
         const { data } = await call("Page.captureScreenshot", {
-          format: "jpeg",
+          format: "webp",
           quality,
           captureBeyondViewport: true,
-          clip: { x: 0, y: 0, ...size, scale: 1 },
+          optimizeForSpeed: true,
+          clip: { x: 0, y: 0, width: size.width, height: size.height, scale },
         });
         return Buffer.from(data, "base64");
       },
       close: async () => {
         for (const listener of owned) listeners.delete(listener);
-        await send("Target.disposeBrowserContext", context);
+        await send("Target.closeTarget", { targetId });
       },
     };
   };
