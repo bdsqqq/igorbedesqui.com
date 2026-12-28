@@ -142,8 +142,12 @@
   }
 
   width: 100%;
-  max-width: min(48rlh, round(down, 100%, var(--columns) * 1rlh));
   margin-inline: auto;
+
+  /* narrower phones can't spare the width that rounding costs. */
+  @media (width >= 24rem) {
+    max-width: min(48rlh, round(down, 100%, var(--columns) * 1rlh));
+  }
 }
 
 /* covers the screen, including what ios safari shows behind its bars. see
@@ -198,8 +202,17 @@
   height: calc-size(auto, round(up, size, --spacing(--value(integer))));
 }
 
+/* safari trims text but has no calc-size(), so the trimmed part goes back as
+   padding. */
+@utility type-untrim {
+  @supports (text-box: trim-both cap alphabetic) and
+    (not (height: calc-size(auto, size))) {
+    padding-block: calc((1lh - 1cap) / 2);
+  }
+}
+
 @utility type-block {
-  @apply snap-h-6 content-center;
+  @apply snap-h-6 type-untrim content-center;
   text-box: trim-both cap alphabetic;
 }
 
@@ -210,7 +223,7 @@
 }
 
 @utility type-stack {
-  @apply flex flex-col justify-center gap-3 snap-h-6;
+  @apply flex flex-col justify-center gap-3 snap-h-6 type-untrim;
 
   & > :where(h1, h2, h3, h4, h5, h6, p, span, header, figcaption, ol, ul) {
     text-box: trim-both cap alphabetic;
@@ -319,6 +332,7 @@
 
   figure:has(> figcaption) {
     @apply type-stack justify-start gap-2;
+    padding-block: 0;
   }
 
   /* Prose stuff */

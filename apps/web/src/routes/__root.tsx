@@ -95,7 +95,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             />
             <Fade
               to="bottom"
-              className="-bottom-(--screen-bleed) h-[calc(100%/3+var(--screen-bleed))] backdrop-filter backdrop-blur-sm"
+              className="-bottom-(--screen-bleed) h-[calc(100%/6+var(--screen-bleed))] backdrop-filter backdrop-blur-sm"
             />
             <div className="bg-canvas absolute top-[calc(100%+var(--screen-bleed))] h-(--screen-bleed) w-full" />
           </ScreenLayer>
