@@ -45,6 +45,7 @@ function Container({
           )}
           <GridOverlay />
           <SpacingOverlay />
+          <CornerOverlay />
           <div className="relative flex min-h-[calc(round(down,100vh,1rlh)_-_96px)] w-full flex-col justify-between gap-18">
             <main
               {...mainProps}
@@ -68,7 +69,8 @@ export default Container;
 import React from "react";
 
 import { Overlay as GridOverlay } from "@/components/ui/Grid/Overlay";
-import { SpacingOverlay } from "@/components/ui/SpacingOverlay";
+import { CornerOverlay } from "@/components/ui/Annotations/CornerOverlay";
+import { SpacingOverlay } from "@/components/ui/Annotations/SpacingOverlay";
 import MainNav, { type BackNavigationProps } from "@/components/MainNav";
 import { cn } from "@/lib/styling";
 import Footer from "@/components/Footer";
