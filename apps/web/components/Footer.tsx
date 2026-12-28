@@ -3,10 +3,10 @@ const Footer = () => {
     <div className="relative z-aboveVignette page-grid px-3">
       <div className="mx-auto w-full md:max-w-7xl">
         <div
-          className="col-span-16 -mb-px h-px w-full"
+          className="col-span-16 -mb-px h-px w-full ink-faint"
           style={{
             background:
-              "radial-gradient(ellipse at center, var(--ak-edge) 0%, var(--ak-layer) 75%, transparent 100%)",
+              "radial-gradient(ellipse at center, currentColor, transparent 75%)",
           }}
         />
         <footer

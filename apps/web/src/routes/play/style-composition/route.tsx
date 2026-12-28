@@ -10,8 +10,8 @@ function StyleCompositionPlayPage() {
       <div className="page-grid px-3">
         <div className="grid min-h-[round(80vh,2rlh)] place-items-center">
           <div className="flex snap-h-12 flex-col gap-6">
-            <div className="flex snap-h-6 items-start gap-4">
-              <div className="ak-layer ak-layer-darken-3 ak-frame ak-frame-field/0 px-2 py-6">
+            <div className="flex snap-h-6 items-center gap-4">
+              <div className="ak-layer ak-layer-3 ak-frame ak-frame-field/3">
                 <pre className="w-28">
                   {`<Box />
 <Image />`}
@@ -20,13 +20,13 @@ function StyleCompositionPlayPage() {
               <div className="h-4 w-4 text-base">
                 <ArrowRightIcon />
               </div>
-              <div className="ak-layer ak-layer-lighten-6 ak-frame ak-frame-card/0.5 flex flex-col gap-2">
+              <div className="ak-layer ak-layer-2 ak-frame ak-frame-card/4 edge-over ak-edge-15 flex flex-col gap-2">
                 <div className="ak-layer ak-layer-6 ak-frame ak-frame-field/0 from-(--ak-layer) to-(--ak-edge) h-20 w-20 bg-gradient-to-br" />
                 <div className="ak-frame ak-frame-field/0 h-20 w-20 bg-[url(https://images.unsplash.com/photo-1536311312982-31ed42ebc0f0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2274&q=30)] bg-contain" />
               </div>
             </div>
-            <div className="flex snap-h-6 items-start gap-4">
-              <div className="ak-layer ak-layer-darken-3 ak-frame ak-frame-field/0 px-2 py-6">
+            <div className="flex snap-h-6 items-center gap-4">
+              <div className="ak-layer ak-layer-3 ak-frame ak-frame-field/3">
                 <pre className="w-28">
                   {`<Border>
   <Box />
@@ -41,7 +41,7 @@ function StyleCompositionPlayPage() {
               <div className="h-4 w-4 text-base">
                 <ArrowRightIcon />
               </div>
-              <div className="ak-layer ak-layer-lighten-6 ak-frame ak-frame-card/0.5 flex flex-col gap-2">
+              <div className="ak-layer ak-layer-2 ak-frame ak-frame-card/4 edge-over ak-edge-15 flex flex-col gap-2">
                 <Border>
                   <div className="ak-layer ak-layer-6 ak-frame ak-frame-field/0 from-(--ak-layer) to-(--ak-edge) box-content h-20 w-20 bg-gradient-to-br" />
                 </Border>

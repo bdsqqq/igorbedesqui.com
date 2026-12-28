@@ -132,6 +132,30 @@
   color: inherit;
 }
 
+/* the fill's gradient repeats under the see-through border, so the top edge
+   catches the light end and the bottom edge the dark one. needs ak-frame-border. */
+@utility edge-lit {
+  background-image: linear-gradient(
+    color-mix(in oklab, var(--ink) var(--lit-from, 4%), transparent),
+    color-mix(in oklab, var(--ink) var(--lit-to, 11%), transparent)
+  );
+  background-origin: padding-box;
+}
+
+/* drawn over the content, so the edge picks up the colors of the media below. */
+@utility edge-over {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--ak-edge);
+    pointer-events: none;
+  }
+}
+
 @utility page-grid {
   --columns: 4;
   @variant md {
@@ -256,7 +280,9 @@
 /* media keeps its proportions, so the space that completes its last row goes
    below it. --media-width is for media wider than its parent. */
 @utility snap-media {
-  --media-height: calc(var(--media-width, 100%) / var(--media-ratio));
+  --media-height: calc(
+    min(var(--media-width, 100%), var(--media-max)) / var(--media-ratio)
+  );
   margin-bottom: calc(
     round(up, var(--media-height), --spacing(6)) - var(--media-height)
   );
@@ -392,6 +418,10 @@
 
   figure:has(> figcaption) {
     @apply type-stack justify-start;
+
+    & > figcaption {
+      max-width: var(--media-max, none);
+    }
 
     @supports (height: calc-size(auto, size)) {
       @apply gap-2;

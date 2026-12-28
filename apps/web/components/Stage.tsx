@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 const stageVariants = cva("", {
   variants: {
     border: {
-      true: "ak-frame-ring",
+      true: "edge-over ak-edge-15",
     },
     rounded: {
       true: "ak-frame-card",
@@ -33,7 +33,7 @@ export const Stage = ({
   return (
     <div
       className={cn(
-        "ak-layer ak-layer-darken-2 ak-frame ak-frame-p-card relative isolate -ml-3 px-3 flex snap-h-6 min-w-0 flex-col overflow-visible",
+        "ak-layer ak-layer-2 ak-frame ak-frame-p-card relative isolate -ml-3 px-3 flex snap-h-6 min-w-0 flex-col overflow-visible",
         stageVariants({ ...options }),
         className,
       )}

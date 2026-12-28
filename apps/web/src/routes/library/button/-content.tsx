@@ -333,14 +333,14 @@ const usages = [
 
 const ButtonPermutations = () => {
   return (
-    <div className="grid min-w-0 items-start gap-6 md:grid-cols-2">
+    <div className="grid min-w-0 items-start gap-6 md:grid-cols-2 md:items-center md:gap-x-12">
       <div className="-ml-3 min-w-0">
-        <pre className="ak-layer ak-layer-darken-3 ak-frame ak-frame-card overflow-x-auto p-3 text-sm">
+        <pre className="ak-layer ak-layer-5 ak-frame ak-frame-card overflow-x-auto p-3 text-sm">
           {JSON.stringify(buttonPermutations, null, 2)}
         </pre>
       </div>
-      <div className="relative grid gap-6 pt-3">
-        <ArrowRightIcon className="absolute -top-5 left-0 size-4 rotate-90 md:top-4 md:-left-6 md:rotate-0" />
+      <div className="relative grid gap-6 pt-3 md:pt-0">
+        <ArrowRightIcon className="absolute -top-5 left-0 size-4 rotate-90 md:top-1/2 md:-left-9.5 md:-translate-y-1/2 md:rotate-0" />
         {buttonPermutations &&
           buttonPermutations.map((permutation) => (
             <Stage

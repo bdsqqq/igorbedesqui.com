@@ -9,7 +9,7 @@ export const [buttonVariants, buttonPermutations] = CVAWithPerms(
     "select-none appearance-none",
     "relative whitespace-nowrap inline-flex items-center gap-1 align-middle",
     "motion-safe:duration-fast-01 motion-safe:ease-expressive-standard transition-all",
-    "ak-layer ak-frame [:where(&)]:ak-frame-field/field",
+    "ak-layer ak-frame ak-frame-border edge-lit [:where(&)]:ak-frame-field/field",
     "focus-visible:ak-outline focus-visible:ak-outline-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:z-10",
     "disabled:ink-muted aria-disabled:ink-muted",
   ),
@@ -17,14 +17,14 @@ export const [buttonVariants, buttonPermutations] = CVAWithPerms(
     variants: {
       size: {
         sm: "h-7 min-w-7 text-sm",
-        md: "h-8 min-w-8 px-2 text-base",
+        md: "h-8 min-w-8 px-[calc(--spacing(2)-1px)] text-base",
       },
       variant: {
         primary: cn(
-          "ak-layer-5",
           "data-[state=on]:ak-state-12 data-[state=open]:ak-state-12",
           "aria-pressed:ak-state-12 aria-expanded:ak-state-12",
           "enabled:hover:ak-state-8 enabled:focus-visible:ak-state-8",
+          "enabled:hover:ak-edge-20",
           "enabled:active:ak-state-darken-5",
         ),
       },

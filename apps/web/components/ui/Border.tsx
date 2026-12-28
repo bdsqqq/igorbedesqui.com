@@ -26,10 +26,11 @@ const VOID_ELEMENTS = [
 
 const MANUALLY_ADDED_ELEMENTS_THAT_BEHAVE_LIKE_VOID = ["video"];
 
-export const shadowBorderStyles = "relative ak-frame [:where(&)]:ak-frame-ring";
+export const shadowBorderStyles =
+  "edge-over ak-layer ak-frame [:where(&)]:ak-edge-15";
 
 const wrapperStyles =
-  "block ak-layer ak-layer-darken-2 [:where(&)]:ak-frame-card/0 [&>img]:ak-frame [&>video]:ak-frame [&>img]:h-auto [&>video]:h-auto";
+  "block ak-layer-lighten-6 max-w-(--media-max,none) [:where(&)]:ak-frame-card/0 [&>img]:ak-frame [&>video]:ak-frame [&>img]:h-auto [&>video]:h-auto";
 
 export type BorderProps = Omit<
   React.ComponentPropsWithRef<"span">,
@@ -50,7 +51,7 @@ export type BorderProps = Omit<
 /**
  * Adds a single frame edge to a child or its media wrapper.
  *
- * The edge is a ring: it draws outside the content grid without taking space.
+ * The edge is drawn over the content, so it takes no space and tints with it.
  * Wrappers have no bed inset; nested media derive their radius from the frame.
  * Zero-specificity defaults let canonical caller utilities override the geometry.
  *

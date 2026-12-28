@@ -48,7 +48,7 @@ const cvaConfig = {
     },
     intent: {
       primary: [
-        "ak-layer-6",
+        "ak-frame-border edge-lit",
         "hover:ak-state-8",
         "focus-visible:ak-outline focus-visible:outline-2",
       ],
@@ -72,18 +72,18 @@ const demoGrid = "grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-3";
 
 function Permutations() {
   return (
-    <div className={demoGrid}>
+    <div className={cn(demoGrid, "lg:items-center")}>
       <div className="min-w-0 overflow-x-auto">
         <pre>{JSON.stringify(variantsPlaceholder, null, 2)}</pre>
       </div>
       <div className="relative min-w-0">
-        <ArrowRightIcon className="absolute -top-5 left-0 size-4 rotate-90 lg:top-1 lg:-left-5 lg:rotate-0" />
+        <ArrowRightIcon className="absolute -top-5 left-0 size-4 rotate-90 lg:top-1/2 lg:-left-7 lg:-translate-y-1/2 lg:rotate-0" />
         <pre className="overflow-x-auto">
           {JSON.stringify(permutations, null, 2)}
         </pre>
       </div>
       <div className="relative grid gap-6">
-        <ArrowRightIcon className="absolute -top-5 left-0 size-4 rotate-90 lg:top-1 lg:-left-6 lg:rotate-0" />
+        <ArrowRightIcon className="absolute -top-5 left-0 size-4 rotate-90 lg:top-1/2 lg:-left-10 lg:-translate-y-1/2 lg:rotate-0" />
         {permutations &&
           permutations.map((permutation) => (
             <Stage

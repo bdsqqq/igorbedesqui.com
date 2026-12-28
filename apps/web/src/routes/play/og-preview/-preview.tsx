@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { FormInput, FormLabel, useFormStore } from "@ariakit/react";
+import { mediaRatio } from "@/lib/media-ratio";
 import { Button } from "~/routes/library/button/-button";
 import { createImageLoad, defaultOgText, generateOgUrl } from "./-model";
 export { createImageLoad, defaultOgText, generateOgUrl } from "./-model";
@@ -93,7 +94,7 @@ export function OgPreview(props: OgPreviewProps) {
 
 export function OgPreviewBody() {
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-10">
       <OgTextEditor />
       <OgGeneratedUrl />
       <OgImagePreview />
@@ -114,7 +115,7 @@ export function OgTextEditor() {
         id={inputId}
         render={<textarea rows={3} />}
         placeholder="hello, *world*"
-        className="ak-layer ak-layer-lighten-6 ak-frame ak-frame-field/2 w-full resize-none px-3 ink-strong placeholder:ink-faint hover:ak-state-8 focus-visible:ak-outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="ak-layer ak-layer-3 ak-frame ak-frame-field/3 ak-frame-ring w-full resize-none ink-strong placeholder:ink-faint hover:ak-state-8 focus-visible:ak-outline focus-visible:outline-2 focus-visible:outline-offset-2"
       />
     </div>
   );
@@ -125,7 +126,7 @@ export function OgGeneratedUrl() {
   return (
     <div className="flex flex-col gap-2">
       <span className="text-sm ink-base">generated url</span>
-      <code className="ak-layer ak-layer-darken-3 ak-frame ak-frame-field/2 block overflow-x-auto px-3 text-sm ink-base">
+      <code className="ak-layer ak-layer-3 ak-frame ak-frame-field/3 ak-frame-ring block overflow-x-auto text-sm ink-base">
         {fullUrl}
       </code>
     </div>
@@ -164,11 +165,12 @@ export function OgImagePreview() {
   }, [url, attempt]);
   const status = result.url === url ? result.status : "loading";
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 pb-4">
       <span className="text-sm ink-base">preview (1200×630)</span>
       <div
-        className="ak-layer ak-layer-darken-2 ak-frame ak-frame-card/0 ak-frame-border -ak-frame-m-px transition-opacity duration-200"
+        className="ak-layer ak-layer-lighten-6 ak-frame ak-frame-card/0 edge-over snap-media transition-opacity duration-200"
         style={{
+          ...mediaRatio({ w: 1200, h: 630 }),
           opacity:
             isStale || (loadedUrl !== null && status === "loading") ? 0.7 : 1,
         }}

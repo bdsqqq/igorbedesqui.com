@@ -79,7 +79,12 @@ function SectionHeading({
   description: string;
 }) {
   return (
-    <header className={cn(foundationGrid, "col-span-full gap-y-6 pt-6")}>
+    <header
+      className={cn(
+        foundationGrid,
+        "ak-layer col-span-full -mt-px gap-y-6 border-t border-(--ak-edge) pt-6",
+      )}
+    >
       <p className="col-span-full font-mono text-xs/6 ink-muted md:col-span-2 lg:col-span-4">
         {eyebrow}
       </p>
@@ -103,7 +108,13 @@ function PatternEntry({
   children: ReactNode;
 }) {
   return (
-    <article className={cn(showcaseColumns, patternGrid, "gap-y-6 pt-6")}>
+    <article
+      className={cn(
+        showcaseColumns,
+        patternGrid,
+        "ak-layer -mt-px gap-y-6 border-t border-(--ak-edge) pt-6",
+      )}
+    >
       <div className="col-span-full md:col-span-2 lg:col-span-4">
         <p className="font-mono text-xs/6 ink-muted">{number}</p>
         <h3 className="mt-6 font-semibold ink-strong">{title}</h3>

@@ -304,7 +304,7 @@ function InlineReveal({
           aria-controls={contentId}
           aria-expanded={isOpen}
           className={cn(
-            "ak-layer ak-layer-transparent ak-frame ak-frame-field/0 mx-0.5 inline px-1 text-[0.9em] font-medium leading-none",
+            "ak-layer ak-layer-transparent ak-frame ak-frame-field/0 ak-frame-ring mx-0.5 inline px-1 text-[0.9em] font-medium leading-none",
             "motion-safe:transition-colors hover:ak-state-8 active:ak-state-darken-5",
             "focus-visible:ak-outline focus-visible:outline-2 focus-visible:outline-offset-2",
             "aria-expanded:ak-state-12",
@@ -391,11 +391,11 @@ function TimelineBeat({
         aria-hidden="true"
         className="absolute bottom-0 left-0 top-0 flex w-12 flex-col items-center px-3 md:relative md:col-span-1 md:w-auto"
       >
-        <span className="ak-layer ak-layer-lighten-6 ak-frame ak-frame-field/0 relative z-10 grid size-8 place-items-center text-xs tabular-nums">
+        <span className="ak-layer ak-layer-3 ak-frame ak-frame-badge/0 ak-frame-ring relative z-10 grid size-8 place-items-center text-xs tabular-nums">
           {String(index + 1).padStart(2, "0")}
         </span>
         {index < beats.length - 1 ? (
-          <span className="absolute bottom-0 left-1/2 top-8 w-px -translate-x-1/2 bg-(--ak-edge) md:-bottom-18" />
+          <span className="ak-layer absolute bottom-0 left-1/2 top-8 w-px -translate-x-1/2 bg-(--ak-edge) md:-bottom-18" />
         ) : null}
       </div>
 
