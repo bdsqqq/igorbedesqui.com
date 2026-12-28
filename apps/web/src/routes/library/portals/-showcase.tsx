@@ -30,7 +30,7 @@ function FarAwaySlots_PretendNavBar() {
   return (
     <nav
       className={cn(
-        "ak-layer ak-layer-lighten-6 ak-frame ak-frame-cover ak-frame-start ak-frame-p-2 px-1 flex flex-wrap justify-between",
+        "ak-layer ak-layer-lighten-6 ak-frame ak-frame-cover ak-frame-start ak-frame-p-2 px-peek flex flex-wrap justify-between",
         gap,
       )}
     >
@@ -65,7 +65,7 @@ function FarAwaySlots_PretendMain() {
         <Button>action from main</Button>
       </InPortalPretendNavbar>
       <TabProvider defaultSelectedId={`${tabId}-0`}>
-        <div className="ak-frame ak-frame-cover ak-frame-end ak-frame-p-2 px-1 flex min-w-0 flex-col gap-2">
+        <div className="ak-frame ak-frame-cover ak-frame-end ak-frame-p-2 px-peek flex min-w-0 flex-col gap-2">
           <TabList
             aria-label="Main tabs"
             render={<ButtonGroup />}
@@ -153,7 +153,7 @@ function FarAwaySlots_PretendSubTab({ id }: { id: string }) {
 
 export const PortalShowcase_FarAwaySlots = () => {
   return (
-    <div className="ak-layer ak-layer-lighten-3 ak-frame ak-frame-card/2 ak-frame-ring ak-edge-10 lg:-mx-3 flex min-w-0 flex-col gap-6">
+    <div className="ak-layer ak-layer-lighten-3 ak-frame ak-frame-card/2 ak-frame-ring ak-edge-10 peek flex min-w-0 flex-col gap-6">
       <FarAwaySlots_PretendNavBar />
       <FarAwaySlots_PretendMain />
     </div>

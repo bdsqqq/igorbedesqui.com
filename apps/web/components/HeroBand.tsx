@@ -78,7 +78,7 @@ function HeroBand({
       >
         {visual !== null && visual !== undefined && visual !== false && (
           <div className="absolute col-span-full col-start-2 row-start-1 my-0 -ml-3 h-full w-full md:col-start-3 lg:col-start-5 lg:col-end-16">
-            <div className="absolute h-full w-[calc(100%---spacing(3))] overflow-hidden lg:w-full">
+            <div className="absolute h-full w-[calc(100%---spacing(3)+var(--spacing-peek))] overflow-hidden">
               {visual}
               <div className="bg-canvas absolute top-0 h-full w-full opacity-75" />
             </div>

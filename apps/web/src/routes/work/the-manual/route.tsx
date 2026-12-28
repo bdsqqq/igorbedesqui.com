@@ -122,7 +122,11 @@ function TheManualWorkPage() {
               </MDX>
             </div>
             <div className="relative col-span-full lg:col-start-1 lg:col-end-14">
-              <Border asWrapper media={{ w: 1920, h: 1080 }}>
+              <Border
+                asWrapper
+                media={{ w: 1920, h: 1080 }}
+                className="peek lg:mr-0 lg:[--media-width:calc(100%+var(--spacing-peek))]"
+              >
                 <video
                   width={1920}
                   height={1080}
@@ -138,7 +142,7 @@ function TheManualWorkPage() {
               </Border>
             </div>
             <div className="col-span-3 -col-end-1 flex items-end md:col-end-9 lg:col-start-14 lg:col-end-17">
-              <div className="ak-layer ak-frame ak-frame-card/card ak-frame-border ak-edge-5 edge-lit [--lit-from:8%] [--lit-to:4%] lg:-mx-3 h-fit px-[calc(--spacing(3)-1px)] py-[calc(--spacing(6)-1px)] ink-muted">
+              <div className="ak-layer ak-frame ak-frame-card/card ak-frame-border ak-edge-5 edge-lit [--lit-from:8%] [--lit-to:4%] peek h-fit px-[calc(var(--spacing-peek)-1px)] py-[calc(--spacing(6)-1px)] ink-muted">
                 <MDX>
                   {`
                       *The recent dark theme update follows the same “show, don’t tell” pattern by choosing a theme based purely on system preferences, and a “highlights” feature is planned in the [public roadmap](https://psykip-git-next-bdsq.vercel.app/roadmap).*
@@ -193,20 +197,20 @@ function TheManualWorkPage() {
             <div
               className={cn("col-span-4 flex flex-col gap-y-6 lg:col-span-8")}
             >
-              <figure style={mediaRatio(manual_1)}>
+              <figure className="-mx-peek md:mr-0" style={mediaRatio(manual_1)}>
                 <Border asWrapper>
                   <Image className="ak-frame w-full" alt="" src={manual_1} />
                 </Border>
-                <figcaption className="text-sm/5 italic tracking-wide ink-muted">
+                <figcaption className="px-peek md:pr-0 text-sm/5 italic tracking-wide ink-muted">
                   The landing page mimics a book cover.
                 </figcaption>
               </figure>
 
-              <figure style={mediaRatio(manual_2)}>
+              <figure className="-mx-peek md:mr-0" style={mediaRatio(manual_2)}>
                 <Border asWrapper>
                   <Image className="ak-frame w-full" alt="" src={manual_2} />
                 </Border>
-                <figcaption className="text-sm/5 italic tracking-wide ink-muted">
+                <figcaption className="px-peek md:pr-0 text-sm/5 italic tracking-wide ink-muted">
                   The chapters borrow from actual books with generous line
                   heights, chapter numbers and drop caps.
                 </figcaption>
@@ -216,11 +220,11 @@ function TheManualWorkPage() {
             <div
               className={cn("col-span-4 flex flex-col gap-y-6 lg:col-span-8")}
             >
-              <figure style={mediaRatio(manual_5)}>
+              <figure className="-mx-peek md:ml-0" style={mediaRatio(manual_5)}>
                 <Border asWrapper>
                   <Image className="w-full " alt="" src={manual_5} />
                 </Border>
-                <figcaption className="text-sm/5 italic tracking-wide ink-muted">
+                <figcaption className="px-peek md:pl-0 text-sm/5 italic tracking-wide ink-muted">
                   The “compare” pages were inspired by newspapers’s approach to
                   dense information in using columns, adapted to the infinite
                   scrollable canvas of the web to include more whitespace and
@@ -228,7 +232,7 @@ function TheManualWorkPage() {
                 </figcaption>
               </figure>
 
-              <figure style={mediaRatio(manual_4)}>
+              <figure className="-mx-peek md:ml-0" style={mediaRatio(manual_4)}>
                 <div className="flex flex-col gap-6">
                   <Border asWrapper media={manual_3}>
                     <Image className="w-full" alt="" src={manual_3} />
@@ -237,7 +241,7 @@ function TheManualWorkPage() {
                     <Image className="w-full" alt="" src={manual_4} />
                   </Border>
                 </div>
-                <figcaption className="text-sm/5 italic tracking-wide ink-muted">
+                <figcaption className="px-peek md:pl-0 text-sm/5 italic tracking-wide ink-muted">
                   The About and Sources pages use layouts inspired by magazines
                   with their horizontal spread and use of whitespace.
                 </figcaption>

@@ -101,7 +101,7 @@ function SchrodingerMinimalismContent() {
             `}
       </MDX>
 
-      <figure style={mediaRatio({ w: 3274, h: 2058 })}>
+      <figure className="-mx-peek" style={mediaRatio({ w: 3274, h: 2058 })}>
         <Border asWrapper>
           <video
             width={3274}
@@ -117,12 +117,12 @@ function SchrodingerMinimalismContent() {
             <source src={pedro_mp4} type="video/mp4" />
           </video>
         </Border>
-        <figcaption className="text-end">
+        <figcaption className="px-peek text-end">
           <MDX>{`https://ped.ro/`}</MDX>
         </figcaption>
       </figure>
 
-      <figure style={mediaRatio({ w: 3274, h: 2058 })}>
+      <figure className="-mx-peek" style={mediaRatio({ w: 3274, h: 2058 })}>
         <Border asWrapper>
           <video
             width={3274}
@@ -138,7 +138,7 @@ function SchrodingerMinimalismContent() {
             <source src={los_feliz_mp4} type="video/mp4" />
           </video>
         </Border>
-        <figcaption className="text-end">
+        <figcaption className="px-peek text-end">
           <MDX>{`https://lfe.org/`}</MDX>
         </figcaption>
       </figure>

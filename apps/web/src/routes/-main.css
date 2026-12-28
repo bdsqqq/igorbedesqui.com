@@ -46,6 +46,10 @@
   --font-sans: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --font-mono: "Geist Mono Variable", "Geist Mono", "SF Mono", Menlo, monospace;
 
+  /* cards poke out of the text column by their own side padding, so the text
+     inside them lines up with the text around them. */
+  --spacing-peek: --spacing(2);
+
   /* body text takes one row, display sizes are set solid. */
   --text-sm--line-height: calc(1.5 / 0.875);
   --text-lg--line-height: calc(1.5 / 1.125);
@@ -277,6 +281,12 @@
   }
 }
 
+/* for cards padded with px-peek, and for media, which has no padding. */
+@utility peek {
+  --media-width: calc(100% + 2 * var(--spacing-peek));
+  margin-inline: calc(-1 * var(--spacing-peek));
+}
+
 /* media keeps its proportions, so the space that completes its last row goes
    below it. --media-width is for media wider than its parent. */
 @utility snap-media {
@@ -404,6 +414,11 @@
   }
 
   :root {
+    /* narrower screens have less margin to poke into. */
+    @variant lg {
+      --spacing-peek: --spacing(3);
+    }
+
     color-scheme: dark;
   }
 

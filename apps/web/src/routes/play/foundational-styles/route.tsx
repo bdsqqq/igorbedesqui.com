@@ -12,8 +12,10 @@ import { cn } from "@/lib/styling";
 const foundationGrid = grid();
 const showcaseColumns =
   "col-start-1 col-end-5 md:col-start-2 md:col-end-8 lg:col-start-3 lg:col-end-15";
-/* a card's edge is visible, so it lines up with the text around it. */
-const cardColumns = cn(showcaseColumns, "max-md:mx-3");
+const cardColumns = cn(
+  showcaseColumns,
+  "mx-[calc(--spacing(3)-var(--spacing-peek))]",
+);
 const patternGrid = subGrid({ sm: 4, md: 6, lg: 12 })();
 
 const relativeLayers = [
@@ -159,10 +161,10 @@ function FoundationalStylesPage() {
             <div
               className={cn(
                 cardColumns,
-                "grid [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-force ak-frame-rounded-none ak-frame-ring bg-(--ak-edge) md:grid-cols-2",
+                "grid [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-force ak-frame-rounded-none ak-frame-ring bg-(--ak-edge) px-[calc(var(--spacing-peek)/2)]! md:grid-cols-2",
               )}
             >
-              <article className="flex min-h-72 flex-col ak-layer p-6 ">
+              <article className="flex min-h-72 flex-col ak-layer px-[calc(var(--spacing-peek)/2)] py-6 ">
                 <p className="font-mono text-xs/6 ink-muted">font-serif</p>
                 <p className="mt-12 text-2xl md:text-4xl">
                   Almost before we knew it, we had left the ground.
@@ -171,7 +173,7 @@ function FoundationalStylesPage() {
                   IBM Plex Serif · Regular 400
                 </p>
               </article>
-              <article className="flex min-h-72 flex-col ak-layer p-6 font-mono ">
+              <article className="flex min-h-72 flex-col ak-layer px-[calc(var(--spacing-peek)/2)] py-6 font-mono ">
                 <p className="text-xs/6 ink-muted">font-mono</p>
                 <p className="mt-12 text-xl md:text-2xl">
                   Almost before we knew it,
@@ -209,13 +211,13 @@ function FoundationalStylesPage() {
             <div
               className={cn(
                 cardColumns,
-                "overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring",
+                "overflow-hidden px-0! ak-layer ak-frame ak-frame-card/0 ak-frame-ring",
               )}
             >
               {typeScale.map((type) => (
                 <div
                   key={type.name}
-                  className="grid snap-h-6 items-start gap-3 px-4 py-3 md:grid-cols-3 md:gap-6 md:px-6 md:py-6"
+                  className="grid snap-h-6 items-start gap-3 px-peek py-3 md:grid-cols-3 md:gap-6 md:py-6"
                 >
                   <p className="font-mono text-xs/6 ink-muted">
                     text-{type.name} · {type.size} / {type.lineHeight}
@@ -243,13 +245,13 @@ function FoundationalStylesPage() {
                 <h3 className="font-semibold">Relative layers</h3>
                 <p className="font-mono text-xs/6 ink-muted">ak-layer-0—60</p>
               </div>
-              <div className="grid grid-cols-2 [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring bg-(--ak-edge) sm:grid-cols-4 lg:grid-cols-7">
+              <div className="-mx-peek grid grid-cols-2 [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring bg-(--ak-edge) sm:grid-cols-4 lg:grid-cols-7">
                 {relativeLayers.map((layer, index) => (
                   <div key={layer} className="ak-layer">
                     <div
                       className={cn("min-h-24 ak-layer sm:min-h-30", layer)}
                     />
-                    <div className="flex items-center justify-between px-3 font-mono text-[11px]/6">
+                    <div className="flex items-center justify-between px-peek font-mono text-[11px]/6">
                       <span>ak-layer</span>
                       <span className="ink-muted">{index * 5}</span>
                     </div>
@@ -265,11 +267,11 @@ function FoundationalStylesPage() {
                   ak-layer-mix-5—60
                 </p>
               </div>
-              <div className="grid grid-cols-2 [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring bg-(--ak-edge) sm:grid-cols-4 lg:grid-cols-6">
+              <div className="-mx-peek grid grid-cols-2 [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring bg-(--ak-edge) sm:grid-cols-4 lg:grid-cols-6">
                 {primaryMixes.map((mix) => (
                   <div
                     key={mix}
-                    className="ak-layer ak-layer-lighten-2 px-3 pt-3 pb-6"
+                    className="ak-layer ak-layer-lighten-2 px-peek pt-3 pb-6"
                   >
                     <div
                       className={cn(
@@ -288,20 +290,20 @@ function FoundationalStylesPage() {
             <div
               className={cn(
                 cardColumns,
-                "grid [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-force ak-frame-rounded-none ak-frame-ring bg-(--ak-edge) md:grid-cols-3",
+                "grid [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-force ak-frame-rounded-none ak-frame-ring bg-(--ak-edge) px-[calc(var(--spacing-peek)/2)]! md:grid-cols-3",
               )}
             >
-              <div className="flex min-h-48 flex-col ak-layer p-6">
+              <div className="flex min-h-48 flex-col ak-layer px-[calc(var(--spacing-peek)/2)] py-6">
                 <div className="h-12 w-12 shrink-0 ak-frame ak-frame-force ak-frame-badge/0 ink-strong bg-current" />
                 <p className="mt-auto pt-6 font-semibold">High emphasis</p>
                 <p className="font-mono text-xs/6 ink-muted">ink-strong</p>
               </div>
-              <div className="flex min-h-48 flex-col ak-layer p-6">
+              <div className="flex min-h-48 flex-col ak-layer px-[calc(var(--spacing-peek)/2)] py-6">
                 <div className="h-12 w-12 shrink-0 ak-frame ak-frame-force ak-frame-badge/0 ink-muted bg-current" />
                 <p className="mt-auto pt-6 ink-muted">Secondary content</p>
                 <p className="font-mono text-xs/6 ink-muted">ink-muted</p>
               </div>
-              <div className="flex min-h-48 flex-col ak-layer p-6">
+              <div className="flex min-h-48 flex-col ak-layer px-[calc(var(--spacing-peek)/2)] py-6">
                 <div className="h-12 w-12 shrink-0 ak-layer ak-layer-lighten-2 ak-frame ak-frame-force ak-frame-badge/0 ak-frame-ring ak-edge-15" />
                 <p className="mt-auto pt-6">Subtle surface</p>
                 <p className="font-mono text-xs/6 ink-muted">
@@ -321,13 +323,13 @@ function FoundationalStylesPage() {
             <div
               className={cn(
                 cardColumns,
-                "overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring",
+                "overflow-hidden px-0! ak-layer ak-frame ak-frame-card/0 ak-frame-ring",
               )}
             >
               {spacing.map((space) => (
                 <div
                   key={space.name}
-                  className="grid grid-cols-[5rem_1fr_3rem] items-center gap-3 px-3 py-3 md:grid-cols-[8rem_1fr_5rem] md:px-6 md:py-6"
+                  className="grid grid-cols-[5rem_1fr_3rem] items-center gap-3 px-peek py-3 md:grid-cols-[8rem_1fr_5rem] md:py-6"
                 >
                   <p className="font-mono text-xs/6 ink-muted">
                     space-{space.name}
@@ -345,7 +347,7 @@ function FoundationalStylesPage() {
               ))}
             </div>
 
-            <div className={cn(showcaseColumns, "grid gap-6 md:grid-cols-3")}>
+            <div className={cn(cardColumns, "grid gap-6 px-0! md:grid-cols-3")}>
               {[
                 { label: "Compact", gap: "0.5rem", token: "gap-2" },
                 { label: "Default", gap: "1rem", token: "gap-4" },
@@ -353,7 +355,7 @@ function FoundationalStylesPage() {
               ].map((example) => (
                 <article
                   key={example.label}
-                  className="flex min-h-72 flex-col ak-layer ak-frame ak-frame-card/6 ak-frame-ring"
+                  className="flex min-h-72 flex-col ak-layer ak-frame ak-frame-card/6 ak-frame-ring px-peek!"
                 >
                   <div
                     className="flex min-h-48 flex-col justify-center"
@@ -385,7 +387,7 @@ function SiteLanguageSection() {
       <aside
         className={cn(
           cardColumns,
-          "ak-layer ak-layer-3 ak-frame ak-frame-card/6 ak-frame-ring ak-edge-15 md:ak-frame-p-12",
+          "ak-layer ak-layer-3 ak-frame ak-frame-card/6 ak-frame-ring ak-edge-15 px-peek! md:ak-frame-p-12",
         )}
       >
         <p className="font-mono text-xs/6 uppercase tracking-wider ink-muted">

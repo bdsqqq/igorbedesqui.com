@@ -102,7 +102,7 @@ function Permutations() {
 
 function BorderExamples() {
   return (
-    <div className="grid snap-h-6 grid-cols-1 items-start gap-6 md:grid-cols-7 lg:grid-cols-15">
+    <div className="-mx-peek grid snap-h-6 grid-cols-1 items-start gap-6 md:grid-cols-7 lg:grid-cols-15">
       <Border>
         <div className="ak-layer ak-layer-8 ak-frame ak-frame-card/0 h-44 md:col-span-2 lg:col-span-3 bg-gradient-to-l from-(--ak-edge) to-(--ak-layer)" />
       </Border>

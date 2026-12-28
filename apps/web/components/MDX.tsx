@@ -101,7 +101,7 @@ const defaultComponents = {
   pre: ({ children, className, ...passthrough }: HTMLProps<HTMLPreElement>) => (
     <pre
       className={cn(
-        "ak-layer ak-layer-5 ak-frame ak-frame-card/3 relative overflow-x-auto lg:-mx-3 text-sm",
+        "ak-layer ak-layer-5 ak-frame ak-frame-card/3 relative peek overflow-x-auto px-peek text-sm",
         className,
       )}
       {...passthrough}
@@ -111,7 +111,7 @@ const defaultComponents = {
   ),
   img: (props: HTMLProps<HTMLImageElement>) => (
     // eslint-disable-next-line jsx-a11y/alt-text
-    <img className="ak-frame ak-frame-card/0 lg:-mx-3" {...props} />
+    <img className="ak-frame ak-frame-card/0 peek" {...props} />
   ),
   a: (props: HTMLProps<HTMLAnchorElement>) => <a {...props} />,
   code: Code,

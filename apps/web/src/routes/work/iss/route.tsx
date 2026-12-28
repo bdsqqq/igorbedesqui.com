@@ -118,7 +118,7 @@ function IssWorkPage() {
               To keep the experience I wanted for users with cutting-edge browsers without sacrificing the experience for anyone, I leveraged the "@supports" media query to make the blur effect an incremental enhancement.
             `}
           </MDX>
-          <div className="grid grid-cols-2 gap-6 md:grid-cols-5 lg:grid-cols-11">
+          <div className="-mx-peek grid grid-cols-2 gap-6 md:grid-cols-5 lg:grid-cols-11">
             <figure
               style={mediaRatio(iss_blur)}
               className="md:col-span-2 lg:col-span-5"
@@ -153,7 +153,7 @@ function IssWorkPage() {
         </ProjectBand>
         <ProjectBand headline={{ bold: "03", thin: "Result" }}>
           <figure>
-            <Border asWrapper media={iss_full} className="relative z-31">
+            <Border asWrapper media={iss_full} className="peek relative z-31">
               <Image
                 className="ak-frame w-full"
                 src={iss_full}
