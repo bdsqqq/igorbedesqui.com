@@ -82,8 +82,8 @@ function Home() {
             </div>
 
             <div className="col-span-full lg:col-start-8 lg:col-end-12">
-              <h2 className="mt-6 font-bold md:mt-12 lg:mt-0">Writing</h2>
-              <div className="mt-6">
+              <h2 className="mt-9 font-bold md:mt-15 lg:mt-0">Writing</h2>
+              <div className="mt-3 lg:mt-6">
                 <ContentList className="-mx-2 -my-3">
                   {writingPieces.map((piece) => (
                     <li key={piece.href}>
