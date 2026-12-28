@@ -35,8 +35,10 @@ function Home() {
             <div className="type-stack col-span-full md:col-start-2 md:col-end-7 lg:col-start-5 lg:col-end-12">
               <span className="text-base ink-base">Igor Bedesqui</span>
               <h1 className="text-2xl ink-strong">
-                Crafting web experiences with care. Exploring design, UX, and
-                interactivity.
+                <span className="block text-balance">
+                  Crafting web experiences with care. Exploring design,
+                </span>{" "}
+                UX, and interactivity.
               </h1>
 
               <p>
