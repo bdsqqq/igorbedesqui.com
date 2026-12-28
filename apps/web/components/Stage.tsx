@@ -31,20 +31,22 @@ export const Stage = ({
   ...rest
 }: { options?: {} & StageVariants } & HTMLProps<HTMLDivElement>) => {
   return (
-    <div
-      className={cn(
-        "ak-layer ak-layer-2 ak-frame ak-frame-p-card relative isolate -ml-3 px-3 flex snap-h-6 min-w-0 flex-col overflow-visible",
-        stageVariants({ ...options }),
-        className,
+    <div className="relative isolate">
+      {/* no height, but its width still counts, so long titles widen the box. */}
+      {title && (
+        <div className="relative z-10 mx-4 h-0 text-xs leading-none whitespace-nowrap">
+          <span className="ak-layer relative -top-1.5 block w-fit px-0.5 ink-muted">
+            {title}
+          </span>
+        </div>
       )}
-      {...rest}
-    >
-      {title && <div className="-mt-4 py-1 text-xs ink-muted">{title}</div>}
       <div
         className={cn(
-          "grid w-full flex-1 auto-rows-[minmax(2rem,auto)] content-start items-center justify-items-start [&>button]:-ml-2 [&>button]:px-2",
-          title && "pt-5",
+          "ak-layer ak-layer-2 ak-frame ak-frame-p-card grid min-h-18 w-full place-items-center overflow-visible px-4",
+          stageVariants({ ...options }),
+          className,
         )}
+        {...rest}
       >
         {children}
       </div>

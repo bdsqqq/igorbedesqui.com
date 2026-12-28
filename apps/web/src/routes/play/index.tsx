@@ -48,7 +48,7 @@ const cvaConfig = {
     },
     intent: {
       primary: [
-        "ak-frame-border edge-lit",
+        "ak-frame-border edge-lit shadow-lg shadow-canvas/50",
         "hover:ak-state-8",
         "focus-visible:ak-outline focus-visible:outline-2",
       ],
@@ -82,8 +82,8 @@ function Permutations() {
           {JSON.stringify(permutations, null, 2)}
         </pre>
       </div>
-      <div className="relative grid gap-6">
-        <ArrowRightIcon className="absolute -top-5 left-0 size-4 rotate-90 lg:top-1/2 lg:-left-10 lg:-translate-y-1/2 lg:rotate-0" />
+      <div className="relative flex flex-wrap gap-x-3 gap-y-6 max-lg:pt-6">
+        <ArrowRightIcon className="absolute -top-2 left-0 size-4 rotate-90 lg:top-1/2 lg:-left-10 lg:-translate-y-1/2 lg:rotate-0" />
         {permutations &&
           permutations.map((permutation) => (
             <Stage
@@ -147,8 +147,8 @@ function PlayIndexPage() {
           <BorderExamples />
         </Band>
         <Band headline={{ bold: "03", thin: "Composition" }}>
-          <div className={demoGrid}>
-            <Stage title="lock">
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <Stage>
               <Button
                 className="leading-8"
                 aria-pressed={walled}
@@ -179,7 +179,7 @@ function PlayIndexPage() {
               </Lock>
             </Stage>
             <Stage title={"count"}>
-              <span className="block leading-8">{count}</span>
+              <span className="block w-12 text-center leading-8">{count}</span>
             </Stage>
           </div>
         </Band>
