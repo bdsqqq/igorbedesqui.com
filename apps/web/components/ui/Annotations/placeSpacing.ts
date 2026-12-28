@@ -7,6 +7,7 @@ import {
   measureText,
   overlaps,
   traceLeader,
+  withoutBackdrops,
 } from "./obstacles";
 
 export type Label = Box & { text: string; isCircled: boolean };
@@ -158,6 +159,15 @@ function* crossings({ axis, cross, crossEnd }: Gap) {
   yield (cross + crossEnd) / 2;
 }
 
+/** just past where the two things face each other, for when something like an
+ * icon fills the space between them. */
+function* crossingsBeyond({ cross, crossEnd }: Gap) {
+  for (let by = STEP; by <= 24; by += STEP) {
+    yield crossEnd + by;
+    yield cross - by;
+  }
+}
+
 /** a missing number is worse than one on a leader. */
 const countMissing = (drawings: Drawing[]) =>
   drawings.reduce(
@@ -197,12 +207,12 @@ function callOut(
 }
 
 /** Slides each drawing along its gap until nothing in it touches the page's
- * text or another drawing, dropping detail only when no spot has room. */
+ * text, icons, images or another drawing, dropping detail only when no spot has room. */
 export function placeSpacing(layer: HTMLElement): Drawing[] {
   const style = getComputedStyle(layer);
   const measure = (text: string) =>
     measureText(style, text)?.width ?? text.length * 6;
-  const { text, media } = collectObstacles(layer);
+  const { text, icons, images } = collectObstacles(layer);
   const width = layer.clientWidth;
 
   const place = (gap: Gap, placed: Box[]) => {
@@ -213,25 +223,42 @@ export function placeSpacing(layer: HTMLElement): Drawing[] {
       [gap.cross - 160, gap.crossEnd + 160],
     );
     const isNear = (box: Box) => overlaps(box, lane);
-    const required = [...text, ...placed].filter(isNear);
-    const preferred = [...required, ...media.filter(isNear)];
+    const obstacles = [
+      ...text,
+      ...icons,
+      ...withoutBackdrops(images, gap.subjects),
+      ...placed,
+    ].filter(isNear);
+    const inside = [...crossings(gap)];
+    const outside = [...crossingsBeyond(gap)];
 
-    for (const detail of ["full", "blocks", "bare"] as const) {
-      if (detail === "blocks" && gap.parts.length === 0) continue;
-      for (const obstacles of [preferred, required]) {
-        for (const cross of crossings(gap)) {
-          for (const side of [1, -1] as const) {
-            const drawing = draw(gap, cross, side, detail, measure);
-            if (isClear(drawing, obstacles, width)) return drawing;
-          }
+    const findClear = (detail: Detail, crosses: number[]) => {
+      for (const cross of crosses) {
+        for (const side of [1, -1] as const) {
+          const drawing = draw(gap, cross, side, detail, measure);
+          if (isClear(drawing, obstacles, width)) return drawing;
         }
       }
-    }
-    for (const cross of crossings(gap)) {
-      const drawing = callOut(gap, cross, required, width, measure);
-      if (drawing) return drawing;
-    }
-    return draw(gap, (gap.cross + gap.crossEnd) / 2, 1, "line", measure);
+      return null;
+    };
+    const findCallOut = (crosses: number[]) => {
+      for (const cross of crosses) {
+        const drawing = callOut(gap, cross, obstacles, width, measure);
+        if (drawing) return drawing;
+      }
+      return null;
+    };
+
+    return (
+      findClear("full", inside) ??
+      (gap.parts.length > 0 ? findClear("blocks", inside) : null) ??
+      findClear("bare", inside) ??
+      findCallOut(inside) ??
+      findClear("bare", outside) ??
+      findCallOut(outside) ??
+      findClear("line", [...inside, ...outside]) ??
+      draw(gap, (gap.cross + gap.crossEnd) / 2, 1, "line", measure)
+    );
   };
 
   // small gaps have the fewest places to go, so they pick first. any that

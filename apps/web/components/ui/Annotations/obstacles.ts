@@ -2,7 +2,8 @@ import { isTransparent } from "./isTransparent";
 
 export type Box = { top: number; bottom: number; left: number; right: number };
 
-const MEDIA = "main :is(img, video, canvas, iframe, svg)";
+const IMAGES = "main :is(img, video, canvas, iframe)";
+const ICONS = ":is(main, nav, footer) svg";
 
 export const overlaps = (a: Box, b: Box, clearance = 0) =>
   a.left < b.right + clearance &&
@@ -147,6 +148,13 @@ function collectInk(): Box[] {
   return boxes;
 }
 
+/** images that none of `subjects` sit on. an image under the thing being
+ * annotated is its background, like a hero's. */
+export const withoutBackdrops = (images: Box[], subjects: Box[]) =>
+  images.filter(
+    (image) => !subjects.some((subject) => overlaps(subject, image, -2)),
+  );
+
 /** What labels have to stay clear of, relative to `layer`. Layers drawn before
  * it count too, so two overlays can be on at once. */
 export function collectObstacles(layer: HTMLElement) {
@@ -176,6 +184,9 @@ export function collectObstacles(layer: HTMLElement) {
   return {
     text: collectInk().map(toLayer),
     marks: earlierMarks.map((mark) => toLayer(mark.getBoundingClientRect())),
-    media: boxes(MEDIA).map((media) => toLayer(media.getBoundingClientRect())),
+    icons: boxes(ICONS).map((icon) => toLayer(icon.getBoundingClientRect())),
+    images: boxes(IMAGES).map((image) =>
+      toLayer(image.getBoundingClientRect()),
+    ),
   };
 }

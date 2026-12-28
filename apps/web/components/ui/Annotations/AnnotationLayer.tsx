@@ -28,11 +28,12 @@ export function AnnotationLayer({
           icon={icon}
         />
       </ToolboxItem>
+      {/* above the page, including its z-31 media, but under the grain at z-40. */}
       <div
         ref={layerRef}
         data-annotations={name}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-100 overflow-x-clip font-mono text-[10px] leading-none text-danger"
+        className="pointer-events-none absolute inset-0 z-35 overflow-x-clip font-mono text-[10px] leading-none text-danger"
       >
         {children}
       </div>

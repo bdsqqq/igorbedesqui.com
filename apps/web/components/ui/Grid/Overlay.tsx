@@ -26,7 +26,7 @@ export const Overlay = () => {
         aria-hidden="true"
         className={cn(
           visible ? "opacity-100" : "opacity-0",
-          "pointer-events-none absolute inset-0 z-50 transition-opacity duration-fast-01 ease-productive-standard",
+          "pointer-events-none absolute inset-0 z-35 transition-opacity duration-fast-01 ease-productive-standard",
         )}
         style={{
           backgroundColor:

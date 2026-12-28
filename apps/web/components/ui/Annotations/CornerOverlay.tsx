@@ -14,6 +14,7 @@ import {
   overlaps,
   REACH,
   traceLeader,
+  withoutBackdrops,
 } from "./obstacles";
 import { useAnnotations } from "./useAnnotations";
 
@@ -138,8 +139,8 @@ const toMark = (corner: Corner): Box => {
 function placeCorners(layer: HTMLElement): LabeledCorner[] {
   const corners = measureCorners(layer);
   const style = getComputedStyle(layer);
-  const { text, marks } = collectObstacles(layer);
-  const obstacles = [...text, ...marks, ...corners.map(toMark)];
+  const { text, icons, images, marks } = collectObstacles(layer);
+  const obstacles = [...text, ...icons, ...marks, ...corners.map(toMark)];
 
   const findCornerSpot = (corner: Corner) => {
     const content = `${Math.round(corner.radiusX)}px`;
@@ -153,7 +154,18 @@ function placeCorners(layer: HTMLElement): LabeledCorner[] {
       x: corner.x - corner.directionX,
       y: corner.y - corner.directionY,
     };
-    const nearby = obstacles.filter((box) => overlaps(box, home, REACH + 1));
+    // a corner on top of an image can't leave it, but an image's own corner
+    // only touches its edge.
+    const outside = {
+      left: anchor.x,
+      right: anchor.x,
+      top: anchor.y,
+      bottom: anchor.y,
+    };
+    const nearby = [
+      ...obstacles,
+      ...withoutBackdrops(images, [outside]),
+    ].filter((box) => overlaps(box, home, REACH + 1));
     return findSpot(home, anchor, nearby, layer.clientWidth);
   };
 

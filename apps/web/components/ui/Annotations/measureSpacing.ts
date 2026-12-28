@@ -1,5 +1,5 @@
 import { isTransparent } from "./isTransparent";
-import { type Box, measureText } from "./obstacles";
+import { type Box, measureText, overlaps } from "./obstacles";
 
 type Item = Box & {
   element: Element;
@@ -21,6 +21,8 @@ export type Gap = {
   /** the padding, margin and gap behind it, when there is more than one. */
   parts: Part[];
   isLoose: boolean;
+  /** the things on either side, unless they are images themselves. */
+  subjects: Box[];
 };
 
 const AXES = {
@@ -49,7 +51,8 @@ const AXES = {
 } as const;
 type Axis = keyof typeof AXES;
 
-const MEDIA = "img, video, canvas, iframe, pre";
+const IMAGES = "img, video, canvas, iframe";
+const MEDIA = `${IMAGES}, pre`;
 const TITLE = "h2, h3, h4, h5, h6";
 /** past this, two things are just far apart, not spaced. */
 const MAX_GAP = 240;
@@ -154,11 +157,13 @@ function findPairs(items: Item[], axis: Axis): Pair[] {
     const lane = items.filter(
       (item) =>
         item !== after &&
+        // an image behind this isn't a neighbor.
+        !(item.element.matches(IMAGES) && overlaps(item, after, -2)) &&
         Math.min(item[cross.end], after[cross.end]) -
           Math.max(item[cross.start], after[cross.start]) >
           1,
     );
-    // text laid over an image has no gap before it.
+    // something that starts inside another thing has no gap before it.
     if (
       lane.some(
         (item) => item[start] < after[start] && item[end] > after[start] + 1,
@@ -324,6 +329,14 @@ function measureAxis(items: Item[], axis: Axis, origin: DOMRect): Gap[] {
           before.isTitle &&
           previous !== undefined &&
           size > previous.end - previous.start - 1,
+        subjects: [before, after]
+          .filter(({ element }) => !element.matches(IMAGES))
+          .map(({ top, bottom, left, right }) => ({
+            top: top - origin.top,
+            bottom: bottom - origin.top,
+            left: left - origin.left,
+            right: right - origin.left,
+          })),
       },
     ];
   });
