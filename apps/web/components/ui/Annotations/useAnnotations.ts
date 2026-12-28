@@ -1,8 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 
-const isOwnMutation = ({ target }: MutationRecord) => {
+/** a layer makes room for the ones before it, so it only follows those. both
+ * following each other would never settle. */
+const isIgnored = ({ target }: MutationRecord, layer: HTMLElement) => {
   const element = target instanceof Element ? target : target.parentElement;
-  return element?.closest("[data-annotations]") != null;
+  // the grain moves several times a second without moving anything else.
+  if (element?.closest("[data-annotations-ignore]")) return true;
+  const other = element?.closest("[data-annotations]");
+  if (!other) return false;
+  return !(
+    other.compareDocumentPosition(layer) & Node.DOCUMENT_POSITION_FOLLOWING
+  );
 };
 
 /** Keeps drawings in step with the page while they are visible. `measure` gets
@@ -27,7 +35,7 @@ export function useAnnotations<T>(measure: (layer: HTMLElement) => T[]) {
     resize.observe(document.body);
     // the whole document, so stylesheets swapped in by hmr count too.
     const mutation = new MutationObserver((records) => {
-      if (!records.every(isOwnMutation)) update();
+      if (!records.every((record) => isIgnored(record, layer))) update();
     });
     mutation.observe(document.documentElement, {
       attributeFilter: ["class", "style", "hidden"],
@@ -41,14 +49,21 @@ export function useAnnotations<T>(measure: (layer: HTMLElement) => T[]) {
       passive: true,
       signal: listeners.signal,
     };
-    // sticky and fixed things move against the page.
-    window.addEventListener("scroll", update, options);
+    // only sticky and fixed things move against the page, so catching up once
+    // the scroll settles is enough, and keeps long pages smooth.
+    let settle = 0;
+    const updateAfterScroll = () => {
+      window.clearTimeout(settle);
+      settle = window.setTimeout(update, 120);
+    };
+    window.addEventListener("scroll", updateAfterScroll, options);
     document.addEventListener("transitionend", update, options);
     document.addEventListener("animationend", update, options);
     document.fonts.addEventListener("loadingdone", update, options);
 
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(settle);
       resize.disconnect();
       mutation.disconnect();
       listeners.abort();

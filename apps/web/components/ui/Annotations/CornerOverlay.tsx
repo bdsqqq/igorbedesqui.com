@@ -1,8 +1,20 @@
 "use client";
 
+import { Fragment } from "react";
 import { CornersIcon } from "@radix-ui/react-icons";
 import { AnnotationLayer } from "./AnnotationLayer";
+import { LeaderLine } from "./LeaderLine";
 import { isTransparent } from "./isTransparent";
+import {
+  type Box,
+  collectObstacles,
+  findSpot,
+  type Leader,
+  measureText,
+  overlaps,
+  REACH,
+  traceLeader,
+} from "./obstacles";
 import { useAnnotations } from "./useAnnotations";
 
 type Corner = {
@@ -13,8 +25,10 @@ type Corner = {
   directionY: 1 | -1;
   radiusX: number;
   radiusY: number;
-  isLabeled: boolean;
+  /** corners of one box with the same radius share a label. */
+  group: string;
 };
+type LabeledCorner = Corner & { label: Box | null; leader: Leader | null };
 
 const MEDIA = "img, video, canvas, iframe";
 const IGNORED = "[data-annotations], [data-feedback-toolbar]";
@@ -45,7 +59,7 @@ function measureCorners(layer: HTMLElement): Corner[] {
   const origin = layer.getBoundingClientRect();
   const seen = new Set<string>();
 
-  return [...document.body.querySelectorAll("*")].flatMap((element) => {
+  return [...document.body.querySelectorAll("*")].flatMap((element, index) => {
     const style = getComputedStyle(element);
     if (/^0px( 0px)*$/.test(style.borderRadius)) return [];
     if (
@@ -74,7 +88,6 @@ function measureCorners(layer: HTMLElement): Corner[] {
       box.height / (topRight.y + bottomRight.y),
     );
 
-    const labels = new Set<string>();
     return (
       [
         [topLeft, box.left, box.top, 1, 1],
@@ -93,8 +106,6 @@ function measureCorners(layer: HTMLElement): Corner[] {
       if (seen.has(key)) return [];
       seen.add(key);
 
-      const isLabeled = !labels.has(size);
-      labels.add(size);
       return [
         {
           x: left - origin.left,
@@ -103,18 +114,72 @@ function measureCorners(layer: HTMLElement): Corner[] {
           directionY,
           radiusX,
           radiusY,
-          isLabeled,
+          group: `${index}:${size}`,
         },
       ];
     });
   });
 }
 
-/** Traces every rounded corner and draws its radius. Corners that match an
- * earlier one on the same box go unlabeled. */
+const LABEL_HEIGHT = 9;
+
+const toMark = (corner: Corner): Box => {
+  const endX = corner.x + corner.directionX * corner.radiusX;
+  const endY = corner.y + corner.directionY * corner.radiusY;
+  return {
+    top: Math.min(corner.y, endY),
+    bottom: Math.max(corner.y, endY),
+    left: Math.min(corner.x, endX),
+    right: Math.max(corner.x, endX),
+  };
+};
+
+/** Labels one corner per matching set, whichever has room closest to it. */
+function placeCorners(layer: HTMLElement): LabeledCorner[] {
+  const corners = measureCorners(layer);
+  const style = getComputedStyle(layer);
+  const { text, marks } = collectObstacles(layer);
+  const obstacles = [...text, ...marks, ...corners.map(toMark)];
+
+  const findCornerSpot = (corner: Corner) => {
+    const content = `${Math.round(corner.radiusX)}px`;
+    const width = measureText(style, content)?.width ?? content.length * 6;
+    const left = corner.directionX === 1 ? corner.x : corner.x - width;
+    const top =
+      corner.directionY === 1 ? corner.y - LABEL_HEIGHT - 3 : corner.y + 3;
+    const home = { left, top, right: left + width, bottom: top + LABEL_HEIGHT };
+    // just outside the curve, so the leader doesn't start on its own corner.
+    const anchor = {
+      x: corner.x - corner.directionX,
+      y: corner.y - corner.directionY,
+    };
+    const nearby = obstacles.filter((box) => overlaps(box, home, REACH + 1));
+    return findSpot(home, anchor, nearby, layer.clientWidth);
+  };
+
+  return [...Map.groupBy(corners, (corner) => corner.group).values()].flatMap(
+    (group) => {
+      const spots = group.map(findCornerSpot);
+      const distances = spots.map((spot) => spot?.distance ?? Infinity);
+      const best = distances.indexOf(Math.min(...distances));
+      const chosen = spots[best];
+      if (chosen) {
+        obstacles.push(chosen.label);
+        if (chosen.leader) obstacles.push(...traceLeader(chosen.leader));
+      }
+      return group.map((corner, index) => ({
+        ...corner,
+        label: index === best ? (chosen?.label ?? null) : null,
+        leader: index === best ? (chosen?.leader ?? null) : null,
+      }));
+    },
+  );
+}
+
+/** Traces every rounded corner and draws its radius. */
 export const CornerOverlay = () => {
   const { annotations, layerRef, toggle, visible } =
-    useAnnotations(measureCorners);
+    useAnnotations(placeCorners);
 
   return (
     <AnnotationLayer
@@ -125,37 +190,40 @@ export const CornerOverlay = () => {
       layerRef={layerRef}
     >
       {annotations.map(
-        ({ x, y, directionX, directionY, radiusX, radiusY, isLabeled }) => (
-          <svg
-            key={`${x}:${y}:${directionX}:${directionY}:${radiusX}`}
-            width={1}
-            height={1}
-            className="absolute overflow-visible"
-            style={{ left: x, top: y }}
-          >
-            <g
-              transform={`scale(${directionX} ${directionY})`}
-              fill="none"
-              stroke="currentColor"
+        ({ x, y, directionX, directionY, radiusX, radiusY, label, leader }) => (
+          <Fragment key={`${x}:${y}:${directionX}:${directionY}:${radiusX}`}>
+            {leader && <LeaderLine {...leader} />}
+            <svg
+              width={1}
+              height={1}
+              className="absolute overflow-visible"
+              style={{ left: x, top: y }}
             >
-              <path
-                d={`M0 ${radiusY}A${radiusX} ${radiusY} 0 0 1 ${radiusX} 0`}
-              />
-              <path
-                d={`M-3 ${radiusY}h6M${radiusX} -3v6M${radiusX} ${radiusY}L${radiusX * (1 - Math.SQRT1_2)} ${radiusY * (1 - Math.SQRT1_2)}`}
-                strokeWidth={0.5}
-              />
-            </g>
-            {isLabeled && (
-              <text
-                y={directionY === 1 ? -5 : 13}
-                textAnchor={directionX === 1 ? "start" : "end"}
-                fill="currentColor"
+              <g
+                transform={`scale(${directionX} ${directionY})`}
+                fill="none"
+                stroke="currentColor"
               >
-                {Math.round(radiusX)}px
-              </text>
-            )}
-          </svg>
+                <path
+                  d={`M0 ${radiusY}A${radiusX} ${radiusY} 0 0 1 ${radiusX} 0`}
+                />
+                <path
+                  d={`M-3 ${radiusY}h6M${radiusX} -3v6M${radiusX} ${radiusY}L${radiusX * (1 - Math.SQRT1_2)} ${radiusY * (1 - Math.SQRT1_2)}`}
+                  strokeWidth={0.5}
+                />
+              </g>
+              {label && (
+                <text
+                  data-mark="label"
+                  x={label.left - x}
+                  y={label.top - y + 7}
+                  fill="currentColor"
+                >
+                  {Math.round(radiusX)}px
+                </text>
+              )}
+            </svg>
+          </Fragment>
         ),
       )}
     </AnnotationLayer>

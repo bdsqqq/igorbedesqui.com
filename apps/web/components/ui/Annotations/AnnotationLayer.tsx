@@ -32,7 +32,7 @@ export function AnnotationLayer({
         ref={layerRef}
         data-annotations={name}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-100 overflow-x-clip font-mono text-[10px] leading-none text-primary"
+        className="pointer-events-none absolute inset-0 z-100 overflow-x-clip font-mono text-[10px] leading-none text-danger"
       >
         {children}
       </div>

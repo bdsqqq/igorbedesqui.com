@@ -1,6 +1,6 @@
 import { isTransparent } from "./isTransparent";
+import { type Box, measureText } from "./obstacles";
 
-type Box = { top: number; bottom: number; left: number; right: number };
 type Item = Box & {
   element: Element;
   /** padding inside a filled box is part of the thing, not space around it. */
@@ -15,8 +15,9 @@ export type Gap = {
   axis: Axis;
   start: number;
   size: number;
-  /** where the ruler sits on the other axis. */
+  /** the stretch of the other axis where both things face each other. */
   cross: number;
+  crossEnd: number;
   /** the padding, margin and gap behind it, when there is more than one. */
   parts: Part[];
   isLoose: boolean;
@@ -55,31 +56,9 @@ const MAX_GAP = 240;
 
 const px = (value: string) => Number.parseFloat(value) || 0;
 
-function createFontMeasurer() {
-  const context = document.createElement("canvas").getContext("2d");
-  const cache = new Map<string, { ascent: number; capHeight: number }>();
-
-  return (style: CSSStyleDeclaration) => {
-    const font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    const cached = cache.get(font);
-    if (cached) return cached;
-    if (!context) return { ascent: 0, capHeight: 0 };
-
-    context.font = font;
-    const metrics = context.measureText("H");
-    const measured = {
-      ascent: metrics.fontBoundingBoxAscent,
-      capHeight: metrics.actualBoundingBoxAscent,
-    };
-    cache.set(font, measured);
-    return measured;
-  };
-}
-
 /** text counts from cap height to baseline, since line boxes hide the space
  * people actually see. everything else counts from its edges. */
 function collectItems(root: Element): Item[] {
-  const measureFont = createFontMeasurer();
   const items = new Map<Element, Item>();
 
   for (const media of root.querySelectorAll(MEDIA)) {
@@ -143,7 +122,9 @@ function collectItems(root: Element): Item[] {
     };
 
     if (!isSolid) {
-      const { ascent, capHeight } = measureFont(style);
+      const metrics = measureText(style, "H");
+      const ascent = metrics?.fontBoundingBoxAscent ?? 0;
+      const capHeight = metrics?.actualBoundingBoxAscent ?? 0;
       range.selectNodeContents(text);
       for (const line of range.getClientRects()) {
         const baseline = line.top + ascent;
@@ -329,6 +310,8 @@ function measureAxis(items: Item[], axis: Axis, origin: DOMRect): Gap[] {
         cross:
           Math.max(before[cross.start], after[cross.start]) -
           origin[cross.start],
+        crossEnd:
+          Math.min(before[cross.end], after[cross.end]) - origin[cross.start],
         parts:
           parts.length > 1
             ? parts.map((part) => ({

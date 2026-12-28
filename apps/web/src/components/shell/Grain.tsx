@@ -56,6 +56,7 @@ export const Grain = () => {
     <div className="pointer-events-none fixed inset-0 z-40 h-full w-full overflow-hidden">
       <div
         ref={grainRef}
+        data-annotations-ignore=""
         className="absolute inset-[-200%] h-[400%] w-[400%] bg-size-[256px] bg-top-left opacity-3"
         /**
          * @bdsqqq @ 2026-03-22T23:13
