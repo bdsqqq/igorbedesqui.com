@@ -281,9 +281,15 @@
   }
 }
 
-/* completes a card's peek padding to half a row, on the content inside it. */
-@utility pad-rows {
-  padding-block: calc(--spacing(3) - var(--spacing-peek));
+/* a card's padding is even, so what's missing to complete its last row goes
+   outside it, half above and half below. */
+@utility peek-rows {
+  margin-block: calc(--spacing(3) - var(--spacing-peek));
+}
+
+/* buttons keep their own radius; this is for the ones that sit in a corner. */
+@utility frame-nested {
+  --_ak-frame-force: 0;
 }
 
 /* for cards padded with ak-frame-p-peek, and for media, which has no padding. */
@@ -419,11 +425,6 @@
   }
 
   :root {
-    /* narrower screens have less margin to poke into. */
-    @variant lg {
-      --spacing-peek: --spacing(3);
-    }
-
     color-scheme: dark;
   }
 

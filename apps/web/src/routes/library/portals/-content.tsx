@@ -42,7 +42,7 @@ This solution is possible due to **\`Portals\`, a React primitive** that **lets 
             <MDX>
               {`
 \`\`\`jsx
-${source}
+${source.trim()}
 \`\`\``.trim()}
             </MDX>
           </section>

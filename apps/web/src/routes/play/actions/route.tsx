@@ -3,7 +3,7 @@ import { pageHead } from "@/lib/route-catalog";
 import * as Ariakit from "@ariakit/react";
 
 const menuItemClass =
-  "ak-layer ak-layer-transparent ak-frame ak-frame-field/2 hover:ak-state-8 data-active-item:ak-state-8 disabled:ink-muted cursor-default";
+  "ak-layer ak-layer-transparent ak-frame ak-frame-field/1 hover:ak-state-8 data-active-item:ak-state-8 disabled:ink-muted cursor-default";
 
 function Example() {
   const menu = Ariakit.useMenuStore();
@@ -23,14 +23,18 @@ function Example() {
           className={menuItemClass}
           onClick={() => alert("Edit")}
         >
-          Edit
+          <span className="block px-2">Edit</span>
         </Ariakit.MenuItem>
-        <Ariakit.MenuItem className={menuItemClass}>Share</Ariakit.MenuItem>
+        <Ariakit.MenuItem className={menuItemClass}>
+          <span className="block px-2">Share</span>
+        </Ariakit.MenuItem>
         <Ariakit.MenuItem className={menuItemClass} disabled>
-          Delete
+          <span className="block px-2">Delete</span>
         </Ariakit.MenuItem>
         <Ariakit.MenuSeparator className="my-1 border-t border-(--ak-edge)" />
-        <Ariakit.MenuItem className={menuItemClass}>Report</Ariakit.MenuItem>
+        <Ariakit.MenuItem className={menuItemClass}>
+          <span className="block px-2">Report</span>
+        </Ariakit.MenuItem>
       </Ariakit.Menu>
     </Ariakit.MenuProvider>
   );

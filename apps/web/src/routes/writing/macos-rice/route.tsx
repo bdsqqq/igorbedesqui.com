@@ -39,29 +39,22 @@ export const Route = createFileRoute("/writing/macos-rice")({
 });
 
 // TODO: Turn this into the default CODE component for all MDX things.
-// TODO: make this count the lines of it's children and set height accordingly; code will never wrap
 const ScrollableCodeWithCopy = ({
   children,
-  heightclassname,
   className,
   ...passthrough
-}: ComponentProps<"code"> & { heightclassname: string }) => {
+}: ComponentProps<"code">) => {
   return (
-    <Border className="peek">
+    <Border className="peek peek-rows">
       <pre className="ak-layer ak-layer-5 ak-frame ak-frame-card/0 relative text-sm">
-        <ScrollArea
-          className={cn("ak-frame ak-frame-field/peek", heightclassname)}
-        >
-          <code
-            className={cn("block pad-rows font-mono", className)}
-            {...passthrough}
-          >
+        <ScrollArea className="ak-frame ak-frame-field/peek max-h-94">
+          <code className={cn("font-mono", className)} {...passthrough}>
             {children}
           </code>
         </ScrollArea>
 
         <CopyButton
-          className="absolute right-0 top-0 ak-frame-m-0.5"
+          className="absolute right-0 top-0 frame-nested ak-frame-m-0.5"
           contentToCopy={children?.toString() || ""}
         />
       </pre>
@@ -154,7 +147,7 @@ On the surface, picking a theme, and icon pack will do a lot of heavy lifting; M
 You can either install them from the VSCode Extension Marketplace or use the following commands:
 `}
       </MDX>
-      <ScrollableCodeWithCopy heightclassname="h-24">
+      <ScrollableCodeWithCopy>
         {`code --install-extension artlaman.chalice-icon-theme \n\ncode --install-extension raunofreiberg.vesper `}
       </ScrollableCodeWithCopy>
       <MDX>
@@ -162,7 +155,7 @@ You can either install them from the VSCode Extension Marketplace or use the fol
 For even more control, the [Apc Customize UI++](https://marketplace.visualstudio.com/items?itemName=drcika.apc-extension) extension enables you to apply styles to the app with no limits, if it's something the VSCode devs could do, you can do it. I use it to change the App font, making it the same as the editor, but see others do way crazier things. You can install it from the marketplace or run the following command:
 `}
       </MDX>
-      <ScrollableCodeWithCopy heightclassname="h-12">
+      <ScrollableCodeWithCopy>
         {`sh code --install-extension drcika.apc-extension`}
       </ScrollableCodeWithCopy>
       <MDX>
@@ -170,7 +163,7 @@ For even more control, the [Apc Customize UI++](https://marketplace.visualstudio
 going deeper, VSCode allows you to do extensive customizations through the \`settings.json\` file, to open it you can type "Open User Settings (JSON)" in your command palette. My current config is the following:
 `}
       </MDX>
-      <ScrollableCodeWithCopy heightclassname="h-96">
+      <ScrollableCodeWithCopy>
         {`{
     // vscode meta stuff
     "workbench.startupEditor": "none",
@@ -321,7 +314,7 @@ You can install it with the following commands:
 
 `}
       </MDX>
-      <ScrollableCodeWithCopy heightclassname="h-12">
+      <ScrollableCodeWithCopy>
         {`curl -fsSL https://raw.githubusercontent.com/spicetify/spicetify-cli/master/install.sh | sh`}
       </ScrollableCodeWithCopy>
       <MDX>
@@ -341,7 +334,7 @@ The cool thing about terminals is that themes are often very portable, I daily d
 
 For my colors, I use some Vesper colors on top of the [Mellow nvim theme](https://github.com/mellow-theme/mellow.nvim/tree/main) :`}
       </MDX>
-      <ScrollableCodeWithCopy heightclassname="h-96">
+      <ScrollableCodeWithCopy>
         {`colors: {
       // Basic
       bg: "#101010",
@@ -388,7 +381,7 @@ I also use [Fig](https://fig.io/) for autocomplete in the terminal, the theme fo
 In Obsidian, I use the [Simple Theme](https://github.com/kepano/obsidian-minimal) with a couple of overrides using the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin. 
 You can get my overrides by copying the following JSON into the \`Settings > Community Plugins > Style Settings > "Import"\` field.`}
       </MDX>
-      <ScrollableCodeWithCopy heightclassname="h-96">
+      <ScrollableCodeWithCopy>
         {`{
   "minimal-advanced@@styled-scrollbars": false,
   "minimal-style@@tag-radius": "4px",

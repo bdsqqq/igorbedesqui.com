@@ -70,7 +70,7 @@ export const LightBox = ({
             <Button
               aria-label="enlarge image"
               icon={<EnterFullScreenIcon />}
-              className="absolute right-0 top-0 ak-layer ak-layer-canvas"
+              className="absolute right-0 top-0 frame-nested ak-layer ak-layer-canvas"
             />
           </DialogTrigger>
         </>

@@ -334,11 +334,9 @@ const usages = [
 const ButtonPermutations = () => {
   return (
     <div className="flex min-w-0 flex-col gap-6 lg:flex-row lg:items-center lg:gap-12">
-      <div className="peek min-w-0 lg:mr-0">
+      <div className="peek peek-rows min-w-0 lg:mr-0">
         <pre className="ak-layer ak-layer-5 ak-frame ak-frame-card/peek overflow-x-auto text-sm">
-          <code className="block pad-rows">
-            {JSON.stringify(buttonPermutations, null, 2)}
-          </code>
+          {JSON.stringify(buttonPermutations, null, 2)}
         </pre>
       </div>
       <div className="relative flex max-w-72 flex-wrap gap-x-3 gap-y-6 pt-3 lg:pt-0">

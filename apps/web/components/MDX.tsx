@@ -48,13 +48,17 @@ function Code({
   const codeHTML = highlight(children);
   return (
     <code
-      dangerouslySetInnerHTML={{ __html: codeHTML }}
       className={cn(
-        "syntax-code font-mono [&:not(pre_*)]:leading-none [&:not(pre_*)]:ak-layer [&:not(pre_*)]:ak-layer-5 [&:not(pre_*)]:ak-frame [&:not(pre_*)]:ak-frame-ring [&:not(pre_*)]:ak-frame-field/[3px]",
+        "syntax-code font-mono [&:not(pre_*)]:leading-none [&:not(pre_*)]:ak-layer [&:not(pre_*)]:ak-layer-5 [&:not(pre_*)]:ak-frame [&:not(pre_*)]:ak-frame-ring [&:not(pre_*)]:ak-frame-field/0",
         className,
       )}
       {...props}
-    />
+    >
+      <span
+        className="[:not(pre)>code>&]:px-1"
+        dangerouslySetInnerHTML={{ __html: codeHTML }}
+      />
+    </code>
   );
 }
 
@@ -101,7 +105,7 @@ const defaultComponents = {
   pre: ({ children, className, ...passthrough }: HTMLProps<HTMLPreElement>) => (
     <pre
       className={cn(
-        "ak-layer ak-layer-5 ak-frame ak-frame-card/peek relative peek overflow-x-auto text-sm [&>code]:block [&>code]:pad-rows",
+        "ak-layer ak-layer-5 ak-frame ak-frame-card/peek relative peek peek-rows overflow-x-auto text-sm",
         className,
       )}
       {...passthrough}

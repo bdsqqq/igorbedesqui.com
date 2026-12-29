@@ -25,7 +25,7 @@ const InPortalPretendNavbar = ({
 };
 
 function FarAwaySlots_PretendNavBar() {
-  const gap = "gap-4";
+  const gap = "gap-2";
 
   return (
     <nav
@@ -105,11 +105,11 @@ function FarAwaySlots_PretendTab({ id }: { id: string }) {
         <Button>{`action from tab ${id}`}</Button>
       </InPortalPretendNavbar>
       <TabProvider defaultSelectedId={`${subTabId}-0`}>
-        <div className="ak-layer ak-layer-darken-3 ak-frame ak-frame-field/2">
+        <div className="ak-layer ak-layer-darken-3 ak-frame ak-frame-field/2 flex flex-col gap-2">
           <TabList
             aria-label={`Subtabs for tab ${id}`}
             render={<ButtonGroup />}
-            className="ak-frame ak-frame-cover ak-frame-start"
+            className="self-start"
           >
             {Array.from({ length: subTabsAmmount }).map((_, i) => (
               <Tab
@@ -122,7 +122,7 @@ function FarAwaySlots_PretendTab({ id }: { id: string }) {
               </Tab>
             ))}
           </TabList>
-          <div className="flex flex-col pt-3 leading-6 pb-3">
+          <div className="flex flex-col leading-6">
             <span>tab: {id}</span>
 
             {Array.from({ length: subTabsAmmount }).map((_, i) => (
@@ -153,7 +153,7 @@ function FarAwaySlots_PretendSubTab({ id }: { id: string }) {
 
 export const PortalShowcase_FarAwaySlots = () => {
   return (
-    <div className="ak-layer ak-layer-lighten-3 ak-frame ak-frame-card/peek ak-frame-ring ak-edge-10 peek flex min-w-0 flex-col gap-6">
+    <div className="ak-layer ak-layer-lighten-3 ak-frame ak-frame-card/peek ak-frame-ring ak-edge-10 peek flex min-w-0 flex-col">
       <FarAwaySlots_PretendNavBar />
       <FarAwaySlots_PretendMain />
     </div>
