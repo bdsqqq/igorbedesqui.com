@@ -1,21 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { createServerFn } from "@tanstack/react-start";
-import { promises as fs } from "node:fs";
+import { pageHead } from "@/lib/route-catalog";
 import { PortalsPageContent } from "./-content";
+import source from "./-portal.tsx?raw";
 
-const getPortalSource = createServerFn({ method: "GET" }).handler(async () => {
-  return fs.readFile(process.cwd() + "/components/ui/Portal/index.tsx", "utf8");
-});
+const page = {
+  name: "Portals",
+  description: "Portal helpers, examples, and source.",
+};
 
 export const Route = createFileRoute("/library/portals")({
-  loader: () => getPortalSource(),
   component: PortalsRoute,
-  head: () => ({
-    meta: [{ title: "Portals — Library — Igor Bedesqui" }],
-  }),
+  staticData: { page },
+  head: () => pageHead(page, "Library"),
 });
 
 function PortalsRoute() {
-  const source = Route.useLoaderData();
   return <PortalsPageContent source={source} />;
 }

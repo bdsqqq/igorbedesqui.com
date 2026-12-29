@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/route-catalog";
 import HeroBand from "@/components/HeroBand";
 import CodeAndDemoButtons from "@/components/ProjectStuff/CodeAndDemoButtons";
 import Container from "@/components/Container";
@@ -13,11 +14,12 @@ import {
 } from "@/components/ui/Popover";
 import StyledLink from "@/components/ui/StyledLink";
 import Band from "@/components/Band";
-import { grid, subGrid } from "@/components/ui/Grid";
+import { grid } from "@/components/ui/Grid";
 import { SidebarContent } from "@/components/ProjectStuff/ProjectLayout";
 import { Separator } from "@/ui/Separator";
 import { cn } from "@/lib/styling";
 import { Border } from "@/components/ui/Border";
+import { mediaRatio } from "@/lib/media-ratio";
 
 import { QuestionMarkCircledIcon } from "@radix-ui/react-icons";
 
@@ -49,7 +51,6 @@ export const psykipMeta: Meta = {
   ],
   date: "2022",
   urlSlug: "the-manual",
-  draft: false,
 };
 
 const g = grid({ mode: "narrow" });
@@ -66,27 +67,27 @@ function TheManualWorkPage() {
       backable
       backMessage={psykipMeta.backMessage}
     >
-      <HeroBand heroVideo={{ webm: cat_webm, mp4: cat_mp4 }}>
-        <span className="text-gray-12">
-          The best way to read the Enchiridion.
-        </span>
-        <div className="mt-6">
+      <HeroBand
+        heroVideo={{ webm: cat_webm, mp4: cat_mp4 }}
+        actions={
           <CodeAndDemoButtons
             codeUrl="https://github.com/bdsqqq/psykip"
             demoUrl="https://psykip.vercel.app/"
           />
-        </div>
+        }
+      >
+        <span className="ink-strong">
+          The best way to read the Enchiridion.
+        </span>
       </HeroBand>
 
-      <div className="flex flex-col gap-20">
+      <div className="flex flex-col gap-12 md:gap-18">
         <Band gridless id="why">
           <div className={cn(g)}>
-            <div className="prose col-span-4 mb-8 mt-16 space-y-4 lg:col-span-8 lg:col-start-2">
+            <div className="prose col-span-4 mb-6 mt-12 md:mt-18 type-flow lg:col-span-8 lg:col-start-2">
               <MDX
                 components={{
-                  strong: (props) => (
-                    <span className="text-gray-12" {...props} />
-                  ),
+                  strong: (props) => <span className="ink-strong" {...props} />,
                 }}
               >
                 {`
@@ -101,16 +102,14 @@ function TheManualWorkPage() {
           </div>
         </Band>
         <Band gridless id="direction">
-          <div className={cn(g, "gap-y-8")}>
-            <div className={cn(slottedInMiddle, "space-y-2")}>
+          <div className={cn(g, "gap-y-6")}>
+            <div className={cn(slottedInMiddle, "type-flow")}>
               <MDX
                 components={{
                   h2: (props) => (
-                    <h2 className="mb-4 block text-2xl font-bold" {...props} />
+                    <h2 className="block text-2xl font-bold" {...props} />
                   ),
-                  strong: (props) => (
-                    <span className="text-gray-12" {...props} />
-                  ),
+                  strong: (props) => <span className="ink-strong" {...props} />,
                 }}
               >
                 {`
@@ -122,10 +121,16 @@ function TheManualWorkPage() {
               `}
               </MDX>
             </div>
-            <div className="relative col-span-full -mx-4 lg:col-start-1 lg:col-end-14 lg:mx-0">
-              <Border asWrapper className="rounded">
+            <div className="relative col-span-full lg:col-start-1 lg:col-end-14">
+              <Border
+                asWrapper
+                media={{ w: 1920, h: 1080 }}
+                className="peek lg:mr-0 lg:[--media-width:calc(100%+var(--spacing-peek))]"
+              >
                 <video
-                  className=""
+                  width={1920}
+                  height={1080}
+                  className="ak-frame w-full"
                   autoPlay={false}
                   controls={true}
                   loop={true}
@@ -137,7 +142,7 @@ function TheManualWorkPage() {
               </Border>
             </div>
             <div className="col-span-3 -col-end-1 flex items-end md:col-end-9 lg:col-start-14 lg:col-end-17">
-              <div className="-mx-4 h-fit rounded border border-gray-A02 bg-linear-to-b from-gray-A03 to-gray-A02 p-4 text-gray-09">
+              <div className="ak-layer ak-frame ak-frame-card/[calc(var(--spacing-peek)-1px)] ak-frame-border ak-edge-5 edge-lit [--lit-from:8%] [--lit-to:4%] peek peek-rows h-fit ink-muted">
                 <MDX>
                   {`
                       *The recent dark theme update follows the same “show, don’t tell” pattern by choosing a theme based purely on system preferences, and a “highlights” feature is planned in the [public roadmap](https://psykip-git-next-bdsq.vercel.app/roadmap).*
@@ -149,15 +154,18 @@ function TheManualWorkPage() {
         </Band>
         <Band gridless id="visual">
           <div className={cn(g, "gap-y-6")}>
-            <h2 className={cn(slottedInMiddle, "block text-2xl font-bold")}>
+            <h2
+              className={cn(
+                slottedInMiddle,
+                "type-heading block text-2xl font-bold",
+              )}
+            >
               Visual design
             </h2>
             <div className={cn(slottedInMiddle)}>
               <MDX
                 components={{
-                  strong: (props) => (
-                    <span className="text-gray-12" {...props} />
-                  ),
+                  strong: (props) => <span className="ink-strong" {...props} />,
                 }}
               >
                 {`**The visual design of the site exaggerates the print aesthetic and feel by heavily borrowing defining characteristics and working within carefully built constraints**:`}
@@ -168,15 +176,14 @@ function TheManualWorkPage() {
                 ol: (props) => (
                   <ol
                     className={cn(
-                      subGrid({ lg: 8, md: 8, sm: 4 })(),
                       slottedInMiddleWide,
-                      "list-inside list-decimal gap-y-4 marker:text-gray-08",
+                      "grid list-inside list-decimal gap-6 marker:ink-faint md:grid-cols-2",
                     )}
                     {...props}
                   />
                 ),
-                li: (props) => <li className="col-span-4" {...props} />,
-                strong: (props) => <span className="text-gray-12" {...props} />,
+                li: (props) => <li {...props} />,
+                strong: (props) => <span className="ink-strong" {...props} />,
               }}
             >
               {`
@@ -188,22 +195,22 @@ function TheManualWorkPage() {
             </MDX>
 
             <div
-              className={cn("col-span-4 flex flex-col gap-y-8 lg:col-span-8")}
+              className={cn("col-span-4 flex flex-col gap-y-6 lg:col-span-8")}
             >
-              <figure className={"space-y-2"}>
-                <Border asWrapper className="rounded">
-                  <Image className="w-full rounded" alt="" src={manual_1} />
+              <figure className="-mx-peek md:mr-0" style={mediaRatio(manual_1)}>
+                <Border asWrapper>
+                  <Image className="ak-frame w-full" alt="" src={manual_1} />
                 </Border>
-                <figcaption className="text-sm italic tracking-wide text-gray-10">
+                <figcaption className="px-peek md:pr-0 text-sm/5 italic tracking-wide ink-muted">
                   The landing page mimics a book cover.
                 </figcaption>
               </figure>
 
-              <figure className={"space-y-2"}>
-                <Border asWrapper className="rounded">
-                  <Image className="w-full rounded" alt="" src={manual_2} />
+              <figure className="-mx-peek md:mr-0" style={mediaRatio(manual_2)}>
+                <Border asWrapper>
+                  <Image className="ak-frame w-full" alt="" src={manual_2} />
                 </Border>
-                <figcaption className="text-sm italic tracking-wide text-gray-10">
+                <figcaption className="px-peek md:pr-0 text-sm/5 italic tracking-wide ink-muted">
                   The chapters borrow from actual books with generous line
                   heights, chapter numbers and drop caps.
                 </figcaption>
@@ -211,13 +218,13 @@ function TheManualWorkPage() {
             </div>
 
             <div
-              className={cn("col-span-4 flex flex-col gap-y-8 lg:col-span-8")}
+              className={cn("col-span-4 flex flex-col gap-y-6 lg:col-span-8")}
             >
-              <figure className={"space-y-2"}>
-                <Border asWrapper className="rounded">
+              <figure className="-mx-peek md:ml-0" style={mediaRatio(manual_5)}>
+                <Border asWrapper>
                   <Image className="w-full " alt="" src={manual_5} />
                 </Border>
-                <figcaption className="text-sm italic tracking-wide text-gray-10">
+                <figcaption className="px-peek md:pl-0 text-sm/5 italic tracking-wide ink-muted">
                   The “compare” pages were inspired by newspapers’s approach to
                   dense information in using columns, adapted to the infinite
                   scrollable canvas of the web to include more whitespace and
@@ -225,16 +232,16 @@ function TheManualWorkPage() {
                 </figcaption>
               </figure>
 
-              <figure className={"space-y-2"}>
-                <div className="space-y-2">
-                  <Border asWrapper className="rounded">
+              <figure className="-mx-peek md:ml-0" style={mediaRatio(manual_4)}>
+                <div className="flex flex-col gap-6">
+                  <Border asWrapper media={manual_3}>
                     <Image className="w-full" alt="" src={manual_3} />
                   </Border>
-                  <Border asWrapper className="rounded">
+                  <Border asWrapper>
                     <Image className="w-full" alt="" src={manual_4} />
                   </Border>
                 </div>
-                <figcaption className="text-sm italic tracking-wide text-gray-10">
+                <figcaption className="px-peek md:pl-0 text-sm/5 italic tracking-wide ink-muted">
                   The About and Sources pages use layouts inspired by magazines
                   with their horizontal spread and use of whitespace.
                 </figcaption>
@@ -243,12 +250,12 @@ function TheManualWorkPage() {
           </div>
         </Band>
         <Band gridless id="nerds">
-          <div className={cn(g, "space-y-4")}>
-            <div className={cn(slottedInMiddle, "prose space-y-4")}>
+          <div className={cn(g, "gap-y-6")}>
+            <div className={cn(slottedInMiddle, "prose type-flow")}>
               <MDX
                 components={{
                   h2: (props) => (
-                    <h2 className="mb-4 text-2xl font-bold" {...props} />
+                    <h2 className="text-2xl font-bold" {...props} />
                   ),
                   Popover: (props) => (
                     <Popover {...props}>
@@ -257,11 +264,12 @@ function TheManualWorkPage() {
                         <QuestionMarkCircledIcon />
                       </StyledPopoverTrigger>
                       <PopoverContent
+                        className="overflow-hidden"
                         options={{
                           padding: "none",
                         }}
                       >
-                        <figure className="space-y-1 pb-2">
+                        <figure>
                           <Image alt="" src={manual_kindle} />
                           <figcaption className="text-center">
                             <MDX>{`[More pics on Twitter](https://twitter.com/bedesqui/status/1579608624514871296?s=20)`}</MDX>
@@ -270,9 +278,7 @@ function TheManualWorkPage() {
                       </PopoverContent>
                     </Popover>
                   ),
-                  strong: (props) => (
-                    <span className="text-gray-12" {...props} />
-                  ),
+                  strong: (props) => <span className="ink-strong" {...props} />,
                 }}
               >
                 {`
@@ -296,22 +302,16 @@ function TheManualWorkPage() {
         <Band gridless id="meta">
           <div className={cn(g)}>
             <div
-              className={cn(
-                slottedInMiddle,
-                subGrid({
-                  lg: 8,
-                  md: 8,
-                  sm: 4,
-                })(),
-                "gap-y-4",
-              )}
+              className={cn(slottedInMiddle, "grid grid-cols-subgrid gap-6")}
             >
               <SidebarContent projMeta={psykipMeta} />
-              <div className="col-span-full mt-12">
-                <h3 className="font-bold text-gray-09">Next project</h3>
-                <StyledLink href="/work/bebop">
-                  Cowboy Bebop web poster
-                </StyledLink>
+              <div className="type-stack col-span-full mt-12">
+                <h3 className="font-bold ink-muted">Next project</h3>
+                <p>
+                  <StyledLink href="/work/bebop">
+                    Cowboy Bebop web poster
+                  </StyledLink>
+                </p>
               </div>
             </div>
           </div>
@@ -375,7 +375,7 @@ function TheManualWorkPage() {
             components={{
               ul: (props) => (
                 <ul
-                  className="list-outside list-disc marker:text-gray-08"
+                  className="list-outside list-disc marker:ink-faint"
                   {...props}
                 />
               ),
@@ -400,15 +400,10 @@ function TheManualWorkPage() {
   );
 }
 
+const page = { ...psykipMeta, order: 20 };
+
 export const Route = createFileRoute("/work/the-manual")({
   component: TheManualWorkPage,
-  head: () => ({
-    meta: [
-      { title: `${psykipMeta.name} — Igor Bedesqui` },
-      {
-        name: "description",
-        content: psykipMeta.description,
-      },
-    ],
-  }),
+  staticData: { page },
+  head: () => pageHead(page),
 });

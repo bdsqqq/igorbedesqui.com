@@ -10,6 +10,7 @@
     "build": "pnpm --filter @igorbedesqui/agentation-pi typecheck && pnpm --filter @igorbedesqui/web build",
     "preview": "pnpm --filter @igorbedesqui/web preview",
     "start": "pnpm --filter @igorbedesqui/web start",
+    "contact-sheet": "pnpm --filter @igorbedesqui/contact-sheet start",
     "lint": "pnpm --filter @igorbedesqui/web lint",
     "lint:fix": "pnpm --filter @igorbedesqui/web lint:fix",
     "lint:github": "pnpm --filter @igorbedesqui/web lint:github",

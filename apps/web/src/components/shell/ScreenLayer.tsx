@@ -1,3 +1,6 @@
+import { useEffect, useRef, type ReactNode } from "react";
+import { cn } from "@/lib/styling";
+
 /**
  * ```md
  * with ios 26, apple made all of our browsers a bit more immervise,
@@ -37,35 +40,51 @@
  * at least `4px`(for top) or `5px`(for bottom) tall,
  * with a `background color`, and `z-index` HIGHER than everything else
  * ```
+ *
+ * update, 2026-12-28: there is a way. only `fixed` and `sticky` get clipped,
+ * things that scroll with the document don't. so on ios this is an `absolute`
+ * layer that a scroll timeline keeps in place. the solid backdrops had to go,
+ * safari paints over everything down there when it finds one.
  */
-export function Fuck_you_safari_for_taking_my_fullscreen_overlays_I_guess_Im_stuck_rendering_solids_behind_your_liquid_ass() {
-  return (
-    <>
-      <div
-        style={{
-          position: "fixed",
-          left: 0,
-          right: 0,
-          bottom: 0,
-          height: "4px",
-          background: "var(--color-gray-01)",
-          pointerEvents: "none",
+export function ScreenLayer({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  const riderRef = useRef<HTMLDivElement>(null);
 
-          zIndex: 999,
-        }}
-      />
-      <div
-        style={{
-          position: "fixed",
-          left: 0,
-          right: 0,
-          top: 0,
-          height: "5px",
-          background: "var(--color-gray-01)",
-          pointerEvents: "none",
-          zIndex: 999,
-        }}
-      />
-    </>
+  /**
+   * when the page's height changes, safari keeps painting the ride with the
+   * old distance, while reporting the right position. restarting it helps,
+   * but blinks if done on every frame of the url bar resizing, so wait.
+   */
+  useEffect(() => {
+    const rider = riderRef.current;
+    if (!rider || !CSS.supports("-webkit-touch-callout", "none")) return;
+
+    let settled: ReturnType<typeof setTimeout> | undefined;
+    const observer = new ResizeObserver(() => {
+      clearTimeout(settled);
+      settled = setTimeout(() => {
+        rider.style.animationName = "none";
+        void rider.offsetHeight;
+        rider.style.animationName = "";
+      }, 200);
+    });
+    observer.observe(rider);
+    return () => {
+      clearTimeout(settled);
+      observer.disconnect();
+    };
+  }, []);
+
+  return (
+    <div className={cn("screen-layer", className)}>
+      <div ref={riderRef} className="screen-layer-rider">
+        <div className="screen-layer-viewport">{children}</div>
+      </div>
+    </div>
   );
 }

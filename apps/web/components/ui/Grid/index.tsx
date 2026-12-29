@@ -5,7 +5,7 @@ const grid = cva("grid grid-cols-4 md:grid-cols-8 lg:grid-cols-16", {
       // narrow: "gap-x-4",
       // condensed: "gap-x-[1px]",
       wide: "[&>*]:px-8",
-      narrow: "[&>*]:px-4",
+      narrow: "[&>*]:px-3",
       condensed: "[&>*]:px-[1px]",
     },
   },
@@ -26,7 +26,7 @@ const subGrid = (
     variants: {
       mode: {
         wide: "[&>*]:px-8 -mx-8",
-        narrow: "[&>*]:px-4 -mx-4",
+        narrow: "[&>*]:px-3 -mx-3",
         condensed: "[&>*]:px-[1px] -mx-[1px]",
       },
     },

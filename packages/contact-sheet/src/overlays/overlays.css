@@ -1,0 +1,159 @@
+/* the few utilities the overlays use, scoped so the old page keeps its own styles. */
+.z-35 {
+  --ak-text: #eeeeec;
+  z-index: 35;
+  box-sizing: border-box;
+}
+.z-35 * {
+  box-sizing: border-box;
+}
+:is(.z-35, .z-35 *).absolute {
+  position: absolute;
+}
+:is(.z-35, .z-35 *).relative {
+  position: relative;
+}
+:is(.z-35, .z-35 *).sticky {
+  position: sticky;
+}
+:is(.z-35, .z-35 *).inset-0 {
+  inset: 0;
+}
+:is(.z-35, .z-35 *).inset-x-0 {
+  left: 0;
+  right: 0;
+}
+:is(.z-35, .z-35 *).top-4 {
+  top: 1rem;
+}
+:is(.z-35, .z-35 *).left-0 {
+  left: 0;
+}
+:is(.z-35, .z-35 *).top-0 {
+  top: 0;
+}
+:is(.z-35, .z-35 *).pointer-events-none {
+  pointer-events: none;
+}
+:is(.z-35, .z-35 *).overflow-x-clip {
+  overflow-x: clip;
+}
+:is(.z-35, .z-35 *).overflow-visible {
+  overflow: visible;
+}
+:is(.z-35, .z-35 *).font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+:is(.z-35, .z-35 *).text-\[10px\] {
+  font-size: 10px;
+}
+:is(.z-35, .z-35 *).leading-none {
+  line-height: 1;
+}
+:is(.z-35, .z-35 *).text-danger {
+  color: #e5484d;
+}
+:is(.z-35, .z-35 *).flex {
+  display: flex;
+}
+:is(.z-35, .z-35 *).flex-col {
+  flex-direction: column;
+}
+:is(.z-35, .z-35 *).items-center {
+  align-items: center;
+}
+:is(.z-35, .z-35 *).flex-1 {
+  flex: 1;
+}
+:is(.z-35, .z-35 *).shrink-0 {
+  flex-shrink: 0;
+}
+:is(.z-35, .z-35 *).bg-current {
+  background: currentColor;
+}
+:is(.z-35, .z-35 *).h-full {
+  height: 100%;
+}
+:is(.z-35, .z-35 *).w-full {
+  width: 100%;
+}
+:is(.z-35, .z-35 *).w-px {
+  width: 1px;
+}
+:is(.z-35, .z-35 *).h-px {
+  height: 1px;
+}
+:is(.z-35, .z-35 *).border {
+  border: 1px solid currentColor;
+}
+:is(.z-35, .z-35 *).border-current\/50 {
+  border-color: color-mix(in oklab, currentColor 50%, transparent);
+}
+:is(.z-35, .z-35 *).ak-frame-badge\/0 {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+:is(.z-35, .z-35 *).whitespace-nowrap {
+  white-space: nowrap;
+}
+:is(.z-35, .z-35 *).grid {
+  display: grid;
+}
+:is(.z-35, .z-35 *).place-items-center {
+  place-items: center;
+}
+:is(.z-35, .z-35 *).text-center {
+  text-align: center;
+}
+:is(.z-35, .z-35 *).ink-muted {
+  color: #8a8983;
+}
+:is(.z-35, .z-35 *).opacity-0 {
+  opacity: 0;
+}
+:is(.z-35, .z-35 *).opacity-100 {
+  opacity: 1;
+}
+:is(.z-35, .z-35 *).hidden {
+  display: none;
+}
+:is(.z-35, .z-35 *).block {
+  display: block;
+}
+:is(.z-35, .z-35 *).grid-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+:is(.z-35, .z-35 *).page-grid {
+  --columns: 4;
+  width: 100%;
+  margin-inline: auto;
+}
+:is(.z-35, .z-35 *).page-grid > * {
+  padding-inline: 0.75rem;
+}
+@media (width>=24rem) {
+  :is(.z-35, .z-35 *).page-grid {
+    max-width: min(48rlh, round(down, 100%, var(--columns) * 1rlh));
+  }
+}
+@media (width>=48rem) {
+  :is(.z-35, .z-35 *).page-grid {
+    --columns: 8;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  :is(.z-35, .z-35 *).md\:block {
+    display: block;
+  }
+}
+@media (width>=72rem) {
+  :is(.z-35, .z-35 *).page-grid {
+    --columns: 16;
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+  }
+  :is(.z-35, .z-35 *).lg\:block {
+    display: block;
+  }
+}
+:is(.z-35, .z-35 *).outline-dashed {
+  outline: 1px dashed color-mix(in oklab, currentColor 50%, transparent);
+}

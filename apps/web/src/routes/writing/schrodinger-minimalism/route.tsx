@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/route-catalog";
 import { createServerFn } from "@tanstack/react-start";
 import { renderServerComponent } from "@tanstack/react-start/rsc";
 import { MDX } from "@/components/MDX";
 import { Blur } from "@/components/ui/Blur";
 import { Border } from "@/components/ui/Border";
+import { mediaRatio } from "@/lib/media-ratio";
 import Tooltip from "@/components/ui/Tooltip";
 
 import pedro_thumb from "./-pedro.jpg";
@@ -33,18 +35,13 @@ const getSchrodingerMinimalism = createServerFn({ method: "GET" }).handler(() =>
   renderServerComponent(<SchrodingerMinimalismContent />),
 );
 
+const page = { ...schrodingerMinimalism, order: 20 };
+
 export const Route = createFileRoute("/writing/schrodinger-minimalism")({
   loader: () => getSchrodingerMinimalism(),
   component: SchrodingerMinimalismRoute,
-  head: () => ({
-    meta: [
-      { title: `${schrodingerMinimalism.name} — Igor Bedesqui` },
-      {
-        name: "description",
-        content: schrodingerMinimalism.description,
-      },
-    ],
-  }),
+  staticData: { page },
+  head: () => pageHead(page),
 });
 
 function SchrodingerMinimalismRoute() {
@@ -55,35 +52,31 @@ function SchrodingerMinimalismContent() {
   return (
     <>
       <MDX
-              components={{
-                Blur: (props) => <Blur {...props} />,
-                Popover: (props) => (
-                  <Popover>
-                    <PopoverTrigger {...props} />
-                    <PopoverContent align="end" alignOffset={0}>
-                      <MDX>
-                        [Antoine de Saint-Exupéry: Terre des hommes, Gallimard,
-                        France, 1939](https://amzn.eu/d/3FDtHJw)
-                      </MDX>
-                    </PopoverContent>
-                  </Popover>
-                ),
-                Tooltip: (props) => (
-                  <Tooltip content="great book btw" {...props} />
-                ),
-                blockquote: (props) => (
-                  <blockquote
-                    className="-indent-2 text-xl text-gray-12 sm:-indent-2 sm:text-xl"
-                    {...props}
-                  />
-                ),
-                strong: (props) => <span className="text-gray-12" {...props} />,
-                em: (props) => (
-                  <em className="italic text-gray-10" {...props} />
-                ),
-              }}
-            >
-              {`
+        components={{
+          Blur: (props) => <Blur {...props} />,
+          Popover: (props) => (
+            <Popover>
+              <PopoverTrigger {...props} />
+              <PopoverContent align="end" alignOffset={0}>
+                <MDX>
+                  [Antoine de Saint-Exupéry: Terre des hommes, Gallimard,
+                  France, 1939](https://amzn.eu/d/3FDtHJw)
+                </MDX>
+              </PopoverContent>
+            </Popover>
+          ),
+          Tooltip: (props) => <Tooltip content="great book btw" {...props} />,
+          blockquote: (props) => (
+            <blockquote
+              className="-indent-2 text-xl ink-strong sm:-indent-2 sm:text-xl"
+              {...props}
+            />
+          ),
+          strong: (props) => <span className="ink-strong" {...props} />,
+          em: (props) => <em className="italic ink-muted" {...props} />,
+        }}
+      >
+        {`
                 # **${schrodingerMinimalism.name}** <Blur>**AKA: me yapping about design patterns I like.**</Blur>
 
                > “Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.”
@@ -106,55 +99,55 @@ function SchrodingerMinimalismContent() {
                
                No better way to see it than to look at their sites:
             `}
-            </MDX>
+      </MDX>
 
-            <figure>
-              <Border asWrapper className="rounded">
-                <video
-                  poster={pedro_thumb}
-                  autoPlay={true}
-                  controls={false}
-                  loop={true}
-                  muted={true}
-                >
-                  <source
-                    src={pedro_webm}
-                    type="video/webm; codecs=vp9,vorbis"
-                  />
-                  <source src={pedro_mp4} type="video/mp4" />
-                </video>
-              </Border>
-              <figcaption className="text-end">
-                <MDX>{`https://ped.ro/`}</MDX>
-              </figcaption>
-            </figure>
+      <figure className="-mx-peek" style={mediaRatio({ w: 3274, h: 2058 })}>
+        <Border asWrapper>
+          <video
+            width={3274}
+            height={2058}
+            className="w-full"
+            poster={pedro_thumb}
+            autoPlay={true}
+            controls={false}
+            loop={true}
+            muted={true}
+          >
+            <source src={pedro_webm} type="video/webm; codecs=vp9,vorbis" />
+            <source src={pedro_mp4} type="video/mp4" />
+          </video>
+        </Border>
+        <figcaption className="px-peek text-end">
+          <MDX>{`https://ped.ro/`}</MDX>
+        </figcaption>
+      </figure>
 
-            <figure>
-              <Border asWrapper className="rounded">
-                <video
-                  poster={los_feliz_thumb}
-                  autoPlay={true}
-                  controls={false}
-                  loop={true}
-                  muted={true}
-                >
-                  <source
-                    src={los_feliz_webm}
-                    type="video/webm; codecs=vp9,vorbis"
-                  />
-                  <source src={los_feliz_mp4} type="video/mp4" />
-                </video>
-              </Border>
-              <figcaption className="text-end">
-                <MDX>{`https://lfe.org/`}</MDX>
-              </figcaption>
-            </figure>
+      <figure className="-mx-peek" style={mediaRatio({ w: 3274, h: 2058 })}>
+        <Border asWrapper>
+          <video
+            width={3274}
+            height={2058}
+            className="w-full"
+            poster={los_feliz_thumb}
+            autoPlay={true}
+            controls={false}
+            loop={true}
+            muted={true}
+          >
+            <source src={los_feliz_webm} type="video/webm; codecs=vp9,vorbis" />
+            <source src={los_feliz_mp4} type="video/mp4" />
+          </video>
+        </Border>
+        <figcaption className="px-peek text-end">
+          <MDX>{`https://lfe.org/`}</MDX>
+        </figcaption>
+      </figure>
 
-            <MDX>
-              {`
+      <MDX>
+        {`
                Anyways, nice site [@peduarte](https://x.com/peduarte), and thanks for taking my obsession with somehow applying progressive disclosure to main content one step further.
                 `}
-            </MDX>
+      </MDX>
     </>
   );
 }

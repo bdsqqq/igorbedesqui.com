@@ -1,24 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { createServerFn } from "@tanstack/react-start";
-import { promises as fs } from "node:fs";
+import { pageHead } from "@/lib/route-catalog";
 import { ButtonPageContent } from "./-content";
+import source from "./-client-button.tsx?raw";
 
-const getButtonSource = createServerFn().handler(async () => {
-  return fs.readFile(
-    process.cwd() + "/components/ui/Button/ClientButton.tsx",
-    "utf8",
-  );
-});
+const page = {
+  name: "Button",
+  description: "Button primitive permutations, composition, and source.",
+};
 
 export const Route = createFileRoute("/library/button")({
-  loader: () => getButtonSource(),
   component: ButtonRoute,
-  head: () => ({
-    meta: [{ title: "Button — Library — Igor Bedesqui" }],
-  }),
+  staticData: { page },
+  head: () => pageHead(page, "Library"),
 });
 
 function ButtonRoute() {
-  const source = Route.useLoaderData();
   return <ButtonPageContent source={source} />;
 }

@@ -1,15 +1,15 @@
 import { cn } from "@/lib/styling";
 import type { HTMLProps } from "react";
-import { shadowBorderStyles } from "./ui/Border";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const stageVariants = cva("", {
   variants: {
     border: {
-      true: shadowBorderStyles,
+      true: "edge-over ak-edge-15",
     },
     rounded: {
-      true: "rounded-md",
+      true: "ak-frame-card",
+      false: "ak-frame-force ak-frame-rounded-none",
     },
   },
   defaultVariants: {
@@ -32,17 +32,17 @@ export const Stage = ({
 }: { options?: {} & StageVariants } & HTMLProps<HTMLDivElement>) => {
   return (
     <div className="relative isolate">
+      {/* no height, but its width still counts, so long titles widen the box. */}
+      {title && (
+        <div className="relative z-10 mx-4 h-0 text-xs leading-none whitespace-nowrap">
+          <span className="ak-layer relative -top-1.5 block w-fit px-0.5 ink-muted">
+            {title}
+          </span>
+        </div>
+      )}
       <div
         className={cn(
-          "text-gray-09 bg-gray-00 absolute -top-3 left-4 z-10 whitespace-nowrap px-0.5 text-center text-xs",
-          title ? "block" : "hidden",
-        )}
-      >
-        {title}
-      </div>
-      <div
-        className={cn(
-          "relative grid h-full w-full place-items-center overflow-visible p-4",
+          "ak-layer ak-layer-2 ak-frame ak-frame-p-card grid min-h-18 w-full place-items-center overflow-visible",
           stageVariants({ ...options }),
           className,
         )}
