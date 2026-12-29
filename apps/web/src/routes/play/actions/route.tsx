@@ -10,7 +10,7 @@ function Example() {
   const placement = Ariakit.useStoreState(menu, "currentPlacement");
   return (
     <Ariakit.MenuProvider store={menu}>
-      <Ariakit.MenuButton>
+      <Ariakit.MenuButton className="flex items-center gap-1 justify-self-start">
         Actions
         <Ariakit.MenuButtonArrow />
       </Ariakit.MenuButton>

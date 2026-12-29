@@ -112,7 +112,7 @@ function PatternEntry({
       className={cn(
         showcaseColumns,
         patternGrid,
-        "ak-layer -mt-px gap-y-6 border-t border-(--ak-edge) pt-6",
+        "ak-layer mx-0 -mt-px gap-y-6 border-t border-(--ak-edge) px-0! pt-6",
       )}
     >
       <div className="col-span-full md:col-span-2 lg:col-span-4">
