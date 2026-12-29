@@ -86,7 +86,7 @@ function HeroBand({
         )}
         <div className="relative col-span-full row-start-1 flex min-h-[round(40vh,2rlh)] items-center md:col-end-7 lg:col-start-2 lg:col-end-13">
           {/* keep both heights even in rows so centering preserves the grid. */}
-          <div className="type-stack snap-h-12 text-3xl uppercase tracking-tight md:text-4xl">
+          <div className="type-stack gap-6 snap-h-12 text-3xl uppercase tracking-tight md:text-4xl">
             <h1 {...headingProps}>{children}</h1>
             {actions && <div>{actions}</div>}
           </div>

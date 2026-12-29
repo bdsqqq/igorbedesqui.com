@@ -10,7 +10,7 @@ const CodeAndDemoButtons = ({
 }) => {
   return (
     // let the button hang into the gutter.
-    <div className="-ml-2 flex h-6 items-center gap-2 text-base">
+    <div className="-ml-2 flex gap-2 text-base">
       {codeUrl && (
         <Button
           icon={<GitHubLogoIcon />}
