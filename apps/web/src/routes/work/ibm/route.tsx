@@ -87,7 +87,7 @@ function IbmWorkPage() {
                     <h2 className="font-semibold">{children}</h2>
                   ),
                   ol: ({ children }) => (
-                    <ol className="list-outside list-decimal space-y-2 pl-6 marker:ink-faint">
+                    <ol className="list-outside list-decimal space-y-2 marker:ink-faint">
                       {children}
                     </ol>
                   ),
@@ -111,7 +111,7 @@ function IbmWorkPage() {
               <MDX
                 components={{
                   ol: ({ children }) => (
-                    <ol className="list-outside list-decimal space-y-2 pl-6 marker:ink-faint">
+                    <ol className="list-outside list-decimal space-y-2 marker:ink-faint">
                       {children}
                     </ol>
                   ),

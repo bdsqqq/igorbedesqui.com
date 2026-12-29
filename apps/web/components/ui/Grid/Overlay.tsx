@@ -45,7 +45,7 @@ export const Overlay = () => {
           style={{
             backgroundImage:
               "linear-gradient(to right, color-mix(in oklab, var(--ak-text) 4%, transparent) 1px, transparent 1px)",
-            backgroundSize: "1rlh 100%",
+            backgroundSize: "0.5rlh 100%",
           }}
         >
           {Array.from({ length: 16 }, (_, index) => (

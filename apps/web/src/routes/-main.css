@@ -160,22 +160,12 @@
   }
 }
 
+/* half a row is the horizontal unit. one stays free on each side, which with
+   the gutter leaves list numbers room to hang outside the text. */
 @utility page-grid {
-  --columns: 4;
-  @variant md {
-    --columns: 8;
-  }
-  @variant lg {
-    --columns: 16;
-  }
-
   width: 100%;
+  max-width: min(48rlh, round(down, 100% - 1rlh, 0.5rlh));
   margin-inline: auto;
-
-  /* narrower phones can't spare the width that rounding costs. */
-  @media (width >= 24rem) {
-    max-width: min(48rlh, round(down, 100%, var(--columns) * 1rlh));
-  }
 }
 
 /* covers the screen, including what ios safari shows behind its bars. see
