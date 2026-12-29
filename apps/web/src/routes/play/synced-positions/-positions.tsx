@@ -102,7 +102,7 @@ export function SyncedPositionCrosshair({
     <motion.div
       {...props}
       className={cn(
-        "ak-layer ak-layer-primary ak-layer-contrast ak-frame ak-frame-badge/0 absolute pointer-events-none h-1 w-1",
+        "ink-strong bg-current ak-frame ak-frame-badge/0 absolute pointer-events-none h-1 w-1",
         className,
       )}
       style={{ ...pos, ...style }}
