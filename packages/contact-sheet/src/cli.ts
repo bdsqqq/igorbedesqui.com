@@ -13,7 +13,7 @@ import { type Browser, findBrowser, launch, type Page } from "./browser.ts";
 const usage = `usage: pnpm contact-sheet --after <url>
   --before   default https://igorbedesqui.com
   --routes   only these paths, comma separated. default every page
-  --widths   default 1280,390
+  --widths   default 1280,402
   --scheme   dark (default) or light
   --plain    leave the rulers out
   --out      output folder, default a new one in /tmp
@@ -24,7 +24,7 @@ const { values: args } = parseArgs({
     before: { type: "string", default: "https://igorbedesqui.com" },
     after: { type: "string" },
     routes: { type: "string" },
-    widths: { type: "string", default: "1280,390" },
+    widths: { type: "string", default: "1280,402" },
     scheme: { type: "string", default: "dark" },
     plain: { type: "boolean", default: false },
     out: { type: "string" },
