@@ -41,7 +41,7 @@ function FarAwaySlots_PretendNavBar() {
       <div className={cn("flex flex-wrap", gap)}>
         <OutPortal
           className={cn(
-            "ak-layer ak-frame ak-frame-field/0 ak-frame-border -ak-frame-m-px ak-edge-[#ff9a00] ak-edge-raw min-w-8 border-dashed",
+            "ak-layer ak-frame ak-frame-force ak-frame-card/[3px] ak-frame-border -ak-frame-m-1 ak-edge-[#ff9a00] ak-edge-raw min-w-8 border-dashed",
             "flex flex-wrap",
             gap,
           )}
