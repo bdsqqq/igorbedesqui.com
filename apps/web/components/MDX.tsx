@@ -50,7 +50,7 @@ function Code({
     <code
       dangerouslySetInnerHTML={{ __html: codeHTML }}
       className={cn(
-        "syntax-code font-mono [&:not(pre_*)]:leading-none [&:not(pre_*)]:ak-layer [&:not(pre_*)]:ak-layer-5 [&:not(pre_*)]:ak-frame [&:not(pre_*)]:ak-frame-ring [&:not(pre_*)]:ak-frame-field/0.5 [&:not(pre_*)]:px-1",
+        "syntax-code font-mono [&:not(pre_*)]:leading-none [&:not(pre_*)]:ak-layer [&:not(pre_*)]:ak-layer-5 [&:not(pre_*)]:ak-frame [&:not(pre_*)]:ak-frame-ring [&:not(pre_*)]:ak-frame-field/[3px]",
         className,
       )}
       {...props}
@@ -101,7 +101,7 @@ const defaultComponents = {
   pre: ({ children, className, ...passthrough }: HTMLProps<HTMLPreElement>) => (
     <pre
       className={cn(
-        "ak-layer ak-layer-5 ak-frame ak-frame-card/3 relative peek overflow-x-auto px-peek text-sm",
+        "ak-layer ak-layer-5 ak-frame ak-frame-card/peek relative peek overflow-x-auto text-sm [&>code]:block [&>code]:pad-rows",
         className,
       )}
       {...passthrough}

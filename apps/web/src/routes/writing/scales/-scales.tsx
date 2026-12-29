@@ -194,10 +194,10 @@ export function ScalesInputs() {
                 {filteredPreDefinedScales.map((scale) => (
                   <ComboboxItem
                     key={`${scale.name}_ComboboxItem`}
-                    className="ak-layer ak-layer-transparent ak-frame ak-frame-field/1 hover:ak-state-8 data-active-item:ak-state-8 aria-selected:ak-state-12 cursor-pointer px-3 duration-fast-01 ease-productive-standard motion-safe:transition-colors"
+                    className="ak-layer ak-layer-transparent ak-frame ak-frame-field/1 hover:ak-state-8 data-active-item:ak-state-8 aria-selected:ak-state-12 cursor-pointer duration-fast-01 ease-productive-standard motion-safe:transition-colors"
                     value={scale.value}
                   >
-                    {scale.name}
+                    <span className="block px-2">{scale.name}</span>
                   </ComboboxItem>
                 ))}
               </ComboboxPopover>

@@ -20,7 +20,7 @@ export function ProjectLink({
     <UnstyledLink
       className={cn(
         contentListRow,
-        "type-stack py-6 hover:opacity-100! focus:opacity-100!",
+        "type-stack ak-frame-p-6 hover:opacity-100! focus:opacity-100!",
         className,
       )}
       href={href}
@@ -58,7 +58,7 @@ function Projects({
   return (
     <ContentList
       className={cn(
-        "-mx-2 w-[calc(100%+1rem)] hover:[&>li>a]:opacity-40 focus-within:[&>li>a]:opacity-40 md:grid md:grid-cols-2 md:gap-x-6",
+        "-mx-6 w-[calc(100%+3rem)] hover:[&>li>a]:opacity-40 focus-within:[&>li>a]:opacity-40 md:grid md:grid-cols-2 md:gap-x-6",
         className,
       )}
       {...props}

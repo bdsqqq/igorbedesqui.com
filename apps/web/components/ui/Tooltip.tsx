@@ -92,7 +92,7 @@ export function TooltipContent({
       {...props}
       className={cn(tooltipVariants(options), className)}
     >
-      {children}
+      <div data-content>{children}</div>
       {arrow}
     </Ariakit.Tooltip>
   );
@@ -133,8 +133,8 @@ const tooltipVariants = cva(
     variants: {
       bg: { standard: "ak-layer-lighten-6", subtle: "" },
       size: {
-        sm: "text-sm ak-frame-p-0.5 px-1",
-        md: "text-base ak-frame-p-1 px-2",
+        sm: "text-sm ak-frame-p-0.5 [&>[data-content]]:px-0.5",
+        md: "text-base ak-frame-p-1 [&>[data-content]]:px-1",
       },
       maxW: { full: "max-w-full", md: "max-w-[16rem]" },
     },

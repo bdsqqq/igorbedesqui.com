@@ -190,7 +190,7 @@ function FoundReceiptReference({
         aria-expanded={isOpen}
         aria-label={`attachment ${number}: ${receipt.label}`}
         className={cn(
-          "ak-frame ak-frame-field/0 px-0.5 text-xs font-semibold leading-none ink-muted underline decoration-dotted underline-offset-2",
+          "ak-frame ak-frame-field/0 text-xs font-semibold leading-none ink-muted underline decoration-dotted underline-offset-2",
           "motion-safe:transition-colors hover:ink-strong focus-visible:ink-strong focus-visible:ak-outline focus-visible:outline-2 focus-visible:outline-offset-2",
           interaction.activeId === receipt.id && "ink-strong",
         )}
@@ -205,7 +205,7 @@ function FoundReceiptReference({
         ref={anchorRef}
         type="button"
       >
-        {number}
+        <span className="px-0.5">{number}</span>
       </AriakitButton>
       {isOpen && anchorPosition ? (
         <Portal>
@@ -300,19 +300,21 @@ function InlineReveal({
         )}
       >
         {reveal.before}
-        <Disclosure
-          aria-controls={contentId}
-          aria-expanded={isOpen}
-          className={cn(
-            "ak-layer ak-layer-transparent ak-frame ak-frame-field/0 ak-frame-ring mx-0.5 inline px-1 text-[0.9em] font-medium leading-none",
-            "motion-safe:transition-colors hover:ak-state-8 active:ak-state-darken-5",
-            "focus-visible:ak-outline focus-visible:outline-2 focus-visible:outline-offset-2",
-            "aria-expanded:ak-state-12",
-          )}
-          type="button"
-        >
-          {reveal.trigger}
-        </Disclosure>
+        <span className="px-0.5">
+          <Disclosure
+            aria-controls={contentId}
+            aria-expanded={isOpen}
+            className={cn(
+              "ak-layer ak-layer-transparent ak-frame ak-frame-field/0 ak-frame-ring inline text-[0.9em] font-medium leading-none",
+              "motion-safe:transition-colors hover:ak-state-8 active:ak-state-darken-5",
+              "focus-visible:ak-outline focus-visible:outline-2 focus-visible:outline-offset-2",
+              "aria-expanded:ak-state-12",
+            )}
+            type="button"
+          >
+            <span className="px-1">{reveal.trigger}</span>
+          </Disclosure>
+        </span>
         {reveal.after}
         {reveal.receiptIds?.length ? (
           <ReceiptReferences

@@ -30,7 +30,7 @@ function FarAwaySlots_PretendNavBar() {
   return (
     <nav
       className={cn(
-        "ak-layer ak-layer-lighten-6 ak-frame ak-frame-cover ak-frame-start ak-frame-p-2 px-peek flex flex-wrap justify-between",
+        "ak-layer ak-layer-lighten-6 ak-frame ak-frame-cover ak-frame-start ak-frame-p-peek flex flex-wrap justify-between",
         gap,
       )}
     >
@@ -65,7 +65,7 @@ function FarAwaySlots_PretendMain() {
         <Button>action from main</Button>
       </InPortalPretendNavbar>
       <TabProvider defaultSelectedId={`${tabId}-0`}>
-        <div className="ak-frame ak-frame-cover ak-frame-end ak-frame-p-2 px-peek flex min-w-0 flex-col gap-2">
+        <div className="ak-frame ak-frame-cover ak-frame-end ak-frame-p-peek flex min-w-0 flex-col gap-2">
           <TabList
             aria-label="Main tabs"
             render={<ButtonGroup />}
@@ -153,7 +153,7 @@ function FarAwaySlots_PretendSubTab({ id }: { id: string }) {
 
 export const PortalShowcase_FarAwaySlots = () => {
   return (
-    <div className="ak-layer ak-layer-lighten-3 ak-frame ak-frame-card/2 ak-frame-ring ak-edge-10 peek flex min-w-0 flex-col gap-6">
+    <div className="ak-layer ak-layer-lighten-3 ak-frame ak-frame-card/peek ak-frame-ring ak-edge-10 peek flex min-w-0 flex-col gap-6">
       <FarAwaySlots_PretendNavBar />
       <FarAwaySlots_PretendMain />
     </div>
@@ -190,13 +190,13 @@ function PortalShowcase_Multiplexer_content() {
           Move to nowhere
         </Button>
 
-        <div className="ak-layer ak-frame ak-frame-field/1 ak-frame-border -ak-frame-m-px ak-edge-primary ak-edge-raw grid min-h-[calc(2rem+2px)] place-items-center border-dashed px-2">
-          <span className="leading-none">in-a: {count}</span>
+        <div className="ak-layer ak-frame ak-frame-field/1 ak-frame-border -ak-frame-m-px ak-edge-primary ak-edge-raw grid min-h-[calc(2rem+2px)] place-items-center border-dashed">
+          <span className="px-1 leading-none">in-a: {count}</span>
           <InPortal
             name={`multiplexer-content`}
             outPortalName={portalDestination}
           >
-            <div>out-a: {count}</div>
+            <div className="px-1">out-a: {count}</div>
           </InPortal>
         </div>
       </div>

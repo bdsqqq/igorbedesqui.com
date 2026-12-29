@@ -89,7 +89,8 @@
 :is(.z-35, .z-35 *).border-current\/50 {
   border-color: color-mix(in oklab, currentColor 50%, transparent);
 }
-:is(.z-35, .z-35 *).rounded-full {
+:is(.z-35, .z-35 *).ak-frame-badge\/0 {
+  border: 1px solid currentColor;
   border-radius: 999px;
 }
 :is(.z-35, .z-35 *).whitespace-nowrap {

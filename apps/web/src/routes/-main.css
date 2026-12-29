@@ -281,7 +281,12 @@
   }
 }
 
-/* for cards padded with px-peek, and for media, which has no padding. */
+/* completes a card's peek padding to half a row, on the content inside it. */
+@utility pad-rows {
+  padding-block: calc(--spacing(3) - var(--spacing-peek));
+}
+
+/* for cards padded with ak-frame-p-peek, and for media, which has no padding. */
 @utility peek {
   --media-width: calc(100% + 2 * var(--spacing-peek));
   margin-inline: calc(-1 * var(--spacing-peek));

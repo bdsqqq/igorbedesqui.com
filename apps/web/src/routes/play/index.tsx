@@ -59,7 +59,7 @@ const cvaConfig = {
 const [, permutations] = CVAWithPerms(
   cn(
     "select-none appearance-none",
-    "relative ak-layer ak-frame ak-frame-field/1 px-2 inline-flex items-center gap-2 align-middle",
+    "relative ak-layer ak-frame ak-frame-field/2 inline-flex items-center gap-2 align-middle",
     "motion-safe:duration-fast-01 motion-safe:ease-expressive-standard transition-all",
     "active:scale-95",
   ),

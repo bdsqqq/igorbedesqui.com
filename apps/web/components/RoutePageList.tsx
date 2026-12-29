@@ -4,7 +4,7 @@ import type { CatalogPage } from "@/lib/route-catalog";
 
 export function RoutePageList({ pages }: { pages: readonly CatalogPage[] }) {
   return (
-    <ContentList className="-mx-2 -my-3">
+    <ContentList className="-m-3">
       {pages.map((page) => (
         <li key={page.href}>
           <UnstyledLink

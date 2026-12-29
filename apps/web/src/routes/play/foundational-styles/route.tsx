@@ -12,10 +12,6 @@ import { cn } from "@/lib/styling";
 const foundationGrid = grid();
 const showcaseColumns =
   "col-start-1 col-end-5 md:col-start-2 md:col-end-8 lg:col-start-3 lg:col-end-15";
-const cardColumns = cn(
-  showcaseColumns,
-  "mx-[calc(--spacing(3)-var(--spacing-peek))]",
-);
 const patternGrid = subGrid({ sm: 4, md: 6, lg: 12 })();
 
 const relativeLayers = [
@@ -158,32 +154,29 @@ function FoundationalStylesPage() {
               description="IBM Plex Serif carries the interface and editorial voice. Geist Mono labels tokens, values, and technical details."
             />
 
-            <div
-              className={cn(
-                cardColumns,
-                "grid [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-force ak-frame-rounded-none ak-frame-ring bg-(--ak-edge) px-[calc(var(--spacing-peek)/2)]! md:grid-cols-2",
-              )}
-            >
-              <article className="flex min-h-72 flex-col ak-layer px-[calc(var(--spacing-peek)/2)] py-6 ">
-                <p className="font-mono text-xs/6 ink-muted">font-serif</p>
-                <p className="mt-12 text-2xl md:text-4xl">
-                  Almost before we knew it, we had left the ground.
-                </p>
-                <p className="mt-auto pt-6 text-sm ink-muted">
-                  IBM Plex Serif · Regular 400
-                </p>
-              </article>
-              <article className="flex min-h-72 flex-col ak-layer px-[calc(var(--spacing-peek)/2)] py-6 font-mono ">
-                <p className="text-xs/6 ink-muted">font-mono</p>
-                <p className="mt-12 text-xl md:text-2xl">
-                  Almost before we knew it,
-                  <br />
-                  we had left the ground.
-                </p>
-                <p className="mt-auto pt-6 text-xs/6 ink-muted">
-                  Geist Mono Variable · Regular 400
-                </p>
-              </article>
+            <div className={showcaseColumns}>
+              <div className="peek grid [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-force ak-frame-rounded-none ak-frame-ring bg-(--ak-edge) md:grid-cols-2">
+                <article className="flex min-h-72 flex-col ak-layer px-peek py-6 ">
+                  <p className="font-mono text-xs/6 ink-muted">font-serif</p>
+                  <p className="mt-12 text-2xl md:text-4xl">
+                    Almost before we knew it, we had left the ground.
+                  </p>
+                  <p className="mt-auto pt-6 text-sm ink-muted">
+                    IBM Plex Serif · Regular 400
+                  </p>
+                </article>
+                <article className="flex min-h-72 flex-col ak-layer px-peek py-6 font-mono ">
+                  <p className="text-xs/6 ink-muted">font-mono</p>
+                  <p className="mt-12 text-xl md:text-2xl">
+                    Almost before we knew it,
+                    <br />
+                    we had left the ground.
+                  </p>
+                  <p className="mt-auto pt-6 text-xs/6 ink-muted">
+                    Geist Mono Variable · Regular 400
+                  </p>
+                </article>
+              </div>
             </div>
 
             <div
@@ -208,28 +201,28 @@ function FoundationalStylesPage() {
               </div>
             </div>
 
-            <div
-              className={cn(
-                cardColumns,
-                "overflow-hidden px-0! ak-layer ak-frame ak-frame-card/0 ak-frame-ring",
-              )}
-            >
-              {typeScale.map((type) => (
-                <div
-                  key={type.name}
-                  className="grid snap-h-6 items-start gap-3 px-peek py-3 md:grid-cols-3 md:gap-6 md:py-6"
-                >
-                  <p className="font-mono text-xs/6 ink-muted">
-                    text-{type.name} · {type.size} / {type.lineHeight}
-                  </p>
-                  <p
-                    className="md:col-span-2"
-                    style={{ fontSize: type.size, lineHeight: type.lineHeight }}
+            <div className={showcaseColumns}>
+              <div className="peek overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring">
+                {typeScale.map((type) => (
+                  <div
+                    key={type.name}
+                    className="grid snap-h-6 items-start gap-3 px-peek py-3 md:grid-cols-3 md:gap-6 md:py-6"
                   >
-                    Pack my box with five dozen liquor jugs.
-                  </p>
-                </div>
-              ))}
+                    <p className="font-mono text-xs/6 ink-muted">
+                      text-{type.name} · {type.size} / {type.lineHeight}
+                    </p>
+                    <p
+                      className="md:col-span-2"
+                      style={{
+                        fontSize: type.size,
+                        lineHeight: type.lineHeight,
+                      }}
+                    >
+                      Pack my box with five dozen liquor jugs.
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </section>
 
@@ -245,7 +238,7 @@ function FoundationalStylesPage() {
                 <h3 className="font-semibold">Relative layers</h3>
                 <p className="font-mono text-xs/6 ink-muted">ak-layer-0—60</p>
               </div>
-              <div className="-mx-peek grid grid-cols-2 [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring bg-(--ak-edge) sm:grid-cols-4 lg:grid-cols-7">
+              <div className="peek grid grid-cols-2 [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring bg-(--ak-edge) sm:grid-cols-4 lg:grid-cols-7">
                 {relativeLayers.map((layer, index) => (
                   <div key={layer} className="ak-layer">
                     <div
@@ -267,11 +260,11 @@ function FoundationalStylesPage() {
                   ak-layer-mix-5—60
                 </p>
               </div>
-              <div className="-mx-peek grid grid-cols-2 [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring bg-(--ak-edge) sm:grid-cols-4 lg:grid-cols-6">
+              <div className="peek grid grid-cols-2 [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring bg-(--ak-edge) sm:grid-cols-4 lg:grid-cols-6">
                 {primaryMixes.map((mix) => (
                   <div
                     key={mix}
-                    className="ak-layer ak-layer-lighten-2 px-peek pt-3 pb-6"
+                    className="ak-layer ak-layer-lighten-2 ak-frame ak-frame-force ak-frame-rounded-none ak-frame-p-peek"
                   >
                     <div
                       className={cn(
@@ -279,7 +272,7 @@ function FoundationalStylesPage() {
                         mix,
                       )}
                     />
-                    <p className="mt-3 font-mono text-[11px]/6 ink-base">
+                    <p className="mt-3 pb-[calc(--spacing(9)-2*var(--spacing-peek))] font-mono text-[11px]/6 ink-base">
                       {mix}
                     </p>
                   </div>
@@ -287,28 +280,25 @@ function FoundationalStylesPage() {
               </div>
             </div>
 
-            <div
-              className={cn(
-                cardColumns,
-                "grid [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-force ak-frame-rounded-none ak-frame-ring bg-(--ak-edge) px-[calc(var(--spacing-peek)/2)]! md:grid-cols-3",
-              )}
-            >
-              <div className="flex min-h-48 flex-col ak-layer px-[calc(var(--spacing-peek)/2)] py-6">
-                <div className="h-12 w-12 shrink-0 ak-frame ak-frame-force ak-frame-badge/0 ink-strong bg-current" />
-                <p className="mt-auto pt-6 font-semibold">High emphasis</p>
-                <p className="font-mono text-xs/6 ink-muted">ink-strong</p>
-              </div>
-              <div className="flex min-h-48 flex-col ak-layer px-[calc(var(--spacing-peek)/2)] py-6">
-                <div className="h-12 w-12 shrink-0 ak-frame ak-frame-force ak-frame-badge/0 ink-muted bg-current" />
-                <p className="mt-auto pt-6 ink-muted">Secondary content</p>
-                <p className="font-mono text-xs/6 ink-muted">ink-muted</p>
-              </div>
-              <div className="flex min-h-48 flex-col ak-layer px-[calc(var(--spacing-peek)/2)] py-6">
-                <div className="h-12 w-12 shrink-0 ak-layer ak-layer-lighten-2 ak-frame ak-frame-force ak-frame-badge/0 ak-frame-ring ak-edge-15" />
-                <p className="mt-auto pt-6">Subtle surface</p>
-                <p className="font-mono text-xs/6 ink-muted">
-                  ak-layer-lighten-2 + ak-edge-15
-                </p>
+            <div className={showcaseColumns}>
+              <div className="peek grid [&>*]:outline [&>*]:outline-(--ak-edge) overflow-hidden ak-layer ak-frame ak-frame-force ak-frame-rounded-none ak-frame-ring bg-(--ak-edge) md:grid-cols-3">
+                <div className="flex min-h-48 flex-col ak-layer px-peek py-6">
+                  <div className="h-12 w-12 shrink-0 ak-frame ak-frame-force ak-frame-badge/0 ink-strong bg-current" />
+                  <p className="mt-auto pt-6 font-semibold">High emphasis</p>
+                  <p className="font-mono text-xs/6 ink-muted">ink-strong</p>
+                </div>
+                <div className="flex min-h-48 flex-col ak-layer px-peek py-6">
+                  <div className="h-12 w-12 shrink-0 ak-frame ak-frame-force ak-frame-badge/0 ink-muted bg-current" />
+                  <p className="mt-auto pt-6 ink-muted">Secondary content</p>
+                  <p className="font-mono text-xs/6 ink-muted">ink-muted</p>
+                </div>
+                <div className="flex min-h-48 flex-col ak-layer px-peek py-6">
+                  <div className="h-12 w-12 shrink-0 ak-layer ak-layer-lighten-2 ak-frame ak-frame-force ak-frame-badge/0 ak-frame-ring ak-edge-15" />
+                  <p className="mt-auto pt-6">Subtle surface</p>
+                  <p className="font-mono text-xs/6 ink-muted">
+                    ak-layer-lighten-2 + ak-edge-15
+                  </p>
+                </div>
               </div>
             </div>
           </section>
@@ -320,59 +310,60 @@ function FoundationalStylesPage() {
               description="Most layouts use a compact subset of Tailwind’s spacing scale. Small steps tune controls; larger steps establish section rhythm."
             />
 
-            <div
-              className={cn(
-                cardColumns,
-                "overflow-hidden px-0! ak-layer ak-frame ak-frame-card/0 ak-frame-ring",
-              )}
-            >
-              {spacing.map((space) => (
-                <div
-                  key={space.name}
-                  className="grid grid-cols-[5rem_1fr_3rem] items-center gap-3 px-peek py-3 md:grid-cols-[8rem_1fr_5rem] md:py-6"
-                >
-                  <p className="font-mono text-xs/6 ink-muted">
-                    space-{space.name}
-                  </p>
-                  <div className="flex min-h-4 items-center">
-                    <div
-                      className="h-4 max-w-full ak-layer ak-layer-contrast"
-                      style={{ width: space.value }}
-                    />
-                  </div>
-                  <p className="text-right font-mono text-xs/6 ink-muted">
-                    {space.pixels}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className={cn(cardColumns, "grid gap-6 px-0! md:grid-cols-3")}>
-              {[
-                { label: "Compact", gap: "0.5rem", token: "gap-2" },
-                { label: "Default", gap: "1rem", token: "gap-4" },
-                { label: "Relaxed", gap: "2rem", token: "gap-8" },
-              ].map((example) => (
-                <article
-                  key={example.label}
-                  className="flex min-h-72 flex-col ak-layer ak-frame ak-frame-card/6 ak-frame-ring px-peek!"
-                >
+            <div className={showcaseColumns}>
+              <div className="peek overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring">
+                {spacing.map((space) => (
                   <div
-                    className="flex min-h-48 flex-col justify-center"
-                    style={{ gap: example.gap }}
+                    key={space.name}
+                    className="grid grid-cols-[5rem_1fr_3rem] items-center gap-3 px-peek py-3 md:grid-cols-[8rem_1fr_5rem] md:py-6"
                   >
-                    <div className="ak-layer ak-layer-6 h-8 shrink-0" />
-                    <div className="ak-layer ak-layer-6 h-8 shrink-0" />
-                    <div className="ak-layer ak-layer-6 h-8 shrink-0" />
-                  </div>
-                  <div className="mt-auto flex items-center justify-between pt-6">
-                    <p className="font-semibold">{example.label}</p>
                     <p className="font-mono text-xs/6 ink-muted">
-                      {example.token}
+                      space-{space.name}
+                    </p>
+                    <div className="flex min-h-4 items-center">
+                      <div
+                        className="h-4 max-w-full ak-layer ak-layer-contrast"
+                        style={{ width: space.value }}
+                      />
+                    </div>
+                    <p className="text-right font-mono text-xs/6 ink-muted">
+                      {space.pixels}
                     </p>
                   </div>
-                </article>
-              ))}
+                ))}
+              </div>
+            </div>
+
+            <div className={showcaseColumns}>
+              <div className="peek grid gap-6 md:grid-cols-3">
+                {[
+                  { label: "Compact", gap: "0.5rem", token: "gap-2" },
+                  { label: "Default", gap: "1rem", token: "gap-4" },
+                  { label: "Relaxed", gap: "2rem", token: "gap-8" },
+                ].map((example) => (
+                  <article
+                    key={example.label}
+                    className="flex min-h-72 flex-col ak-layer ak-frame ak-frame-card/peek ak-frame-ring"
+                  >
+                    <div className="flex flex-1 flex-col py-[calc(--spacing(6)-var(--spacing-peek))]">
+                      <div
+                        className="flex min-h-48 flex-col justify-center"
+                        style={{ gap: example.gap }}
+                      >
+                        <div className="ak-layer ak-layer-6 h-8 shrink-0" />
+                        <div className="ak-layer ak-layer-6 h-8 shrink-0" />
+                        <div className="ak-layer ak-layer-6 h-8 shrink-0" />
+                      </div>
+                      <div className="mt-auto flex items-center justify-between pt-6">
+                        <p className="font-semibold">{example.label}</p>
+                        <p className="font-mono text-xs/6 ink-muted">
+                          {example.token}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </section>
         </main>
@@ -384,20 +375,19 @@ function FoundationalStylesPage() {
 function SiteLanguageSection() {
   return (
     <section className={cn(foundationGrid, "gap-y-18 [&>*]:snap-h-6")}>
-      <aside
-        className={cn(
-          cardColumns,
-          "ak-layer ak-layer-3 ak-frame ak-frame-card/6 ak-frame-ring ak-edge-15 px-peek! md:ak-frame-p-12",
-        )}
-      >
-        <p className="font-mono text-xs/6 uppercase tracking-wider ink-muted">
-          Disclaimer
-        </p>
-        <p className="mt-6 max-w-3xl text-2xl ink-strong md:text-4xl">
-          This is agent slop, but Igor found it cool and wanted to share it with
-          friends.
-        </p>
-      </aside>
+      <div className={showcaseColumns}>
+        <aside className="ak-layer ak-layer-3 ak-frame ak-frame-card/peek ak-frame-ring ak-edge-15 peek">
+          <div className="py-[calc(--spacing(6)-var(--spacing-peek))] md:py-[calc(--spacing(12)-var(--spacing-peek))]">
+            <p className="font-mono text-xs/6 uppercase tracking-wider ink-muted">
+              Disclaimer
+            </p>
+            <p className="mt-6 max-w-3xl text-2xl ink-strong md:text-4xl">
+              This is agent slop, but Igor found it cool and wanted to share it
+              with friends.
+            </p>
+          </div>
+        </aside>
+      </div>
 
       <SectionHeading
         eyebrow="04 / Site language"
@@ -410,16 +400,18 @@ function SiteLanguageSection() {
         title="Bands become chapters"
         description="Sections are announced with an enormous, low-contrast index and a lighter title. The label behaves as atmosphere before it behaves as text."
       >
-        <div className="min-h-66 overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring py-8">
-          <Band
-            headline={{ bold: "01", thin: "Work" }}
-            options={{ narrow: true }}
-          >
-            <p className="max-w-sm ink-base">
-              Content sits beside the sticky chapter marker, borrowing its
-              rhythm without competing with it.
-            </p>
-          </Band>
+        <div className="min-h-66 overflow-hidden ak-layer ak-frame ak-frame-card/0 ak-frame-ring">
+          <div className="py-8">
+            <Band
+              headline={{ bold: "01", thin: "Work" }}
+              options={{ narrow: true }}
+            >
+              <p className="max-w-sm ink-base">
+                Content sits beside the sticky chapter marker, borrowing its
+                rhythm without competing with it.
+              </p>
+            </Band>
+          </div>
         </div>
       </PatternEntry>
 
@@ -466,7 +458,7 @@ function SiteLanguageSection() {
         title="A list reacts as one object"
         description="Project and writing indexes dim together. The item under attention returns to full contrast while its date slides quietly into view."
       >
-        <ul className="pointer-events-none flex min-h-60 flex-col justify-center ak-layer ak-frame ak-frame-card/0 ak-frame-ring px-6 focus-within:ink-muted hover:ink-muted">
+        <ul className="pointer-events-none flex min-h-60 flex-col justify-center ak-layer ak-frame ak-frame-card/0 ak-frame-ring focus-within:ink-muted hover:ink-muted">
           {[
             ["Axiom", "UI & engineering for observability.", "2023 ~ 2026"],
             ["The Manual", "A careful reading experience.", "2022"],
@@ -475,7 +467,7 @@ function SiteLanguageSection() {
             <li
               key={name}
               tabIndex={0}
-              className="group pointer-events-auto py-3 transition-colors duration-fast-02 ease-productive-standard hover:ink-strong focus:ink-strong focus:outline-none"
+              className="group pointer-events-auto px-6 py-3 transition-colors duration-fast-02 ease-productive-standard hover:ink-strong focus:ink-strong focus:outline-none"
             >
               <p>
                 <strong className="font-bold">{name}</strong>{" "}
@@ -494,8 +486,8 @@ function SiteLanguageSection() {
         title="Quotes escape the measure"
         description="Writing remains compact until a sentence deserves the room. Large blockquotes use negative indentation to hang punctuation outside the prose edge."
       >
-        <div className="flex min-h-66 items-center ak-layer ak-frame ak-frame-card/0 ak-frame-ring px-8 py-10 md:px-12">
-          <blockquote className="-indent-4 text-3xl leading-tight ink-strong sm:-indent-6 sm:text-5xl">
+        <div className="flex min-h-66 items-center ak-layer ak-frame ak-frame-card/0 ak-frame-ring">
+          <blockquote className="-indent-4 px-8 py-10 md:px-12 text-3xl leading-tight ink-strong sm:-indent-6 sm:text-5xl">
             “Elevating content through presentation.”
           </blockquote>
         </div>

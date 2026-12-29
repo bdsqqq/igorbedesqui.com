@@ -50,18 +50,18 @@ const ScrollableCodeWithCopy = ({
     <Border className="peek">
       <pre className="ak-layer ak-layer-5 ak-frame ak-frame-card/0 relative text-sm">
         <ScrollArea
-          className={cn(
-            "ak-frame ak-frame-field/0 px-peek py-3",
-            heightclassname,
-          )}
+          className={cn("ak-frame ak-frame-field/peek", heightclassname)}
         >
-          <code className={cn("font-mono", className)} {...passthrough}>
+          <code
+            className={cn("block pad-rows font-mono", className)}
+            {...passthrough}
+          >
             {children}
           </code>
         </ScrollArea>
 
         <CopyButton
-          className="absolute right-0.5 top-0.5"
+          className="absolute right-0 top-0 ak-frame-m-0.5"
           contentToCopy={children?.toString() || ""}
         />
       </pre>

@@ -128,8 +128,6 @@ const tooltipVariants = cva(
       bg: { standard: "ak-layer-lighten-6", subtle: "" },
       padding: {
         none: "ak-frame-p-0",
-        sm: "ak-frame-p-0.5 px-1",
-        md: "ak-frame-p-1 px-2",
         lg: "ak-frame-p-card",
       },
       maxW: { full: "max-w-full", md: "max-w-[16rem]" },

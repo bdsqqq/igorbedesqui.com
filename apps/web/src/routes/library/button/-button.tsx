@@ -17,7 +17,7 @@ export const [buttonVariants, buttonPermutations] = CVAWithPerms(
     variants: {
       size: {
         sm: "h-7 min-w-7 text-sm",
-        md: "h-8 min-w-8 px-[calc(--spacing(2)-1px)] text-base",
+        md: "h-8 min-w-8 ak-frame-p-[calc(--spacing(2)-1px)] text-base",
       },
       variant: {
         primary: cn(

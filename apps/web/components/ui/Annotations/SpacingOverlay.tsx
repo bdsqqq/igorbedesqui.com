@@ -93,7 +93,8 @@ export const SpacingOverlay = () => {
               data-mark="label"
               className={cn(
                 "absolute grid place-items-center whitespace-nowrap",
-                label.isCircled && "rounded-full border border-current",
+                label.isCircled &&
+                  "ak-frame ak-frame-force ak-frame-badge/0 ak-frame-border border-current",
               )}
               style={toStyle(label)}
             >

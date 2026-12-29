@@ -42,7 +42,7 @@ export const Stage = ({
       )}
       <div
         className={cn(
-          "ak-layer ak-layer-2 ak-frame ak-frame-p-card grid min-h-18 w-full place-items-center overflow-visible px-4",
+          "ak-layer ak-layer-2 ak-frame ak-frame-p-card grid min-h-18 w-full place-items-center overflow-visible",
           stageVariants({ ...options }),
           className,
         )}

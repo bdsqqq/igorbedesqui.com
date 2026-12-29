@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": [],
+  "jsPlugins": ["./lint/frames.mts"],
   "categories": {
     "correctness": "off"
   },
@@ -70,6 +71,7 @@
     {
       "files": ["src/**", "components/**", "lib/**"],
       "rules": {
+        "ak/frames": "error",
         "no-restricted-imports": [
           "error",
           {
