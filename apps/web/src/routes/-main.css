@@ -287,11 +287,6 @@
   margin-block: calc(--spacing(3) - var(--spacing-peek));
 }
 
-/* buttons keep their own radius; this is for the ones that sit in a corner. */
-@utility frame-nested {
-  --_ak-frame-force: 0;
-}
-
 /* for cards padded with ak-frame-p-peek, and for media, which has no padding. */
 @utility peek {
   --media-width: calc(100% + 2 * var(--spacing-peek));

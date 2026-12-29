@@ -54,7 +54,8 @@ const ScrollableCodeWithCopy = ({
         </ScrollArea>
 
         <CopyButton
-          className="absolute right-0 top-0 frame-nested ak-frame-m-0.5"
+          size="md"
+          className="absolute right-0 top-0 ak-frame-m-1"
           contentToCopy={children?.toString() || ""}
         />
       </pre>
