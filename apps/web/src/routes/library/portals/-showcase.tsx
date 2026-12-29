@@ -118,7 +118,10 @@ function FarAwaySlots_PretendTab({ id }: { id: string }) {
                 className="aria-selected:ak-state-12"
                 render={<Button />}
               >
-                SubTab {i + 1}
+                {/* three full labels don't fit the smallest phones. */}
+                <span>
+                  Sub<span className="max-[22rem]:hidden">Tab</span> {i + 1}
+                </span>
               </Tab>
             ))}
           </TabList>
